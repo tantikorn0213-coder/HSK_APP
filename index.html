@@ -470,7 +470,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-28';
+const APP_VER='2026.12.13-29';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -2387,7 +2387,7 @@ document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('
 /* ================= MULTI-LANGUAGE ================= */
 const LANGS=[['zh','🇨🇳','ภาษาจีน','中文','HSK 1–6 · 5,400 คำ · เขียนตัวจีน · ไต้หวัน (ครบทุกฟังก์ชัน)'],['en','🇬🇧','ภาษาอังกฤษ','English','1,200+ คำ · A1–B2 + ศัพท์วิศวกรรม · แฟลชการ์ด · แบบทดสอบ · วลี · อ่าน'],['de','🇩🇪','ภาษาเยอรมัน','Deutsch','1,000+ คำ · A1–B1 + ศัพท์เทคนิค · คำนามพร้อม der/die/das · แฟลชการ์ด · อ่าน'],['vi','🇻🇳','เหยงเยาเดอะเบาเหยง','Tiếng Việt (ภาษาเวียดนาม)','1,000+ คำ · ระดับ 1–3 · วรรณยุกต์ 6 เสียง · แฟลชการ์ด · วลี · อ่าน']];
 const LANG=(()=>{try{return localStorage.getItem('hskth.lang')||''}catch(e){return ''}})();
-function switchLang(c){try{localStorage.setItem('hskth.lang',c)}catch(e){}const u=new URL(location.href);u.hash='#home';location.replace(u.toString());setTimeout(()=>location.reload(),50)}
+function switchLang(c){try{ytSavePos()}catch(e){}try{localStorage.setItem('hskth.lang',c)}catch(e){}const u=new URL(location.href);u.hash='#home';location.replace(u.toString());setTimeout(()=>location.reload(),50)}
 function langStats(c){try{if(c==='zh'){const v=Object.values(S.srs||{});return{m:v.filter(x=>x.i>=21).length,l:v.filter(x=>x.i<21).length,t:5529,xp:S.xp||0}}const o=JSON.parse(localStorage.getItem('hskth.lang.'+c)||'{}');const v=Object.values(o.srs||{});return{m:v.filter(x=>x.i>=21).length,l:v.filter(x=>x.i<21).length,t:{en:1245,de:1049,vi:1033}[c],xp:o.xp||0}}catch(e){return{m:0,l:0,t:0,xp:0}}}
 function langPicker(first){
  let d=$('#langpk');if(d)d.remove();d=document.createElement('div');d.id='langpk';d.className='langpk2';
@@ -2667,13 +2667,17 @@ function ytLoad(c){const p=c&&ytParse(c.u);if(!YTP||!p)return;try{if(p.id)YTP.lo
 function ytBgUI(){let d=$('#ytbg');const c=ytCur();if(!c)return null;
  if(!d){d=document.createElement('div');d.id='ytbg';d.className='ytbg';const side=matchMedia('(min-width:700px)').matches&&$('nav.tabs');d.innerHTML=`<div class="ytbgbar"><b id="ytbgt"></b><button class="btn" id="ytbgn" aria-label="เพลงถัดไป">⏭</button><button class="btn" id="ytbgm" aria-label="ย่อ/ขยาย">▾</button></div><div class="ytbgbox"><div id="ytbgp"></div></div><div class="ytcred" id="ytbgc"></div>`;(side||document.body).appendChild(d)}
  $('#ytbgt').textContent='🎵 '+(c.n||'YouTube');$('#ytbgc').innerHTML=`เครดิต: เพลงและคลิปเป็นของช่องเจ้าของบน YouTube · <a href="${esc(ytWatch(c.u))}" target="_blank" rel="noopener">เปิดต้นฉบับ ↗</a>`;d.hidden=false;document.body.classList.add('hasyt');return d}
-function ytBgStart(i){if(i!=null){UI.ytI=i;uiSave()}MUS.on=true;if(IN_CLAUDE){muHint();return}const c=ytCur();if(!c)return;ytBgUI();
+function ytBgStart(i){if(i!=null&&i!==(UI.ytI|0)){UI.ytI=i;UI.ytPos=null;uiSave()}else if(i!=null){UI.ytI=i}MUS.on=true;if(IN_CLAUDE){muHint();return}const c=ytCur();if(!c)return;ytBgUI();
  if(YTP){if(i!=null)ytLoad(c);else{try{YTP.playVideo();if(YTGEST)YTP.unMute()}catch(_){}}return}
- const p=ytParse(c.u);ytApi(()=>{if(YTP)return;YTP=new YT.Player('ytbgp',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:p.id||undefined,
-  playerVars:Object.assign({autoplay:1,mute:YTGEST?0:1,playsinline:1,rel:0},p.id?{}:{listType:'playlist',list:p.list}),
+ const p=ytParse(c.u),rs=ytResume();ytApi(()=>{if(YTP)return;YTP=new YT.Player('ytbgp',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:(rs&&rs.vid&&p.list?rs.vid:p.id)||undefined,
+  playerVars:Object.assign({autoplay:1,mute:YTGEST?0:1,playsinline:1,rel:0},rs&&rs.t>5?{start:rs.t}:{},p.list?Object.assign({listType:'playlist',list:p.list},rs&&rs.pl>=0?{index:rs.pl}:{}):{}),
   events:{onReady:e=>{if(!UI.music){e.target.pauseVideo();return}e.target.playVideo();if(YTGEST)e.target.unMute();muHint()},
    onStateChange:e=>{if(e.data===0)ytBgNext()},onError:()=>setTimeout(ytBgNext,1500)}})})}
-function ytBgNext(){const n=UI.ytList.length;if(!n)return;UI.ytI=((UI.ytI|0)+1)%n;uiSave();ytBgUI();ytLoad(ytCur())}
+function ytSavePos(){try{if(!YTP||!YTP.getCurrentTime)return;const st=YTP.getPlayerState&&YTP.getPlayerState();const t=YTP.getCurrentTime()||0;if(!t)return;const vd=YTP.getVideoData&&YTP.getVideoData();
+ UI.ytPos={i:UI.ytI|0,t:Math.floor(t),vid:vd&&vd.video_id||'',pl:YTP.getPlaylistIndex?YTP.getPlaylistIndex():-1,at:Date.now()};uiSave()}catch(e){}}
+setInterval(ytSavePos,3000);addEventListener('pagehide',ytSavePos);addEventListener('beforeunload',ytSavePos);document.addEventListener('visibilitychange',()=>{if(document.hidden)ytSavePos()});
+function ytResume(){const q=UI.ytPos;if(!q||q.i!==(UI.ytI|0)||Date.now()-q.at>12*3600e3)return null;return q}
+function ytBgNext(){UI.ytPos=null;const n=UI.ytList.length;if(!n)return;UI.ytI=((UI.ytI|0)+1)%n;uiSave();ytBgUI();ytLoad(ytCur())}
 function ytBgStop(){try{if(YTP)YTP.pauseVideo()}catch(_){}const d=$('#ytbg');if(d)d.hidden=true;document.body.classList.remove('hasyt')}
 document.addEventListener('click',e=>{const id=e.target.id;if(id==='ytbgn')ytBgNext();else if(id==='ytbgm'){const d=$('#ytbg');d.classList.toggle('mini');e.target.textContent=d.classList.contains('mini')?'▴':'▾'}});
 function openSpotify(){if(!UI.spotify){toast('ใส่ลิงก์เพลย์ลิสต์ Spotify ใน ⚙️ ก่อน');return}if(UI.music){UI.music=false;uiSave();stopMusic()}mixWithOthers();window.open(UI.spotify,'_blank','noopener')}

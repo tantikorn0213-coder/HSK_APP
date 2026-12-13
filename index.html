@@ -296,8 +296,7 @@ mark{background:none;color:var(--red);text-decoration:underline}
 .paper.gnp-blank{background:#fff}
 .paper[data-tool=er] canvas{cursor:cell}
 @media(max-width:600px){.gnb{width:36px;height:36px}.gnsw{width:24px;height:24px}.gnsep{display:none}}
-@media(min-width:700px){html body nav.tabs{transform:translate3d(0,0,0);will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden;isolation:isolate}}
-html body header{transform:translate3d(0,0,0);-webkit-backface-visibility:hidden}
+@media(min-width:700px){html body nav.tabs{-webkit-backface-visibility:hidden;backface-visibility:hidden}}
 #intro{position:fixed;inset:0;z-index:400;background:#000;overflow:hidden;font-family:inherit;color:#fff;cursor:pointer}
 #intro.wait .inshk *,#intro.wait .inflash{animation-play-state:paused!important}#intro.wait .inskip{display:none}
 #intro .intap{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(60% 60% at 50% 50%,#1a1f3a,#000)}
@@ -729,7 +728,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-56';
+const APP_VER='2026.12.13-57';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};

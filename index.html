@@ -623,7 +623,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-45';
+const APP_VER='2026.12.13-46';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -2521,7 +2521,8 @@ async function checkUpdate(manual){
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();UPD.latest=j.v;UPD.notes=j.notes||'';
   const has=!!j.v&&j.v!==APP_VER;showUpdBar(has);if(manual)toast(has?'มีเวอร์ชันใหม่ '+j.v:'เป็นเวอร์ชันล่าสุดแล้ว ('+APP_VER+')');return has}catch(e){if(manual)toast('ตรวจอัปเดตไม่ได้ (ออฟไลน์?)');return false}
 }
-function showUpdBar(on){if(!on)return;let tried='';try{tried=sessionStorage.getItem('hskth.updtry')||''}catch(e){}if(tried===String(UPD.latest)||window.__updating)return;doUpdate()}
+function showUpdBar(on){if(!on)return;let tried='';try{tried=sessionStorage.getItem('hskth.updtry')||''}catch(e){}if(tried===String(UPD.latest)||window.__updating)return;
+ let g={};try{g=JSON.parse(localStorage.getItem('hskth.updg')||'{}')}catch(e){}if(g.v===UPD.latest&&Date.now()-g.t<15*60*1000&&g.n>=2)return;doUpdate()}
 const UPD_FILES=['index.html','data.json','read.json','mywords.json','conv.json','tw.json','sbank.json','wx.json','songs.json','creator.jpg','comp.json','lang/en.json','lang/de.json','lang/vi.json','charpy.json','extra.json','hanzi-writer.min.js',...Array.from({length:64},(_,i)=>`hw/${i}.json`)];
 function updScreen(){let d=$('#updfs');if(d)return d;d=document.createElement('div');d.id='updfs';d.className='updfs';
  d.innerHTML=`<div class="updin"><div class="updseal">词</div><h2>กำลังอัปเดตแอป</h2><p class="updver">${esc(APP_VER)} → <b>${esc(UPD.latest||'ล่าสุด')}</b></p>${UPD.notes?`<p class="updnote">${esc(UPD.notes)}</p>`:''}
@@ -2529,7 +2530,7 @@ function updScreen(){let d=$('#updfs');if(d)return d;d=document.createElement('d
  document.body.appendChild(d);document.body.style.overflow='hidden';return d}
 function updSet(p,t){const f=$('#updfill'),c=$('#updpct'),st=$('#updstep');p=Math.max(0,Math.min(100,p));if(f)f.style.width=p+'%';if(c)c.textContent=Math.round(p)+'%';if(t&&st)st.textContent=t}
 async function doUpdate(){
- if(window.__updating)return;window.__updating=true;try{sessionStorage.setItem('hskth.updtry',String(UPD.latest))}catch(e){}window.__freeze=false;try{save()}catch(e){}try{stopMusic()}catch(e){}
+ if(window.__updating)return;window.__updating=true;try{sessionStorage.setItem('hskth.updtry',String(UPD.latest))}catch(e){}try{let g=JSON.parse(localStorage.getItem('hskth.updg')||'{}');if(g.v!==UPD.latest||Date.now()-g.t>15*60*1000)g={v:UPD.latest,t:Date.now(),n:0};g.n++;localStorage.setItem('hskth.updg',JSON.stringify(g))}catch(e){}window.__freeze=false;try{save()}catch(e){}try{stopMusic()}catch(e){}
  {const f=$('#updforce');if(f)f.remove()}updScreen();updSet(2,'บันทึกความคืบหน้า…');await new Promise(r=>setTimeout(r,250));
  updSet(5,'ล้างไฟล์เวอร์ชันเก่า…');
  try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}

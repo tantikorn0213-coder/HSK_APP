@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ศัพท์จีน HSK 1–6 · เตรียมฝึกงานจีน</title>
 <meta name="claude:search" content="Chinese vocabulary trainer for Thai speakers covering New HSK levels 1 to 6 with Thai meanings, example sentences, pinyin and spoken audio. Study with spaced-repetition flashcards, quizzes, sentence-building and dictation drills, handwriting practice with stroke-order checking and scoring, a graded reading room of articles and novels, AI role-play conversations, speaking, tone and listening drills, an HSK 6 mock exam, grammar, idioms and radicals, levels and badges, plus an internship pack of engineering, PLC, CAD and high-speed rail terms. Looks like a calm study app with a train-ticket countdown and red seal accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -205,6 +205,25 @@ mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <style>
 /* write */
+:root .sctg[hidden]{display:none!important}
+.ico{display:block;fill:currentColor;flex:none}
+nav.tabs a .ico{width:21px;height:21px}
+html body nav.tabs a{border-radius:14px;font-weight:600}
+html:root body nav.tabs a[aria-current=page]{background:var(--red);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--red) 35%,transparent)}
+header{padding-top:env(safe-area-inset-top)}
+:root .sctg{display:inline-grid;place-items:center;width:44px;height:44px;min-width:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.04);transition:transform .12s,background .15s}
+.sctg:active{transform:scale(.94)}.sctg .ico{width:22px;height:22px}#muTg.muoff{color:#fff}
+#scTg{font-family:var(--hz,serif);font-size:20px}
+@media(min-width:700px){html body nav.tabs{padding-top:calc(14px + env(safe-area-inset-top))}html body header .top{min-height:64px}}
+.arenaov,.langpk2,.stov,.callov{padding-top:max(16px,env(safe-area-inset-top))!important}
+.chatov{padding-top:env(safe-area-inset-top)!important}
+.aric{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}.artab[aria-pressed=true] .aric{background:rgba(255,255,255,.18);color:inherit}
+.lqi{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.22);margin-bottom:6px}.lqi .ico{fill:#fff}
+.icb{display:inline-grid;place-items:center;min-width:42px}
+.fc{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;min-height:min(56vh,460px);border-radius:26px!important;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.fcst{position:absolute;top:18px;padding:6px 14px;border-radius:12px;font-weight:800;font-size:20px;border:3px solid;opacity:0;pointer-events:none;transition:opacity .1s}.fcst.ok{left:18px;color:#1b8a5a;border-color:#1b8a5a;transform:rotate(-12deg)}.fcst.no{right:18px;color:#d32f2f;border-color:#d32f2f;transform:rotate(12deg)}
+.fcq{display:flex;justify-content:center;gap:18px;margin:16px 0 4px}.fqb{width:64px;height:64px;border-radius:50%;border:0;background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.1);display:grid;place-items:center;cursor:pointer;color:#d32f2f;transition:transform .12s}.fqb:active{transform:scale(.9)}
+.fqb.h{color:#f9a825}.fqb.p{color:#2f4a7a}.fqb.ok{color:#1b8a5a;background:#eafaf2;outline:2px solid #1b8a5a}
 .pushcard{border-color:color-mix(in srgb,var(--red) 40%,var(--line))}.chside .pushcard{margin:0;padding:10px 12px}.chside .pushcard p{font-size:12px}
 .lp-play{grid-template-columns:repeat(5,1fr)}.lp-quiz.q5{background:linear-gradient(135deg,#11998e,#38ef7d)}
 header #chTg{display:inline-grid}@media(min-width:700px){header #chTg{display:none}}
@@ -565,7 +584,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-41';
+const APP_VER='2026.12.13-42';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -868,17 +887,29 @@ function drawCard(){
  const front=FC.cm==='py'?`<div style="color:var(--teal);font-size:clamp(30px,7vw,46px)">${esc(w.p)}</div><div class="lbl" style="margin-top:8px">นึกตัวจีนและความหมาย</div>`:FC.cm==='tz'?`<div style="font-size:clamp(24px,5vw,34px);max-width:30ch">${esc(w.th)}</div><div class="lbl" style="margin-top:8px">${esc(w.pos||'')}</div>`:FC.cm==='au'?`<button class="play" data-say="${esc(w.h)}" style="width:88px;height:88px" aria-label="ฟังอีกครั้ง">${PLAY}</button><div class="lbl" style="margin-top:10px">ฟังแล้วนึกความหมาย</div>`:`<div class="big hz">${esc(w.h)}</div>`;
  const back=`<div class="back">${FC.cm!=='zt'?`<div class="hz" style="font-size:clamp(52px,12vw,84px);line-height:1.05">${esc(w.h)}</div>`:''}<div style="color:var(--teal);font-size:22px">${esc(w.p)}</div><div style="font-size:20px">${esc(w.th)}</div>${exBlock(w)}</div>`;
  V.innerHTML=`<div class="prog"><span>${LV[w.l]} · ${isNew?'<b style="color:var(--red)">คำใหม่</b>':'ทบทวน'}</span><span>เหลือ ${FC.q.length+1} · ทำแล้ว ${FC.done}</span></div>
- <div class="card fc" id="fc" ${w.l==='tw'?'data-tw':''}><span class="meta">${FC.flip?'':'แตะเพื่อดูคำตอบ'}</span>${front}${FC.flip?back:''}</div>
+ <div class="card fc" id="fc" ${w.l==='tw'?'data-tw':''}><span class="meta">${FC.flip?'ปัดขวา = จำได้ · ปัดซ้าย = ลืม':'แตะเพื่อพลิก · ปัดขวา = จำได้ · ปัดซ้าย = ลืม'}</span><span class="fcst no">ลืม</span><span class="fcst ok">จำได้</span>${front}${FC.flip?back:''}</div>
+ <div class="fcq"><button class="fqb" data-qa="0" aria-label="ลืม">${ic('close',26)}</button><button class="fqb h" data-qa="3" aria-label="ยาก">${ic('help',26)}</button><button class="fqb p" data-say="${esc(w.h)}" aria-label="ฟัง">${ic('vol',24)}</button><button class="fqb ok" data-qa="4" aria-label="จำได้">${ic('check',28)}</button></div>
  ${FC.flip?`<div class="grades">${[[0,'ลืม','g0'],[3,'ยาก','g3'],[4,'จำได้','g4'],[5,'ง่าย','g5']].map(([q,n,cl],i)=>`<button class="${cl}" data-g="${q}"><b>${i+1} · ${n}</b><small>${ivTxt(nextInt(c,q))}</small></button>`).join('')}</div>`:`<button class="btn pri" id="flip" style="width:100%;margin-top:12px;min-height:54px">ดูคำตอบ (Space)</button>`}
  <div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn" id="fstop">หยุด</button><span class="row"><button class="star" data-st="${w.id}" aria-pressed="${!!S.star[w.id]}" aria-label="ติดดาว">${S.star[w.id]?'★':'☆'}</button><button class="play" data-say="${esc(w.h)}" aria-label="ฟัง">${PLAY}</button></span></div>`;
+ fcSwipe(w);
  V.onclick=e=>{
+  if(FC.swiped){FC.swiped=false;return}
   if(e.target.closest('[data-say],[data-tok]'))return;
+  const qa=e.target.closest('[data-qa]');if(qa){fcFly(+qa.dataset.qa);return}
   const s=e.target.closest('[data-st]');if(s){S.star[w.id]=!S.star[w.id];if(!S.star[w.id])delete S.star[w.id];save();drawCard();return}
   const g=e.target.closest('[data-g]');if(g){rate(+g.dataset.g);return}
   if(e.target.id==='fstop'){FC.q=null;cards();return}
   if(e.target.id==='flip'||(e.target.closest('#fc')&&!FC.flip)){FC.flip=true;sfx('flip');drawCard();if(FC.cm==='tz')say(w.h)}
  };
 }
+function fcFly(q){const el=$('#fc');if(!el){rate(q);return}const dir=q>=4?1:q===3?0:-1;el.style.transition='transform .28s ease-in, opacity .28s';el.style.transform=dir?`translateX(${dir*130}%) rotate(${dir*18}deg)`:'translateY(-40%) scale(.9)';el.style.opacity='0';sfx(q>=3?'ok':'bad');setTimeout(()=>rate(q),260)}
+function fcSwipe(w){const el=$('#fc');if(!el)return;let x0=0,y0=0,dx=0,dy=0,on=false,id=null;
+ const ok=el.querySelector('.fcst.ok'),no=el.querySelector('.fcst.no');
+ el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;on=true;id=e.pointerId;x0=e.clientX;y0=e.clientY;dx=dy=0;el.style.transition='none';try{el.setPointerCapture(id)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(!on||e.pointerId!==id)return;dx=e.clientX-x0;dy=e.clientY-y0;if(Math.abs(dx)<6&&Math.abs(dy)<6)return;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;const k=Math.min(1,Math.abs(dx)/110);ok.style.opacity=dx>0?k:0;no.style.opacity=dx<0?k:0});
+ const end=e=>{if(!on)return;on=false;el.style.transition='transform .25s ease, opacity .25s';if(Math.abs(dx)>110){FC.swiped=true;fcFly(dx>0?4:0);return}
+  el.style.transform='';ok.style.opacity=no.style.opacity=0;if(Math.abs(dx)>8)FC.swiped=true};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
 function rate(q){
  const id=FC.cur,wasNew=!S.srs[id];
  if(wasNew){const k=dkey();S.newDay[k]=(S.newDay[k]||0)+1}
@@ -2503,7 +2534,7 @@ function langPicker(first){
     <span class="lp-ring" style="--p:${pct}"><b>${pct}%</b></span>
     <span class="lp-meta">แม่น ${st.m.toLocaleString()} · กำลังเรียน ${st.l.toLocaleString()} · ${st.xp.toLocaleString()} XP</span></button>`}).join('')}</div>
   <h3 class="lp-sec">🌐 เล่นกับเพื่อน & ชุมชน</h3>
-  <div class="lp-play"><button class="lp-quiz" data-lpgo="party" style="position:relative"><i class="nbadge" data-badge hidden></i><span>🎮</span><b>ควิซปาร์ตี้</b><small>แข่งตอบเร็วกับเพื่อน · ใส่เลขห้อง</small></button><button class="lp-quiz q2" data-lpgo="duel"><span>⚔️</span><b>ดวล 1v1</b><small>ส่งรหัสให้เพื่อน</small></button><button class="lp-quiz q3" data-lpgo="lb"><span>🏆</span><b>อันดับสัปดาห์</b><small>ใครเรียนเยอะสุด</small></button><button class="lp-quiz q4" data-comm><span>💬</span><b>ชุมชน</b><small>สตอรี่ · ถามตอบ · รูปติดคำ</small></button><button class="lp-quiz q5" data-chopen style="position:relative"><i class="nbadge" data-chbadge hidden></i><span>📨</span><b>ข้อความ</b><small>แชท · โทร · วิดีโอ</small></button></div>
+  <div class="lp-play"><button class="lp-quiz" data-lpgo="party" style="position:relative"><i class="nbadge" data-badge hidden></i><span class="lqi">${ic('game',26)}</span><b>ควิซปาร์ตี้</b><small>แข่งตอบเร็วกับเพื่อน · ใส่เลขห้อง</small></button><button class="lp-quiz q2" data-lpgo="duel"><span class="lqi">${ic('sword',26)}</span><b>ดวล 1v1</b><small>ส่งรหัสให้เพื่อน</small></button><button class="lp-quiz q3" data-lpgo="lb"><span class="lqi">${ic('trophy',26)}</span><b>อันดับสัปดาห์</b><small>ใครเรียนเยอะสุด</small></button><button class="lp-quiz q4" data-comm><span class="lqi">${ic('comm',26)}</span><b>ชุมชน</b><small>สตอรี่ · ถามตอบ · รูปติดคำ</small></button><button class="lp-quiz q5" data-chopen style="position:relative"><i class="nbadge" data-chbadge hidden></i><span class="lqi">${ic('msg',26)}</span><b>ข้อความ</b><small>แชท · โทร · วิดีโอ</small></button></div>
   <div class="lp-credit"><img src="creator.jpg" alt="ภาพผู้สร้างแอป" loading="lazy"><div class="lp-cr-txt"><span>สร้างโดย · Created by</span><b>TANTIKORN TANTIPIMONPHAN</b><small>Electrical-Mechanical-Manufacturing Engineering · Kasetsart University</small></div></div>
   ${first?'':'<button class="lp-close" id="langx">ปิด ✕</button>'}
  </div>`;
@@ -2798,7 +2829,7 @@ function sfx(k){if(!UI.sfx)return;const a=ac();if(!a)return;const t=a.currentTim
  else if(k==='open')bell(1047,t,.35,.07);
 }
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button,.chip,a.btn,[role=button]');if(b&&!b.closest('#paper')&&!b.matches('[data-xo],[data-lg],[data-g]'))sfx('tap');if(AC&&AC.state==='suspended')AC.resume();if(UI.music&&!MUS.on&&!(e.target.closest&&e.target.closest('#muTg,#lpmu')))startMusic()},{capture:true,passive:true});
-function muSync(){const on=!!UI.music;const b=$('#muTg');if(b){b.textContent=on?'🔊':'🔇';b.classList.toggle('muoff',!on);b.title=b.ariaLabel=on?'ปิดเพลง':'เปิดเพลง'}const c=$('#uimus');if(c)c.checked=on;const p=$('#lpmu');if(p){p.classList.toggle('muoff',!on);p.innerHTML=on?'🔊 <b>เพลงเปิดอยู่</b> · แตะเพื่อปิด':'🔇 <b>ปิดเพลงอยู่</b> · แตะเพื่อเปิด'}}
+function muSync(){const on=!!UI.music;const b=$('#muTg');if(b){b.innerHTML=ic(on?'vol':'mute');b.dataset.ic=on?'vol':'mute';b.classList.toggle('muoff',!on);b.title=b.ariaLabel=on?'ปิดเพลง':'เปิดเพลง'}const c=$('#uimus');if(c)c.checked=on;const p=$('#lpmu');if(p){p.classList.toggle('muoff',!on);p.innerHTML=on?'🔊 <b>เพลงเปิดอยู่</b> · แตะเพื่อปิด':'🔇 <b>ปิดเพลงอยู่</b> · แตะเพื่อเปิด'}}
 function muToggle(){if(IN_CLAUDE&&UI.style==='yt'&&!UI.music)toast('เพลง YouTube เล่นได้ในแอปที่เปิดจากลิงก์ GitHub (Claude บล็อก YouTube)');UI.music=!UI.music;uiSave();UI.music?startMusic():stopMusic();muSync();toast(UI.music?'🔊 เปิดเพลงแล้ว':'🔇 ปิดเพลงแล้ว')}
 document.addEventListener('click',e=>{if(e.target.closest('#muTg,#lpmu')){e.stopPropagation();muToggle()}},true);
 let SILA=null;function audioKick(e){if(e&&e.target&&e.target.closest&&e.target.closest('#muTg,#lpmu'))return;YTGEST=true;if(!UI.music)return;if(UI.style==='yt'){if(YTP){try{YTP.unMute();YTP.playVideo()}catch(_){}}else if(!MUS.on)startMusic();setTimeout(muHint,500);return}
@@ -3052,7 +3083,7 @@ function online(){const V=arenaHost();
  const nm=oName();
  V.innerHTML=`<div class="arena"><div class="arhero"><div><div class="artitle">🎮 ศูนย์เกม</div><div class="arsub">ใช้ได้ทุกภาษา · แข่งศัพท์กับเพื่อน · ตอบเร็ว รถวิ่งเร็ว</div></div><div class="row" style="gap:8px;align-items:center"><span class="lbl" id="onst">กำลังเชื่อมต่อ…</span><button class="btn" id="arclose">✕ ปิด</button></div></div>
  <div class="card" style="margin-bottom:12px"><label class="lbl">ชื่อที่เพื่อนเห็น</label><div class="row" style="flex-wrap:nowrap;gap:6px;margin-top:4px"><input type="text" id="onname" maxlength="20" value="${esc(nm)}" placeholder="เช่น ต้น" style="flex:1"><button class="btn pri" id="onsave">${S.online?'บันทึก':'เข้าร่วม'}</button></div>${S.online?'':'<p class="lbl" style="margin:6px 0 0">กดเข้าร่วมแล้ว คะแนน XP สัปดาห์นี้ คำที่จำได้ และวันต่อเนื่องจะขึ้นกระดานให้เพื่อนเห็น</p>'}</div>
- <div class="artabs">${[['party','🎮','ควิซปาร์ตี้','หลายคน · เลขห้อง'],['duel','⚔️','ดวล 1v1','ตัวต่อตัว'],['lb','🏆','อันดับ','รายสัปดาห์'],['friends','👥','เพื่อน','ใครออนไลน์'],['profile','🪪','โปรไฟล์','แต่งของฉัน']].map(([k,i,n,d])=>`<button class="artab" data-ot="${k}" aria-pressed="${ON.tab===k}"><span>${i}</span><b>${n}</b><small>${d}</small>${k==='friends'?'<i class="nbadge" data-badge hidden></i>':''}</button>`).join('')}</div>
+ <div class="artabs">${[['party','game','ควิซปาร์ตี้','หลายคน · เลขห้อง'],['duel','sword','ดวล 1v1','ตัวต่อตัว'],['lb','trophy','อันดับ','รายสัปดาห์'],['friends','users','เพื่อน','ใครออนไลน์'],['profile','card','โปรไฟล์','แต่งของฉัน']].map(([k,i,n,d])=>`<button class="artab" data-ot="${k}" aria-pressed="${ON.tab===k}"><span class="aric">${ic(i,24)}</span><b>${n}</b><small>${d}</small>${k==='friends'?'<i class="nbadge" data-badge hidden></i>':''}</button>`).join('')}</div>
  <div id="racewrap" hidden></div><div id="onbody"></div></div>`;
  V.onclick=onClick;
  fbInit().then(()=>{const s=$('#onst');if(s)s.textContent='🟢 ออนไลน์';if(S.online){lbPush(true);presence(true);notiWatch()}onRender()}).catch(e=>{const s=$('#onst');if(s)s.textContent='🔴 เชื่อมต่อไม่ได้';const b=$('#onbody');if(b)b.innerHTML=`<div class="card"><p>เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจว่าต่อเน็ตอยู่ แล้วลองใหม่</p><p class="lbl">${esc(String(e&&e.message||e))}</p><button class="btn" id="onretry">ลองใหม่</button></div>`})}
@@ -3220,9 +3251,9 @@ function lpAccRender(){const el=$('#lpacc');if(!el)return;if(IN_CLAUDE){el.inner
  el.innerHTML=`<button class="lp-accb" data-lpacc>👤 กำลังตรวจบัญชี…</button>`;
  fbInit().then(()=>{const u=firebase.auth().currentUser,b=el.querySelector('[data-lpacc]');if(!b)return;
   b.innerHTML=isReal(u)?`✅ เข้าสู่ระบบแล้ว · <b>${esc(accName(u))}</b>`:`👤 <b>เข้าสู่ระบบ / สมัคร</b> · เก็บความคืบหน้าในบัญชี ใช้ได้ทุกเครื่อง`;b.classList.toggle('in',isReal(u));
-  const h=$('#accTg');if(h)h.textContent=isReal(u)?'✅':'👤'}).catch(()=>{const b=el.querySelector('[data-lpacc]');if(b)b.innerHTML='👤 เข้าสู่ระบบ (ต้องต่อเน็ต)'})}
+  const h=$('#accTg');if(h){h.innerHTML=ic(isReal(u)?'userok':'user');h.dataset.ic=isReal(u)?'userok':'user'}}).catch(()=>{const b=el.querySelector('[data-lpacc]');if(b)b.innerHTML='👤 เข้าสู่ระบบ (ต้องต่อเน็ต)'})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lpacc]')){ssSet('hskth.entered');closePicker();location.hash='account';return}if(e.target.closest('#accTg'))location.hash='account'});
-setTimeout(()=>{if(IN_CLAUDE)return;fbInit().then(()=>{const h=$('#accTg');if(h)h.textContent=isReal(firebase.auth().currentUser)?'✅':'👤'}).catch(()=>{})},2500);
+setTimeout(()=>{if(IN_CLAUDE)return;fbInit().then(()=>{const h=$('#accTg');if(h){const r=isReal(firebase.auth().currentUser);h.innerHTML=ic(r?'userok':'user');h.dataset.ic=r?'userok':'user'}}).catch(()=>{})},2500);
 /* ================= QUIZ PARTY (multiplayer, Kahoot-style) + FRIENDS & PRESENCE ================= */
 const BANK={};
 async function getBank(lang){if(BANK[lang])return BANK[lang];let out={};
@@ -3509,7 +3540,7 @@ function chSelect(uid){const me=FB.uid,cid=cidOf(me,uid);CH.open=cid;CH.peer=uid
  CH.mUnsub=FB.db.collection('chats').doc(cid).collection('msgs').orderBy('ts','asc').limitToLast?FB.db.collection('chats').doc(cid).collection('msgs').orderBy('ts','asc').limitToLast(150).onSnapshot(chMsgs,()=>{}):FB.db.collection('chats').doc(cid).collection('msgs').orderBy('ts','asc').onSnapshot(chMsgs,()=>{});chMarkRead(cid)}
 function chMsgs(q){CH.msgs=q.docs.map(d=>({id:d.id,...d.data()}));chMsgList();chMarkRead(CH.open)}
 function chMain(){const el=$('#chmain'),p=chPeer(CH.peer)||{name:'เพื่อน'};const scr=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);
- el.innerHTML=`<div class="chhd"><button class="btn chback" data-chback>‹</button><span data-pvo="${CH.peer}" style="cursor:pointer">${avHTML(p,38)}</span><b style="flex:1">${esc(p.name||'?')}</b><button class="btn" data-call="audio" title="โทรเสียง">📞</button><button class="btn" data-call="video" title="วิดีโอคอล">🎥</button><button class="btn" data-chclose title="ปิด">✕</button></div>
+ el.innerHTML=`<div class="chhd"><button class="btn chback" data-chback>‹</button><span data-pvo="${CH.peer}" style="cursor:pointer">${avHTML(p,38)}</span><b style="flex:1">${esc(p.name||'?')}</b><button class="btn icb" data-call="audio" title="โทรเสียง">${ic('phone',20)}</button><button class="btn icb" data-call="video" title="วิดีโอคอล">${ic('video',20)}</button><button class="btn" data-chclose title="ปิด">✕</button></div>
   <div class="chmsgs" id="chmsgs"><div class="spin"></div></div><div class="chin"><input id="chtext" maxlength="1000" placeholder="พิมพ์ข้อความถึง ${esc(p.name||'เพื่อน')}…" autocomplete="off"><button class="btn pri" id="chsend">ส่ง</button></div>`}
 function chMsgList(){const el=$('#chmsgs');if(!el)return;const me=FB.uid;let lastDay='';el.innerHTML=CH.msgs.map(m=>{const d=new Date(m.ts),day=d.toLocaleDateString('th-TH');const sep=day!==lastDay?`<div class="chday">${day}</div>`:'';lastDay=day;
   return sep+`<div class="chm ${m.from===me?'me':''}"><div class="chb">${m.call?`📞 ${esc(m.text)}`:esc(m.text)}</div><small>${d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}</small></div>`}).join('')||'<p class="lbl" style="text-align:center;margin-top:30px">ทักทายกันเลย 👋</p>';el.scrollTop=el.scrollHeight}
@@ -3608,6 +3639,48 @@ function raceSet(rows,maxPts,run){const w=$('#racewrap');if(!w)return;if(!rows||
   const old=parseFloat(rc.style.left)||2;if(Math.abs(pct-old)>.3){rc.classList.remove('boost');void rc.offsetWidth;rc.classList.add('boost')}rc.style.left=pct+'%';
   ln.querySelector('.rtag').innerHTML=`${r.id===lead?'👑 ':''}${esc(r.name||'?')}${r.id===FB.uid?' (คุณ)':''} · ${(r.score|0).toLocaleString()}`});
  tr.querySelectorAll('.lane').forEach(l=>{if(!keep.has(l.dataset.ln))l.remove()})}
+
+const ICP={
+ home:'M11.3 2.7a1.1 1.1 0 0 1 1.4 0l8.6 7.2c.8.7.3 2-.7 2H19v7.6c0 1-.8 1.8-1.8 1.8H15v-5.5c0-.6-.4-1-1-1h-4c-.6 0-1 .4-1 1v5.5H6.8c-1 0-1.8-.8-1.8-1.8v-7.6h-.6c-1 0-1.5-1.3-.7-2z',
+ words:'M6.5 2h10.8C18.8 2 20 3.2 20 4.7V17c0 .6-.4 1-1 1H6.8a1.3 1.3 0 0 0 0 2.6H19a1 1 0 0 1 0 2H6.8A3.3 3.3 0 0 1 3.5 19.3V5C3.5 3.3 4.8 2 6.5 2Zm2.3 4.2a1 1 0 0 0 0 2h6.4a1 1 0 0 0 0-2Zm0 4a1 1 0 0 0 0 2h4.2a1 1 0 0 0 0-2Z',
+ cards:'M9 2h9a3.5 3.5 0 0 1 3.5 3.5v10a1.3 1.3 0 0 1-2.6 0v-10c0-.5-.4-.9-.9-.9H9A1.3 1.3 0 0 1 9 2ZM5.5 6.2h9a3 3 0 0 1 3 3V19a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3V9.2a3 3 0 0 1 3-3Z',
+ talk:'M12 1.8a4.2 4.2 0 0 1 4.2 4.2v5.6a4.2 4.2 0 0 1-8.4 0V6A4.2 4.2 0 0 1 12 1.8ZM5.2 10.4c.6 0 1.1.5 1.1 1.1a5.7 5.7 0 0 0 11.4 0 1.1 1.1 0 1 1 2.2 0 7.9 7.9 0 0 1-6.8 7.8v1.6h2.2a1.1 1.1 0 1 1 0 2.2H8.7a1.1 1.1 0 1 1 0-2.2h2.2v-1.6a7.9 7.9 0 0 1-6.8-7.8c0-.6.5-1.1 1.1-1.1Z',
+ more:'M5 3h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm10 0h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM5 13h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Zm10 0h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Z',
+ intern:'M8.5 2h7A4.5 4.5 0 0 1 20 6.5V15a3.5 3.5 0 0 1-2.2 3.3l1.6 2.2a1 1 0 0 1-1.6 1.2L15.6 18.5H8.4l-2.2 3.2a1 1 0 0 1-1.6-1.2l1.6-2.2A3.5 3.5 0 0 1 4 15V6.5A4.5 4.5 0 0 1 8.5 2ZM6.5 7v3.5h11V7c0-.8-.7-1.5-1.5-1.5H8C7.2 5.5 6.5 6.2 6.5 7Zm2 6.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm7 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z',
+ write:'M15 3.6a2.3 2.3 0 0 1 3.2 0l2.2 2.2a2.3 2.3 0 0 1 0 3.2L10 19.4a2 2 0 0 1-1 .5l-4.6 1a1 1 0 0 1-1.2-1.2l1-4.6c.1-.4.3-.7.5-1zM3 22.5h18',
+ read:'M2 5.4c0-.6.4-1.1 1-1.2 2.9-.7 5.9-.3 8 1.2v15.2a12 12 0 0 0-7.9-1.3A.9.9 0 0 1 2 18.4Zm20 0c0-.6-.4-1.1-1-1.2-2.9-.7-5.9-.3-8 1.2v15.2a12 12 0 0 1 7.9-1.3.9.9 0 0 0 1.1-.9Z',
+ game:'M7.2 5.5h9.6a5.2 5.2 0 0 1 5.1 6.1l-.9 5a2.9 2.9 0 0 1-5 1.4L13.8 15.5h-3.6L8 18a2.9 2.9 0 0 1-5-1.4l-.9-5a5.2 5.2 0 0 1 5.1-6.1ZM7.8 8.8a.9.9 0 0 0-.9.9v1.2H5.7a.9.9 0 0 0 0 1.8h1.2v1.2a.9.9 0 0 0 1.8 0v-1.2h1.2a.9.9 0 0 0 0-1.8H8.7V9.7a.9.9 0 0 0-.9-.9Zm8.4.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm-2.3 2.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z',
+ msg:'M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7.2l-4.9 3.6A1.2 1.2 0 0 1 5 20.6V18a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm3 6.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z',
+ comm:'M4 2.5h9.5a2.5 2.5 0 0 1 2.5 2.5v6.5a2.5 2.5 0 0 1-2.5 2.5H8.2l-3.6 2.7A1 1 0 0 1 3 15.9V14a2.5 2.5 0 0 1-1.5-2.3V5A2.5 2.5 0 0 1 4 2.5Zm14 5.3h1.5A2.5 2.5 0 0 1 22 10.3v6.4a2.5 2.5 0 0 1-1.5 2.3v1.9a1 1 0 0 1-1.6.8l-3.6-2.7h-4.1a2.5 2.5 0 0 1-2.3-1.5h4.6a4.5 4.5 0 0 0 4.5-4.5Z',
+ globe:'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-2.3 2.5A8 8 0 0 0 4.1 11h3.4c.1-2.4.8-4.7 2.2-6.5Zm4.6 0A12 12 0 0 1 16.5 11h3.4a8 8 0 0 0-5.6-6.5ZM12 4.3c-1.4 1.6-2.3 4-2.5 6.7h5C14.3 8.3 13.4 5.9 12 4.3ZM4.1 13a8 8 0 0 0 5.6 6.5A12 12 0 0 1 7.5 13Zm5.4 0c.2 2.7 1.1 5.1 2.5 6.7 1.4-1.6 2.3-4 2.5-6.7Zm7 0a12 12 0 0 1-2.2 6.5 8 8 0 0 0 5.6-6.5Z',
+ user:'M12 2.5a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6ZM4 20.2c0-3.6 3.6-6 8-6s8 2.4 8 6c0 .7-.6 1.3-1.3 1.3H5.3c-.7 0-1.3-.6-1.3-1.3Z',
+ userok:'M10 2.5a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6ZM2 20.2c0-3.6 3.6-6 8-6 1.4 0 2.7.2 3.8.7a5.5 5.5 0 0 0-.3 6.6H3.3c-.7 0-1.3-.6-1.3-1.3Zm16.5-4.9a1 1 0 0 1 1.5 1.3l-3 3.5a1 1 0 0 1-1.5.1l-1.7-1.7a1 1 0 1 1 1.4-1.4l1 1Z',
+ vol:'M11 4.2c.7-.6 1.8-.1 1.8.8v14c0 .9-1.1 1.4-1.8.8L6.6 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h2.6Zm4.7 3.6a1 1 0 0 1 1.4.2 6.6 6.6 0 0 1 0 8 1 1 0 1 1-1.6-1.2 4.6 4.6 0 0 0 0-5.6 1 1 0 0 1 .2-1.4Zm2.9-2.6a1 1 0 0 1 1.4 0 10.3 10.3 0 0 1 0 13.6 1 1 0 0 1-1.5-1.3 8.3 8.3 0 0 0 0-11 1 1 0 0 1 .1-1.3Z',
+ mute:'M11 4.2c.7-.6 1.8-.1 1.8.8v14c0 .9-1.1 1.4-1.8.8L6.6 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h2.6Zm5.3 4.3a1 1 0 0 1 1.4 0l1.8 1.8 1.8-1.8a1 1 0 1 1 1.4 1.4L20.9 12l1.8 1.8a1 1 0 0 1-1.4 1.4l-1.8-1.8-1.8 1.8a1 1 0 0 1-1.4-1.4l1.8-1.8-1.8-1.8a1 1 0 0 1 0-1.4Z',
+ gear:'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z',
+ quiz:'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 13.6a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm.2-9.4c-2.2 0-3.8 1.3-4 3.2a1 1 0 0 0 2 .3c.1-.8.8-1.5 2-1.5s1.9.7 1.9 1.4c0 .6-.3 1-1.2 1.5-1 .6-1.9 1.4-1.9 2.8a1 1 0 0 0 2 0c0-.5.3-.8 1-1.2 1.1-.6 2.1-1.5 2.1-3.1 0-2-1.7-3.4-3.9-3.4Z',
+ exam:'M9 2h6a1.5 1.5 0 0 1 1.5 1.5V4H18a2.5 2.5 0 0 1 2.5 2.5v13A2.5 2.5 0 0 1 18 22H6a2.5 2.5 0 0 1-2.5-2.5v-13A2.5 2.5 0 0 1 6 4h1.5v-.5A1.5 1.5 0 0 1 9 2Zm6.8 9.3a1 1 0 0 0-1.4.1L11 14.9l-1.4-1.4a1 1 0 0 0-1.4 1.4l2.1 2.1a1 1 0 0 0 1.5-.1l4.1-4.5a1 1 0 0 0-.1-1.1Z',
+ phrase:'M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7.2l-4.9 3.6A1.2 1.2 0 0 1 5 20.6V18a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm2.5 5a1 1 0 0 0 0 2h9a1 1 0 0 0 0-2Zm0 4a1 1 0 0 0 0 2h5a1 1 0 0 0 0-2Z',
+ trophy:'M7 2h10a1 1 0 0 1 1 1v1h2.5c.6 0 1 .4 1 1 0 3.2-2 5.6-4.9 6.1A6 6 0 0 1 13 14.9V18h3a1 1 0 0 1 0 2H8a1 1 0 0 1 0-2h3v-3.1a6 6 0 0 1-3.6-3.8C4.5 10.6 2.5 8.2 2.5 5c0-.6.4-1 1-1H6V3a1 1 0 0 1 1-1Z',
+ users:'M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm8 1.5a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4ZM2 19c0-3 3.1-5.2 7-5.2s7 2.2 7 5.2c0 .6-.4 1-1 1H3a1 1 0 0 1-1-1Zm15.5-4.3c2.6.2 4.5 1.9 4.5 4.3 0 .6-.4 1-1 1h-3.1c.1-.3.1-.7.1-1 0-1.7-.6-3.1-1.6-4.2Z',
+ card:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm4 4a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm4.5 1a1 1 0 0 0 0 2H17a1 1 0 0 0 0-2Zm-7 7.2c-.6 0-1 .4-1 1 0 .5.4.8.9.8h6.2c.5 0 .9-.3.9-.8 0-.6-.4-1-1-1Z',
+ sword:'M20.3 2.3c.4 0 .7.3.7.7l-.3 3.4c0 .3-.2.6-.4.8l-8.4 8.4 1.4 1.4a1 1 0 0 1-1.4 1.4l-.7-.7-2.6 2.6a2.2 2.2 0 0 1-3.1 0l-.5-.5a2.2 2.2 0 0 1 0-3.1l2.6-2.6-.7-.7a1 1 0 0 1 1.4-1.4l1.4 1.4 8.4-8.4c.2-.2.5-.4.8-.4Z',
+ phone:'M6.6 2.5c.7-.2 1.5.1 1.9.8l1.6 3a1.8 1.8 0 0 1-.3 2.1l-1.2 1.2a12.3 12.3 0 0 0 5.8 5.8l1.2-1.2c.6-.6 1.5-.7 2.1-.3l3 1.6c.7.4 1 1.2.8 1.9l-.7 2.4a2.4 2.4 0 0 1-2.5 1.7C10.4 21 3 13.6 2.5 5.7a2.4 2.4 0 0 1 1.7-2.5Z',
+ video:'M4 5h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm14.5 4.3 3-2c.7-.4 1.5 0 1.5.8v7.8c0 .8-.8 1.2-1.5.8l-3-2Z',
+ close:'M6.3 4.9a1 1 0 0 0-1.4 1.4L10.6 12l-5.7 5.7a1 1 0 1 0 1.4 1.4l5.7-5.7 5.7 5.7a1 1 0 0 0 1.4-1.4L13.4 12l5.7-5.7a1 1 0 0 0-1.4-1.4L12 10.6Z',
+ check:'M19.7 6.3a1.1 1.1 0 0 1 0 1.6l-9.8 9.8a1.1 1.1 0 0 1-1.6 0l-4-4a1.1 1.1 0 0 1 1.6-1.6l3.2 3.2 9-9a1.1 1.1 0 0 1 1.6 0Z',
+ undo:'M9.7 4.3a1 1 0 0 1 0 1.4L7.4 8H15a6 6 0 0 1 0 12h-4a1 1 0 0 1 0-2h4a4 4 0 0 0 0-8H7.4l2.3 2.3a1 1 0 1 1-1.4 1.4l-4-4a1 1 0 0 1 0-1.4l4-4a1 1 0 0 1 1.4 0Z',
+ play:'M7 4.2c0-.9 1-1.4 1.7-.9l11 7.8c.6.4.6 1.4 0 1.8l-11 7.8c-.7.5-1.7 0-1.7-.9Z',
+ help:'M12 2.5c3 0 5.3 2 5.3 4.8 0 2.2-1.4 3.4-2.7 4.2-1.1.7-1.4 1.1-1.4 1.9v.6a1.2 1.2 0 0 1-2.4 0v-.6c0-2 1.1-3 2.4-3.8 1-.6 1.7-1.2 1.7-2.3 0-1.3-1.2-2.4-2.9-2.4-1.6 0-2.7.9-3 2.1a1.2 1.2 0 1 1-2.3-.6C7.3 4.1 9.4 2.5 12 2.5Zm0 15.2a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Z'
+};
+function ic(n,sz){return`<svg class="ico" viewBox="0 0 24 24" width="${sz||22}" height="${sz||22}" aria-hidden="true"><path fill-rule="evenodd" d="${ICP[n]||ICP.help}"/></svg>`}
+const NAVIC={home:'home',words:'words',cards:'cards',talk:'talk',more:'more',intern:'intern',write:'write',read:'read',online:'game',messages:'msg',community:'comm',lhome:'home',lwords:'words',lcards:'cards',lquiz:'quiz',lexam:'exam',lphr:'phrase',lread:'read'};
+function iconize(){const nav=$('nav.tabs');if(nav)nav.querySelectorAll(':scope>a').forEach(a=>{const k=(a.getAttribute('href')||'').replace('#','');const n=NAVIC[k];if(!n||a.dataset.ic===n)return;const sv=a.querySelector('svg');if(sv)sv.outerHTML=ic(n,20);else a.insertAdjacentHTML('afterbegin',ic(n,20));a.dataset.ic=n});
+ const set=(id,n)=>{const b=$('#'+id);if(b&&b.dataset.ic!==n){const badge=b.querySelector('.nbadge');b.innerHTML=ic(n);if(badge)b.appendChild(badge);b.dataset.ic=n}};
+ set('langTg','globe');set('uiTg','gear');set('arTg','game');set('cmTg','comm');set('chTg','msg');
+ const mu=$('#muTg');if(mu)set('muTg',UI.music?'vol':'mute');
+ const ac=$('#accTg');if(ac)set('accTg',(typeof FB!=='undefined'&&FB&&typeof firebase!=='undefined'&&firebase.auth().currentUser&&!firebase.auth().currentUser.isAnonymous)?'userok':'user')}
+setInterval(iconize,1500);setTimeout(iconize,50);
 /* ---- settings panel ---- */
 function openUI(){let d=$('#uipanel');if(d){d.remove();return}d=document.createElement('div');d.id='uipanel';d.className='uip';sfx('open');
  d.innerHTML=`<div class="uip-box" role="dialog" aria-label="ตั้งค่าธีมและเสียง"><div class="row" style="justify-content:space-between"><h3 style="margin:0">⚙️ ตั้งค่า</h3><button class="btn" id="uix">✕</button></div>

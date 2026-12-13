@@ -204,6 +204,7 @@ mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <style>
 /* write */
+.lbname{display:flex;align-items:center;gap:10px}.lbav .pav{border-width:1px}.lbrow .lbl{padding-left:48px}
 .lp-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}.lp-tools .lp-acc,.lp-tools .lp-mu{margin:0}
 .lp-sec{margin:26px 0 4px;font-size:20px;color:#fff;opacity:.95}.lp-sec+.lp-sub{margin-top:0}
 .navsec{display:none}
@@ -533,7 +534,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-35';
+const APP_VER='2026.12.13-36';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -3008,10 +3009,10 @@ function fbInit(){if(FB)return Promise.resolve(FB);if(IN_CLAUDE)return Promise.r
 function monKey(){const d=new Date();const wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd);return dkey(d)}
 function monXP(){const X=curSt().xpDay;let s=0;const d=new Date(),wd=(d.getDay()+6)%7;for(let i=0;i<=wd;i++){s+=X[dkey(d)]||0;d.setDate(d.getDate()-1)}return s}
 const oName=()=>(S.oname||S.name||'').trim().slice(0,20);
-let lbLast=0;
+let lbLast=0;const LBPUB={};
 async function lbPush(force){if(!S.online||!oName()||IN_CLAUDE)return;if(!force&&Date.now()-lbLast<60000)return;lbLast=Date.now();
  try{const f=await fbInit();const C=curSt();const m=Object.values(C.srs).filter(c=>c.i>=21).length;
-  await f.db.collection('lb').doc(monKey()).collection('u').doc(f.uid).set({name:oName(),xp:monXP(),tot:C.xp,m,st:stStreak(C.log),ts:Date.now()})}catch(e){console.warn('lb',e)}}
+  await f.db.collection('lb').doc(monKey()).collection('u').doc(f.uid).set({name:oName(),xp:monXP(),tot:C.xp,m,st:stStreak(C.log),av:myProf().av,img:myProf().img||'',ts:Date.now()})}catch(e){console.warn('lb',e)}}
 setInterval(()=>lbPush(false),90000);setTimeout(()=>lbPush(true),6000);
 /* ---- page ---- */
 function arenaHost(){return $('#arenaV')||V}
@@ -3027,7 +3028,7 @@ function online(){const V=arenaHost();
 function onRender(){const b=$('#onbody');if(!b)return;raceSet(null);if(ON.lbUnsub&&ON.tab!=='lb'){ON.lbUnsub();ON.lbUnsub=null}if(ON.tab==='party'){ptDraw();return}if(ON.tab==='profile'){profEdit();return}if(ON.tab==='pview'){profView(ON.pv);return}if(ON.tab==='friends'){if(!FR.unsubs.length&&frList().length)frWatch();frDraw();return}
  if(ON.tab==='lb'){b.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><b>สัปดาห์เริ่ม ${monKey()}</b><span class="lbl">รีเซ็ตทุกวันจันทร์</span></div><div id="lblist" style="margin-top:8px"><p class="lbl">กำลังโหลด…</p></div></div>`;
   if(!ON.lbUnsub)ON.lbUnsub=FB.db.collection('lb').doc(monKey()).collection('u').orderBy('xp','desc').limit(50).onSnapshot(q=>{const L=$('#lblist');if(!L)return;const rows=q.docs.map(d=>({id:d.id,...d.data()}));
-   L.innerHTML=rows.length?rows.map((r,i)=>`<div class="lbrow ${r.id===FB.uid?'me':''}" data-pv="${r.id}" style="cursor:pointer"><span class="lbn">${['🥇','🥈','🥉'][i]||i+1}</span><span class="lbname">${esc(r.name||'?')}${r.id===FB.uid?' (คุณ)':''}</span><span class="lbx"><b>${(r.xp|0).toLocaleString()}</b> XP</span><span class="lbl">จำได้ ${r.m|0} · 🔥${r.st|0}</span></div>`).join(''):'<p class="lbl">ยังไม่มีใครขึ้นกระดานสัปดาห์นี้ · เรียนแล้วชวนเพื่อนเข้าร่วมเลย</p>'},e=>{const L=$('#lblist');if(L)L.innerHTML=`<p class="lbl">โหลดไม่ได้: ${esc(e.message)}</p>`});return}
+   setTimeout(()=>rows.filter(r=>!r.av&&!r.img&&!LBPUB[r.id]).forEach(r=>{LBPUB[r.id]={};FB.db.collection('pub').doc(r.id).get().then(d=>{if(!d.exists)return;LBPUB[r.id]=d.data();const el=document.querySelector(`[data-lbav="${r.id}"]`);if(el)el.innerHTML=avHTML(LBPUB[r.id],38)}).catch(()=>{})}),50);L.innerHTML=rows.length?rows.map((r,i)=>`<div class="lbrow ${r.id===FB.uid?'me':''}" data-pv="${r.id}" style="cursor:pointer"><span class="lbn">${['🥇','🥈','🥉'][i]||i+1}</span><span class="lbname"><span class="lbav" data-lbav="${r.id}">${avHTML(r.av||r.img?r:(LBPUB[r.id]||r),38)}</span>${esc(r.name||'?')}${r.id===FB.uid?' (คุณ)':''}</span><span class="lbx"><b>${(r.xp|0).toLocaleString()}</b> XP</span><span class="lbl">จำได้ ${r.m|0} · 🔥${r.st|0}</span></div>`).join(''):'<p class="lbl">ยังไม่มีใครขึ้นกระดานสัปดาห์นี้ · เรียนแล้วชวนเพื่อนเข้าร่วมเลย</p>'},e=>{const L=$('#lblist');if(L)L.innerHTML=`<p class="lbl">โหลดไม่ได้: ${esc(e.message)}</p>`});return}
  if(ON.game){drawGame();return}
  if(ON.room){drawRoom();return}
  b.innerHTML=`<div class="card"><h3 style="margin-top:0">สร้างห้องดวล</h3><p class="lbl">10 ข้อ · ตอบถูกและเร็วได้คะแนนมากกว่า</p>${ptLangLv()}
@@ -3343,7 +3344,7 @@ function resizeImg(file){return new Promise((ok,no)=>{const r=new FileReader();r
 async function profClick(t){const av=t.closest('[data-av]');if(av){S.prof=Object.assign(myProf(),{av:av.dataset.av,img:''});save();profEdit();return true}
  const bn=t.closest('[data-bn]');if(bn){S.prof=Object.assign(myProf(),{bn:bn.dataset.bn});save();profEdit();return true}
  if(t.id==='pimgx'){S.prof=Object.assign(myProf(),{img:''});save();profEdit();return true}
- if(t.id==='psave'){const nm=($('#pname').value||'').trim().slice(0,20);if(!nm){toast('ใส่ชื่อก่อน');return true}S.oname=nm;S.online=1;S.prof=Object.assign(myProf(),{bio:$('#pbio').value.trim().slice(0,120),fav:$('#pfav').value.trim().slice(0,20)});save();await profPush();presence(true);lbPush(true);toast('บันทึกโปรไฟล์แล้ว');profView(FB.uid);return true}
+ if(t.id==='psave'){lbLast=0;const nm=($('#pname').value||'').trim().slice(0,20);if(!nm){toast('ใส่ชื่อก่อน');return true}S.oname=nm;S.online=1;S.prof=Object.assign(myProf(),{bio:$('#pbio').value.trim().slice(0,120),fav:$('#pfav').value.trim().slice(0,20)});save();await profPush();presence(true);lbPush(true);toast('บันทึกโปรไฟล์แล้ว');profView(FB.uid);return true}
  const pv=t.closest('[data-pv]');if(pv){profView(pv.dataset.pv);return true}return false}
 document.addEventListener('change',async e=>{if(e.target.id!=='pimg')return;const f=e.target.files[0];if(!f)return;try{const img=await resizeImg(f);S.prof=Object.assign(myProf(),{img});save();profEdit();toast('เปลี่ยนรูปแล้ว · กดบันทึกด้วย')}catch(_){toast('อ่านรูปไม่ได้')}});
 document.addEventListener('input',e=>{if(['pname','pbio','pfav'].includes(e.target.id))profPreview()});

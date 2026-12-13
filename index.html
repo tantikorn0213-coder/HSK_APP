@@ -440,7 +440,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-22';
+const APP_VER='2026.12.13-23';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -1783,7 +1783,7 @@ async function tListen(){
 
 /* ================= MORE HUB ================= */
 function more(){
- const items=[['online','🌐 แข่งกับเพื่อน (ออนไลน์)','กระดานคะแนน XP รายสัปดาห์ · ดวลคำศัพท์สด 1 ต่อ 1 ส่งรหัสห้องให้เพื่อน'],['songs','🎤 เพลงแต่งใหม่ 20 เพลง','เพลงจีนแต่งใหม่ เนื้อร้อง+พินอิน+คำแปล เปิดเป็นคาราโอเกะ หรือคัดลอกไปสร้างเสียงร้องจริง'],['exam','📝 ศูนย์สอบ HSK','ข้อสอบจำลอง HSK 1–6 ระดับละ 10 ชุด · ฟัง คำศัพท์ เติมคำ เรียงประโยค อ่าน'],['taiwan','🇹🇼 ภาษาจีนไต้หวัน','ตัวเต็ม · จู้อิน ㄅㄆㄇ · ศัพท์/สำเนียง/วลีไต้หวัน · บทอ่าน'],['practice','ฝึกประโยค','เรียงประโยค แต่งประโยค แปล ฟังแล้วเขียน'],['quiz','แบบทดสอบ','5 รูปแบบ เลือกชุดคำได้'],['mock','ข้อสอบจำลอง HSK 6','ฟัง คำศัพท์ ไวยากรณ์ อ่าน จับเวลา ให้คะแนนเต็ม 300'],['grammar','ไวยากรณ์สำคัญ','28 โครงสร้าง พร้อมตัวอย่างและถาม AI'],['confuse','คำที่สับสนบ่อย','29 คู่ เช่น 以为/认为 พร้อมแบบฝึก'],['chengyu','成语 สำนวน','49 สำนวนที่ใช้บ่อย ท่องและทดสอบ'],['radical','部首 ส่วนประกอบอักษร','39 部首 เรียนอักษรจากชิ้นส่วน'],['badges','เลเวล · เหรียญ · ปฏิทิน','XP เป้ารายสัปดาห์ และสถิติทั้งหมด']];
+ const items=[['account','👤 บัญชี · ล็อกอิน / ย้ายข้อมูล','ล็อกอินอีเมลเพื่อเก็บความคืบหน้าบนคลาวด์ ใช้ได้หลายเครื่อง · ย้ายข้อมูลจากแอปใน Claude'],['online','🌐 แข่งกับเพื่อน (ออนไลน์)','กระดานคะแนน XP รายสัปดาห์ · ดวลคำศัพท์สด 1 ต่อ 1 ส่งรหัสห้องให้เพื่อน'],['songs','🎤 เพลงแต่งใหม่ 20 เพลง','เพลงจีนแต่งใหม่ เนื้อร้อง+พินอิน+คำแปล เปิดเป็นคาราโอเกะ หรือคัดลอกไปสร้างเสียงร้องจริง'],['exam','📝 ศูนย์สอบ HSK','ข้อสอบจำลอง HSK 1–6 ระดับละ 10 ชุด · ฟัง คำศัพท์ เติมคำ เรียงประโยค อ่าน'],['taiwan','🇹🇼 ภาษาจีนไต้หวัน','ตัวเต็ม · จู้อิน ㄅㄆㄇ · ศัพท์/สำเนียง/วลีไต้หวัน · บทอ่าน'],['practice','ฝึกประโยค','เรียงประโยค แต่งประโยค แปล ฟังแล้วเขียน'],['quiz','แบบทดสอบ','5 รูปแบบ เลือกชุดคำได้'],['mock','ข้อสอบจำลอง HSK 6','ฟัง คำศัพท์ ไวยากรณ์ อ่าน จับเวลา ให้คะแนนเต็ม 300'],['grammar','ไวยากรณ์สำคัญ','28 โครงสร้าง พร้อมตัวอย่างและถาม AI'],['confuse','คำที่สับสนบ่อย','29 คู่ เช่น 以为/认为 พร้อมแบบฝึก'],['chengyu','成语 สำนวน','49 สำนวนที่ใช้บ่อย ท่องและทดสอบ'],['radical','部首 ส่วนประกอบอักษร','39 部首 เรียนอักษรจากชิ้นส่วน'],['badges','เลเวล · เหรียญ · ปฏิทิน','XP เป้ารายสัปดาห์ และสถิติทั้งหมด']];
  V.innerHTML=`<h2>ฝึกเพิ่มเติม</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:14px">${items.map(([k,n,d])=>`<button class="art" data-go="${k}"><b style="font-size:18px">${n}</b><span class="muted">${d}</span></button>`).join('')}</div>`;
  V.onclick=e=>{const g=e.target.closest('[data-go]');if(g)location.hash=g.dataset.go};
 }
@@ -2897,8 +2897,8 @@ const FBV='10.12.2';let FB=null,FBP=null;const ON={tab:'lb',lbUnsub:null,room:nu
 function loadJS(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load '+src));document.head.appendChild(s)})}
 function fbInit(){if(FB)return Promise.resolve(FB);if(IN_CLAUDE)return Promise.reject(new Error('claude'));if(FBP)return FBP;
  FBP=(async()=>{const b=`https://www.gstatic.com/firebasejs/${FBV}/`;await loadJS(b+'firebase-app-compat.js');await loadJS(b+'firebase-auth-compat.js');await loadJS(b+'firebase-firestore-compat.js');
-  if(!firebase.apps.length)firebase.initializeApp(FBCFG);const au=firebase.auth();if(!au.currentUser)await au.signInAnonymously();
-  FB={db:firebase.firestore(),uid:au.currentUser.uid,FV:firebase.firestore.FieldValue};return FB})();
+  if(!firebase.apps.length)firebase.initializeApp(FBCFG);const au=firebase.auth();const u0=await new Promise(r=>{const un=au.onAuthStateChanged(u=>{un();r(u)})});if(!u0)await au.signInAnonymously();
+  FB={db:firebase.firestore(),get uid(){const u=firebase.auth().currentUser;return u?u.uid:null},FV:firebase.firestore.FieldValue};return FB})();
  FBP.catch(()=>{FBP=null});return FBP}
 function monKey(){const d=new Date();const wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd);return dkey(d)}
 function monXP(){let s=0;const d=new Date(),wd=(d.getDay()+6)%7;for(let i=0;i<=wd;i++){s+=S.xpDay[dkey(d)]||0;d.setDate(d.getDate()-1)}return s}
@@ -2972,12 +2972,97 @@ function answer(k){const G=ON.game;if(!G||G.locked||G.cd>0)return;const q=G.qs[G
  setTimeout(()=>{G.i++;G.locked=false;G.pick=-1;G.t0=Date.now();FB.db.collection('rooms').doc(ON.code).update({['sc.'+FB.uid]:G.score,['ix.'+FB.uid]:G.i}).catch(()=>{});drawGame()},900)}
 async function rematch(){const r=ON.room;if(!r||r.host!==FB.uid)return;try{await FB.db.collection('rooms').doc(ON.code).update({seed:ON.code+Date.now(),sc:{},ix:{},st:'go',ts:Date.now()})}catch(e){toast(e.message)}}
 
+/* ================= ACCOUNT: email/Google login + cloud save + move data from Claude ================= */
+const CS_SKIP=/^hskth\.(gal|entered|csync|prof)$/;
+function bundleKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('hskth.')&&!CS_SKIP.test(k))ks.push(k)}}catch(e){}return ks.sort()}
+function bundle(){const o={};for(const k of bundleKeys()){try{o[k]=localStorage.getItem(k)}catch(e){}}return o}
+function abToB64(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+function b64ToU8(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+async function packCode(){const s=JSON.stringify({v:1,app:'hskth',at:Date.now(),d:bundle()});
+ try{const st=new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'));return 'HSK1:'+abToB64(await new Response(st).arrayBuffer())}catch(e){return 'HSK0:'+btoa(unescape(encodeURIComponent(s)))}}
+async function unpackCode(c){c=String(c||'').replace(/\s+/g,'');let s;
+ if(c.startsWith('HSK1:')){const st=new Blob([b64ToU8(c.slice(5))]).stream().pipeThrough(new DecompressionStream('gzip'));s=await new Response(st).text()}
+ else if(c.startsWith('HSK0:'))s=decodeURIComponent(escape(atob(c.slice(5))));else throw new Error('รหัสไม่ถูกต้อง');
+ const o=JSON.parse(s);if(o.app!=='hskth'||!o.d)throw new Error('ไม่ใช่ข้อมูลของแอปนี้');return o}
+(()=>{const _si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(window.__freeze&&String(k).startsWith('hskth.'))return;return _si.call(this,k,v)}})();
+function applyBundle(d){window.__freeze=false;for(const k of bundleKeys())if(!(k in d)&&k!=='hskth.ui'){try{localStorage.removeItem(k)}catch(e){}}for(const k in d){if(k.startsWith('hskth.')&&!CS_SKIP.test(k)){try{localStorage.setItem(k,d[k])}catch(e){}}}window.__freeze=true}
+/* ---- auth state ---- */
+const ACC={user:null,busy:false,msg:'',pending:null,last:0,sent:{}};
+const isReal=u=>!!(u&&!u.isAnonymous);
+async function accReady(){const f=await fbInit();ACC.user=firebase.auth().currentUser;return f}
+const kvCol=uid=>FB.db.collection('users').doc(uid).collection('kv');
+const kvId=k=>k.replace(/[\/]/g,'_');
+async function cloudPush(force){const u=firebase.auth().currentUser;if(!isReal(u))return;const d=bundle(),b=FB.db.batch();let n=0,skipped=[];
+ for(const k in d){const v=d[k]||'';if(!force&&ACC.sent[k]===v)continue;if(v.length>900000){skipped.push(k);continue}b.set(kvCol(u.uid).doc(kvId(k)),{k,v});ACC.sent[k]=v;n++}
+ const ts=Date.now();b.set(kvCol(u.uid).doc('_meta'),{k:'_meta',ts,email:u.email||'',keys:Object.keys(d)});await b.commit();ACC.last=ts;try{localStorage.setItem('hskth.csync',String(ts))}catch(e){}
+ if(skipped.length)console.warn('skipped large',skipped);return n}
+async function cloudMeta(uid){const m=await kvCol(uid).doc('_meta').get();return m.exists?m.data():null}
+async function cloudPull(uid){const q=await kvCol(uid).get();const d={};let ts=0;q.docs.forEach(x=>{const o=x.data();if(x.id==='_meta')ts=o.ts||0;else if(o.k)d[o.k]=o.v});return{d,ts}}
+async function cloudApplyAndReload(uid){const{d,ts}=await cloudPull(uid);applyBundle(d);try{localStorage.setItem('hskth.csync',String(ts))}catch(e){}ACC.sent=d;location.reload()}
+async function cloudBoot(){if(IN_CLAUDE)return;try{await accReady();const u=ACC.user;if(!isReal(u))return;const m=await cloudMeta(u.uid);const mine=+(localStorage.getItem('hskth.csync')||0);
+  if(m&&m.ts>mine){toast('กำลังดึงข้อมูลจากบัญชี…');await cloudApplyAndReload(u.uid);return}ACC.sent={};await cloudPush(false)}catch(e){console.warn('cloudBoot',e)}}
+setTimeout(cloudBoot,3500);
+setInterval(()=>{if(FB&&isReal(firebase.auth().currentUser))cloudPush(false).catch(()=>{})},30000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&FB&&isReal(firebase.auth().currentUser)){try{save()}catch(e){}cloudPush(false).catch(()=>{})}});
+const AUTHERR={'auth/invalid-email':'อีเมลไม่ถูกต้อง','auth/missing-password':'ใส่รหัสผ่านด้วย','auth/weak-password':'รหัสผ่านต้องยาวอย่างน้อย 6 ตัว','auth/email-already-in-use':'อีเมลนี้สมัครแล้ว · กด "เข้าสู่ระบบ" แทน','auth/credential-already-in-use':'บัญชีนี้มีอยู่แล้ว · กด "เข้าสู่ระบบ" แทน','auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/wrong-password':'รหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ไม่พบบัญชีนี้ · กด "สมัครใหม่"','auth/too-many-requests':'ลองผิดหลายครั้งเกินไป รอสักครู่','auth/network-request-failed':'ต่อเน็ตไม่ได้','auth/operation-not-allowed':'ยังไม่ได้เปิดการล็อกอินแบบนี้ใน Firebase','auth/popup-blocked':'เบราว์เซอร์บล็อกหน้าต่าง Google · ลองใช้อีเมลแทน','auth/unauthorized-domain':'ยังไม่ได้เพิ่มโดเมนนี้ใน Firebase (Authorized domains)'};
+const aErr=e=>AUTHERR[e&&e.code]||((e&&e.message)||'เกิดข้อผิดพลาด');
+async function afterSignIn(prevUid){const u=firebase.auth().currentUser;ACC.user=u;
+ if(prevUid&&prevUid!==u.uid){try{await FB.db.collection('lb').doc(monKey()).collection('u').doc(prevUid).delete()}catch(e){}}
+ const m=await cloudMeta(u.uid);if(m){ACC.pending=m;account();return}ACC.sent={};await cloudPush(true);if(S.online)lbPush(true);toast('เข้าสู่ระบบแล้ว · บันทึกข้อมูลขึ้นบัญชีแล้ว');account()}
+async function doSignup(email,pw){const au=firebase.auth(),cur=au.currentUser;
+ if(cur&&cur.isAnonymous){await cur.linkWithCredential(firebase.auth.EmailAuthProvider.credential(email,pw));await cur.reload()}else await au.createUserWithEmailAndPassword(email,pw);
+ ACC.user=au.currentUser;ACC.sent={};await cloudPush(true);if(S.online)lbPush(true);toast('สมัครเรียบร้อย · ข้อมูลในเครื่องนี้บันทึกขึ้นบัญชีแล้ว');account()}
+async function doSignin(email,pw){const au=firebase.auth(),prev=au.currentUser&&au.currentUser.isAnonymous?au.currentUser.uid:null;await au.signInWithEmailAndPassword(email,pw);await afterSignIn(prev)}
+async function doGoogle(){const au=firebase.auth(),cur=au.currentUser,pv=new firebase.auth.GoogleAuthProvider();
+ if(cur&&cur.isAnonymous){try{await cur.linkWithPopup(pv);ACC.user=au.currentUser;ACC.sent={};await cloudPush(true);toast('เชื่อมบัญชี Google แล้ว');account();return}catch(e){if(e.code!=='auth/credential-already-in-use')throw e;const prev=cur.uid;await au.signInWithCredential(e.credential);await afterSignIn(prev);return}}
+ await au.signInWithPopup(pv);await afterSignIn(null)}
+/* ---- page ---- */
+function account(){const u=ACC.user;
+ const mover=`<div class="card" style="margin-top:12px"><h3 style="margin-top:0">📦 ย้ายข้อมูลระหว่างเครื่อง / จาก Claude</h3>
+  <p class="lbl">ใช้ย้ายความคืบหน้าจากแอปใน Claude มาแอป GitHub (หรือกลับกัน) · ฝั่งเก่ากด "สร้างรหัส" แล้วคัดลอก · ฝั่งใหม่วางรหัสแล้วกด "นำเข้า"</p>
+  <div class="row" style="gap:6px;margin:6px 0"><button class="btn pri" id="acexp">📤 สร้างรหัสข้อมูลเครื่องนี้</button><button class="btn" id="accopy" hidden>📋 คัดลอก</button><button class="btn" id="acdl" hidden>💾 บันทึกเป็นไฟล์</button></div>
+  <textarea id="acout" readonly hidden style="width:100%;min-height:90px;font-size:11px"></textarea>
+  <p class="lbl" id="acsz"></p>
+  <div style="margin-top:10px"><label class="lbl">วางรหัสที่ได้จากเครื่องเก่า</label><textarea id="acin" style="width:100%;min-height:80px;font-size:11px" placeholder="HSK1:..."></textarea>
+  <div class="row" style="gap:6px;margin-top:6px"><button class="btn pri" id="acimp">📥 นำเข้า (แทนที่ข้อมูลเครื่องนี้)</button><label class="btn" style="cursor:pointer">📂 เลือกไฟล์<input type="file" id="acfile" accept=".txt,text/plain" hidden></label></div></div></div>`;
+ if(IN_CLAUDE){V.innerHTML=`<button class="btn" data-go="more">‹ ฝึกเพิ่มเติม</button><h2 style="margin-top:10px">👤 บัญชีและย้ายข้อมูล</h2><div class="card"><p>ล็อกอินบัญชีใช้ได้ในแอปที่เปิดจากลิงก์ GitHub (<b>tantikorn0213-coder.github.io/HSK_APP</b>) · ใน Claude ใช้ส่วนด้านล่างเพื่อส่งออกความคืบหน้าไปแอป GitHub ได้</p></div>${mover}`;V.onclick=accClick;return}
+ V.innerHTML=`<div class="row" style="justify-content:space-between"><button class="btn" data-go="more">‹ ฝึกเพิ่มเติม</button><span class="lbl" id="acst">${FB?'':'กำลังเชื่อมต่อ…'}</span></div><h2 style="margin-top:10px">👤 บัญชี</h2><div id="acbody"></div>${mover}`;V.onclick=accClick;
+ accReady().then(()=>{const s=$('#acst');if(s)s.textContent='🟢 ออนไลน์';accBody()}).catch(e=>{const b=$('#acbody');if(b)b.innerHTML=`<div class="card"><p>เชื่อมต่อไม่ได้: ${esc(aErr(e))}</p><button class="btn" id="acretry">ลองใหม่</button></div>`})}
+function accBody(){const b=$('#acbody');if(!b)return;const u=ACC.user=firebase.auth().currentUser;
+ if(ACC.pending){const m=ACC.pending;b.innerHTML=`<div class="card" style="border-color:var(--red)"><h3 style="margin-top:0">พบข้อมูลในบัญชีนี้</h3><p>บันทึกล่าสุด ${new Date(m.ts).toLocaleString('th-TH')}</p><p class="lbl">เลือกว่าจะใช้ข้อมูลชุดไหน</p><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn pri" id="acuse">☁️ ใช้ข้อมูลในบัญชี</button><button class="btn" id="acover">📱 ใช้ข้อมูลเครื่องนี้ (อัปทับบัญชี)</button></div></div>`;return}
+ if(isReal(u)){b.innerHTML=`<div class="card"><p style="margin:0 0 4px">เข้าสู่ระบบเป็น</p><h3 style="margin:0 0 6px">${esc(u.email||u.displayName||'บัญชี Google')}</h3><p class="lbl">บันทึกขึ้นคลาวด์อัตโนมัติทุก 30 วินาที และตอนออกจากแอป · ล็อกอินอีเมลนี้ในเครื่องอื่นจะได้ข้อมูลเดียวกัน${ACC.last?` · ซิงก์ล่าสุด ${new Date(ACC.last).toLocaleTimeString('th-TH')}`:''}</p><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn pri" id="acsync">🔄 ซิงก์ตอนนี้</button><button class="btn" id="acout2">ออกจากระบบ</button></div></div>`;return}
+ b.innerHTML=`<div class="card"><p class="lbl" style="margin-top:0">ล็อกอินเพื่อเก็บความคืบหน้าไว้ในบัญชี ใช้ได้หลายเครื่อง ไม่หายเมื่อล้างเบราว์เซอร์</p>
+  <input type="email" id="acem" placeholder="อีเมล" autocomplete="email" style="width:100%;margin-bottom:6px"><input type="password" id="acpw" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" autocomplete="current-password" style="width:100%">
+  <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn pri" id="acin1">เข้าสู่ระบบ</button><button class="btn" id="acup">สมัครใหม่</button><button class="btn" id="acforgot">ลืมรหัสผ่าน</button></div>
+  <div style="margin-top:10px"><button class="btn" id="acg" style="width:100%">🇬 เข้าสู่ระบบด้วย Google</button><p class="lbl" style="margin:4px 0 0">ถ้าเปิดจากไอคอนหน้าจอโฮมแล้ว Google ไม่ขึ้น ให้ใช้อีเมลแทน</p></div>
+  ${ACC.msg?`<p class="fb no" style="margin-top:8px">${esc(ACC.msg)}</p>`:''}</div>`}
+async function accRun(fn){if(ACC.busy)return;ACC.busy=true;ACC.msg='';try{await fn()}catch(e){ACC.msg=aErr(e);console.warn(e)}ACC.busy=false;accBody()}
+let ACCODE='';
+async function accClick(e){const t=e.target,g=t.closest('[data-go]');if(g){location.hash=g.dataset.go;return}const id=t.id;
+ const em=()=>($('#acem')||{}).value.trim(),pw=()=>($('#acpw')||{}).value;
+ if(id==='acretry'){account();return}
+ if(id==='acin1')return accRun(()=>doSignin(em(),pw()));
+ if(id==='acup')return accRun(()=>doSignup(em(),pw()));
+ if(id==='acg')return accRun(doGoogle);
+ if(id==='acforgot')return accRun(async()=>{if(!em())throw new Error('ใส่อีเมลก่อน');await firebase.auth().sendPasswordResetEmail(em());toast('ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมลแล้ว')});
+ if(id==='acsync')return accRun(async()=>{try{save()}catch(_){}const n=await cloudPush(false);toast(n?`ซิงก์แล้ว ${n} รายการ`:'ข้อมูลตรงกับบัญชีแล้ว')});
+ if(id==='acout2')return accRun(async()=>{try{save()}catch(_){}await cloudPush(false).catch(()=>{});await firebase.auth().signOut();await firebase.auth().signInAnonymously();try{localStorage.removeItem('hskth.csync')}catch(_){}toast('ออกจากระบบแล้ว (ข้อมูลยังอยู่ในเครื่องนี้)')});
+ if(id==='acuse')return accRun(async()=>{const uid=firebase.auth().currentUser.uid;ACC.pending=null;await cloudApplyAndReload(uid)});
+ if(id==='acover')return accRun(async()=>{ACC.pending=null;ACC.sent={};await cloudPush(true);if(S.online)lbPush(true);toast('อัปข้อมูลเครื่องนี้ขึ้นบัญชีแล้ว')});
+ if(id==='acexp'){try{save()}catch(_){}ACCODE=await packCode();const o=$('#acout');o.value=ACCODE;o.hidden=false;$('#accopy').hidden=false;$('#acdl').hidden=false;$('#acsz').textContent=`ขนาดรหัส ${(ACCODE.length/1024).toFixed(0)} KB · ${bundleKeys().length} รายการ`;o.focus();o.select();return}
+ if(id==='accopy'){const o=$('#acout');o.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}try{await navigator.clipboard.writeText(ACCODE);ok=true}catch(_){}toast(ok?'คัดลอกแล้ว':'กดค้างที่ช่องข้อความ › เลือกทั้งหมด › คัดลอก');return}
+ if(id==='acdl'){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ACCODE],{type:'text/plain'}));a.download='hsk-progress-'+dkey(new Date())+'.txt';document.body.appendChild(a);a.click();a.remove()}catch(_){toast('บันทึกไฟล์ไม่ได้ ใช้ปุ่มคัดลอกแทน')}return}
+ if(id==='acimp'){const c=($('#acin').value||'').trim();if(!c){toast('วางรหัสก่อน');return}try{const o=await unpackCode(c);if(!confirm(`นำเข้าข้อมูล (สร้างเมื่อ ${new Date(o.at).toLocaleString('th-TH')}) แทนข้อมูลในเครื่องนี้?`))return;applyBundle(o.d);try{localStorage.removeItem('hskth.csync')}catch(_){}
+   if(FB&&isReal(firebase.auth().currentUser)){ACC.sent={};await cloudPush(true)}toast('นำเข้าแล้ว กำลังเปิดใหม่…');setTimeout(()=>location.reload(),700)}catch(err){toast('นำเข้าไม่ได้: '+(err.message||err))}return}}
+document.addEventListener('change',async e=>{if(e.target.id!=='acfile')return;const f=e.target.files[0];if(!f)return;const t=await f.text();const i=$('#acin');if(i)i.value=t.trim();toast('อ่านไฟล์แล้ว กด "นำเข้า"')});
+
 /* ---- settings panel ---- */
 function openUI(){let d=$('#uipanel');if(d){d.remove();return}d=document.createElement('div');d.id='uipanel';d.className='uip';sfx('open');
  d.innerHTML=`<div class="uip-box" role="dialog" aria-label="ตั้งค่าธีมและเสียง"><div class="row" style="justify-content:space-between"><h3 style="margin:0">⚙️ ตั้งค่า</h3><button class="btn" id="uix">✕</button></div>
   <h4>🎨 ธีม</h4><div class="thg">${THEMES.map(([k,n,ds,bg,ac2])=>`<button class="thc" data-th="${k}" aria-pressed="${UI.theme===k}" style="--tb:${bg};--ta:${ac2}"><span class="thsw"><i></i></span><b>${n}</b><span class="lbl">${ds}</span></button>`).join('')}</div>
   <h4>🔔 เสียงเอฟเฟกต์</h4><label class="row uirow"><input type="checkbox" id="uisfx" ${UI.sfx?'checked':''}> <span>เสียงตอนกด ตอบถูก/ผิด ตีบอส (นุ่มๆ ผ่อนคลาย)</span></label>
   <label class="row uirow"><span class="lbl" style="width:70px">ความดัง</span><input type="range" id="uisv" min="0" max="1" step="0.05" value="${UI.sfxVol}" style="flex:1"></label>
+  <button class="btn" data-acgo style="width:100%;margin:4px 0 8px">👤 บัญชี · ล็อกอิน / ย้ายข้อมูลจาก Claude</button>
   <h4>🎵 เพลงบรรเลงพื้นหลัง</h4><label class="row uirow"><input type="checkbox" id="uimus" ${UI.music?'checked':''}> <span>เปิดเพลงผ่อนคลาย (สร้างเสียงสดในเครื่อง เล่นได้ไม่จำกัด)</span></label>
   <div class="chips" style="flex-wrap:wrap;margin:6px 0">${[['yt','▶️ YouTube (ลิงก์ที่บันทึก)'],['songs','🎤 เพลงแต่งใหม่ (คาราโอเกะ)'],['piano','🎹 เปียโนนุ่ม'],['bells','🔔 ระฆังลม'],['rain','🌧️ ฝนพรำ'],['lofi','☕ โลไฟ'],['mine','🎧 เพลงของฉัน']].map(([k,n])=>`<button class="chip" data-mst="${k}" aria-pressed="${UI.style===k}">${n}</button>`).join('')}</div>
   <label class="row uirow"><input type="checkbox" id="uikara" ${UI.kara!==false?'checked':''}> <span>แสดงแถบชื่อเพลง/เนื้อเพลงมุมล่างจอ</span></label>
@@ -2993,7 +3078,7 @@ function openUI(){let d=$('#uipanel');if(d){d.remove();return}d=document.createE
   ${UI.spotify&&IN_CLAUDE?'<p class="lbl">เปิดใน Claude เล่น Spotify ในหน้าเว็บไม่ได้ (Claude บล็อกเว็บภายนอก) · ในแอป iPad/เว็บที่ติดตั้งเอง จะมีปุ่ม "เล่นในเว็บ" เป็นเครื่องเล่นลอยมุมจอ</p>':''}
   <p class="lbl">ตั้งค่านี้ใช้กับทุกภาษา · บน iPad ถ้าเปิดโหมดเงียบ (สวิตช์ข้างเครื่อง) อาจไม่มีเสียง</p></div>`;
  document.body.appendChild(d);renderMyList();
- d.onclick=e=>{if(e.target===d||e.target.id==='uix'){d.remove();return}
+ d.onclick=e=>{if(e.target===d||e.target.id==='uix'){d.remove();return}if(e.target.closest('[data-acgo]')){d.remove();location.hash='account';return}
   if(e.target.id==='spsave'){const v=$('#spurl').value.trim();if(v&&!/^https:\/\/(open\.spotify\.com|spotify\.link)\//.test(v)){toast('ลิงก์ต้องขึ้นต้นด้วย https://open.spotify.com/ หรือ https://spotify.link/');return}UI.spotify=v;uiSave();d.remove();openUI();toast(v?'บันทึกลิงก์ Spotify แล้ว':'ลบลิงก์แล้ว');return}
   if(e.target.id==='ytsave'){const v=$('#yturl').value.trim(),nm=$('#ytname').value.trim();if(!ytParse(v)){toast('ลิงก์ YouTube ไม่ถูกต้อง');return}UI.ytList.push({u:v,n:nm||('ลิงก์ '+(UI.ytList.length+1))});uiSave();d.remove();openUI();toast('บันทึกลิงก์แล้ว');return}
   {const pp=e.target.closest('[data-ytp]');if(pp){const i=+pp.dataset.ytp;d.remove();if(IN_CLAUDE){openYT(i);return}UI.style='yt';UI.music=true;uiSave();stopGZ();stopSongs();ytBgStart(i);muSync();return}const dd=e.target.closest('[data-ytd]');if(dd){const i=+dd.dataset.ytd;UI.ytList.splice(i,1);if((UI.ytI|0)>=UI.ytList.length)UI.ytI=0;uiSave();d.remove();openUI();return}}
@@ -3029,8 +3114,8 @@ const inWriteArea=t=>t&&t.closest&&t.closest('#paper,#wbox canvas,#wbox svg,#wbo
 document.addEventListener('selectionchange',()=>{if(!document.documentElement.classList.contains('writing'))return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;const sel=window.getSelection();if(sel&&sel.rangeCount&&!sel.isCollapsed)sel.removeAllRanges()});
 document.addEventListener('contextmenu',e=>{if(document.documentElement.classList.contains('writing')&&!(e.target.closest&&e.target.closest('input,textarea')))e.preventDefault()},{capture:true});
 /* ================= ROUTER ================= */
-const R={home,words,cards,practice,quiz,intern,write,read,talk,more,grammar,confuse,chengyu,radical,mock,badges,taiwan,admin,exam,songs:songsPage,online};
-const NAVMAP={practice:'more',quiz:'more',grammar:'more',confuse:'more',chengyu:'more',radical:'more',mock:'more',badges:'more',taiwan:'more',exam:'more',songs:'more',online:'more'};
+const R={home,words,cards,practice,quiz,intern,write,read,talk,more,grammar,confuse,chengyu,radical,mock,badges,taiwan,admin,exam,songs:songsPage,online,account};
+const NAVMAP={practice:'more',quiz:'more',grammar:'more',confuse:'more',chengyu:'more',radical:'more',mock:'more',badges:'more',taiwan:'more',exam:'more',songs:'more',online:'more',account:'more'};
 function route(){
  if(LANG&&LANG!=='zh'){langRoute();return}
  const h=(location.hash||'#home').slice(1),f=R[h]||home;

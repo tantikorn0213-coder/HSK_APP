@@ -200,6 +200,16 @@ mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <style>
 /* write */
+.ptq{font-size:44px;text-align:center;margin:14px 0 4px;line-height:1.2}.ptq:not(.hz){font-size:28px}
+.ptopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ptopt{min-height:84px;border:0;border-radius:14px;background:var(--c);color:#fff;font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px;padding:10px 14px;text-align:left;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.ptopt .pts{font-size:22px;opacity:.85}.ptopt.dim{opacity:.35}.ptopt.pick{outline:4px solid var(--ink)}.ptopt.ok{outline:4px solid #fff;box-shadow:0 0 0 4px #2e7d32}
+.pttime{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}.pttime div{height:100%;background:var(--red)}
+.ptplayers{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ptpl{background:var(--tealbg);color:var(--teal);padding:8px 14px;border-radius:99px;font-weight:600;animation:ptpop .3s}@keyframes ptpop{from{transform:scale(.5);opacity:0}}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end;margin:14px 0}.pod{display:flex;flex-direction:column;align-items:center;gap:2px}.pod span{color:var(--mute)}.podb{width:100%;border-radius:10px 10px 0 0;background:var(--red);color:#fff;font-size:26px;font-weight:800;display:grid;place-items:center}
+.pod.p1 .podb{height:120px;background:#d4a017}.pod.p2 .podb{height:90px;background:#9e9e9e}.pod.p3 .podb{height:66px;background:#b26a3c}
+.frc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}.frtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-right:50px}.frdot{width:10px;height:10px;border-radius:50%;background:#9e9e9e}.frdot.on{background:#2e7d32;box-shadow:0 0 0 3px rgba(46,125,50,.2)}
+.frstats{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:14px;color:var(--mute)}.frstats b{color:var(--ink)}.frdel{position:absolute;top:8px;right:8px;min-height:32px;padding:0 10px}
+@media(max-width:560px){.ptopts{grid-template-columns:1fr}.ptopt{min-height:60px}}
 @media(max-width:560px){header .brand{display:none}header .top{gap:8px}header .sctg{min-width:40px;margin-left:4px!important}header #langTg{margin-left:auto!important}}
 @media(min-width:700px){
  html body nav.tabs{position:fixed;top:0;left:0;bottom:0;right:auto;width:196px;margin:0;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;padding:14px 8px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-right:1px solid var(--line);border-top:0;overflow-y:auto;z-index:25}
@@ -460,7 +470,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-27';
+const APP_VER='2026.12.13-28';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -1803,7 +1813,7 @@ async function tListen(){
 
 /* ================= MORE HUB ================= */
 function more(){
- const items=[['account','👤 บัญชี · ล็อกอิน / ย้ายข้อมูล','ล็อกอินอีเมลเพื่อเก็บความคืบหน้าบนคลาวด์ ใช้ได้หลายเครื่อง · ย้ายข้อมูลจากแอปใน Claude'],['online','🌐 แข่งกับเพื่อน (ออนไลน์)','กระดานคะแนน XP รายสัปดาห์ · ดวลคำศัพท์สด 1 ต่อ 1 ส่งรหัสห้องให้เพื่อน'],['songs','🎤 เพลงแต่งใหม่ 20 เพลง','เพลงจีนแต่งใหม่ เนื้อร้อง+พินอิน+คำแปล เปิดเป็นคาราโอเกะ หรือคัดลอกไปสร้างเสียงร้องจริง'],['exam','📝 ศูนย์สอบ HSK','ข้อสอบจำลอง HSK 1–6 ระดับละ 10 ชุด · ฟัง คำศัพท์ เติมคำ เรียงประโยค อ่าน'],['taiwan','🇹🇼 ภาษาจีนไต้หวัน','ตัวเต็ม · จู้อิน ㄅㄆㄇ · ศัพท์/สำเนียง/วลีไต้หวัน · บทอ่าน'],['practice','ฝึกประโยค','เรียงประโยค แต่งประโยค แปล ฟังแล้วเขียน'],['quiz','แบบทดสอบ','5 รูปแบบ เลือกชุดคำได้'],['mock','ข้อสอบจำลอง HSK 6','ฟัง คำศัพท์ ไวยากรณ์ อ่าน จับเวลา ให้คะแนนเต็ม 300'],['grammar','ไวยากรณ์สำคัญ','28 โครงสร้าง พร้อมตัวอย่างและถาม AI'],['confuse','คำที่สับสนบ่อย','29 คู่ เช่น 以为/认为 พร้อมแบบฝึก'],['chengyu','成语 สำนวน','49 สำนวนที่ใช้บ่อย ท่องและทดสอบ'],['radical','部首 ส่วนประกอบอักษร','39 部首 เรียนอักษรจากชิ้นส่วน'],['badges','เลเวล · เหรียญ · ปฏิทิน','XP เป้ารายสัปดาห์ และสถิติทั้งหมด']];
+ const items=[['online','🎮 ควิซปาร์ตี้ · เพื่อน · แข่งออนไลน์','ห้องควิซหลายคนแบบตอบเร็วได้คะแนน · เพิ่มเพื่อนดูว่าใครออนไลน์ เรียนถึงไหน · กระดานคะแนน · ดวล 1v1'],['account','👤 บัญชี · ล็อกอิน / ย้ายข้อมูล','ล็อกอินอีเมลเพื่อเก็บความคืบหน้าบนคลาวด์ ใช้ได้หลายเครื่อง · ย้ายข้อมูลจากแอปใน Claude'],['songs','🎤 เพลงแต่งใหม่ 20 เพลง','เพลงจีนแต่งใหม่ เนื้อร้อง+พินอิน+คำแปล เปิดเป็นคาราโอเกะ หรือคัดลอกไปสร้างเสียงร้องจริง'],['exam','📝 ศูนย์สอบ HSK','ข้อสอบจำลอง HSK 1–6 ระดับละ 10 ชุด · ฟัง คำศัพท์ เติมคำ เรียงประโยค อ่าน'],['taiwan','🇹🇼 ภาษาจีนไต้หวัน','ตัวเต็ม · จู้อิน ㄅㄆㄇ · ศัพท์/สำเนียง/วลีไต้หวัน · บทอ่าน'],['practice','ฝึกประโยค','เรียงประโยค แต่งประโยค แปล ฟังแล้วเขียน'],['quiz','แบบทดสอบ','5 รูปแบบ เลือกชุดคำได้'],['mock','ข้อสอบจำลอง HSK 6','ฟัง คำศัพท์ ไวยากรณ์ อ่าน จับเวลา ให้คะแนนเต็ม 300'],['grammar','ไวยากรณ์สำคัญ','28 โครงสร้าง พร้อมตัวอย่างและถาม AI'],['confuse','คำที่สับสนบ่อย','29 คู่ เช่น 以为/认为 พร้อมแบบฝึก'],['chengyu','成语 สำนวน','49 สำนวนที่ใช้บ่อย ท่องและทดสอบ'],['radical','部首 ส่วนประกอบอักษร','39 部首 เรียนอักษรจากชิ้นส่วน'],['badges','เลเวล · เหรียญ · ปฏิทิน','XP เป้ารายสัปดาห์ และสถิติทั้งหมด']];
  V.innerHTML=`<h2>ฝึกเพิ่มเติม</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:14px">${items.map(([k,n,d])=>`<button class="art" data-go="${k}"><b style="font-size:18px">${n}</b><span class="muted">${d}</span></button>`).join('')}</div>`;
  V.onclick=e=>{const g=e.target.closest('[data-go]');if(g)location.hash=g.dataset.go};
 }
@@ -2936,11 +2946,11 @@ function online(){
  V.innerHTML=`<div class="row" style="justify-content:space-between"><button class="btn" data-go="more">‹ ฝึกเพิ่มเติม</button><span class="lbl" id="onst">กำลังเชื่อมต่อ…</span></div>
  <h2 style="margin-top:10px">🌐 แข่งกับเพื่อน</h2>
  <div class="card" style="margin-bottom:12px"><label class="lbl">ชื่อที่เพื่อนเห็น</label><div class="row" style="flex-wrap:nowrap;gap:6px;margin-top:4px"><input type="text" id="onname" maxlength="20" value="${esc(nm)}" placeholder="เช่น ต้น" style="flex:1"><button class="btn pri" id="onsave">${S.online?'บันทึก':'เข้าร่วม'}</button></div>${S.online?'':'<p class="lbl" style="margin:6px 0 0">กดเข้าร่วมแล้ว คะแนน XP สัปดาห์นี้ คำที่จำได้ และวันต่อเนื่องจะขึ้นกระดานให้เพื่อนเห็น</p>'}</div>
- <div class="chips" style="margin-bottom:10px"><button class="chip" data-ot="lb" aria-pressed="${ON.tab==='lb'}">🏆 อันดับสัปดาห์นี้</button><button class="chip" data-ot="duel" aria-pressed="${ON.tab==='duel'}">⚔️ ดวลสด 1v1</button></div>
+ <div class="chips" style="margin-bottom:10px"><button class="chip" data-ot="lb" aria-pressed="${ON.tab==='lb'}">🏆 อันดับสัปดาห์นี้</button><button class="chip" data-ot="party" aria-pressed="${ON.tab==='party'}">🎮 ควิซปาร์ตี้</button><button class="chip" data-ot="duel" aria-pressed="${ON.tab==='duel'}">⚔️ ดวล 1v1</button><button class="chip" data-ot="friends" aria-pressed="${ON.tab==='friends'}">👥 เพื่อน</button></div>
  <div id="onbody"></div>`;
  V.onclick=onClick;
- fbInit().then(()=>{const s=$('#onst');if(s)s.textContent='🟢 ออนไลน์';if(S.online)lbPush(true);onRender()}).catch(e=>{const s=$('#onst');if(s)s.textContent='🔴 เชื่อมต่อไม่ได้';const b=$('#onbody');if(b)b.innerHTML=`<div class="card"><p>เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจว่าต่อเน็ตอยู่ แล้วลองใหม่</p><p class="lbl">${esc(String(e&&e.message||e))}</p><button class="btn" id="onretry">ลองใหม่</button></div>`})}
-function onRender(){const b=$('#onbody');if(!b)return;if(ON.lbUnsub&&ON.tab!=='lb'){ON.lbUnsub();ON.lbUnsub=null}
+ fbInit().then(()=>{const s=$('#onst');if(s)s.textContent='🟢 ออนไลน์';if(S.online){lbPush(true);presence(true)}onRender()}).catch(e=>{const s=$('#onst');if(s)s.textContent='🔴 เชื่อมต่อไม่ได้';const b=$('#onbody');if(b)b.innerHTML=`<div class="card"><p>เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจว่าต่อเน็ตอยู่ แล้วลองใหม่</p><p class="lbl">${esc(String(e&&e.message||e))}</p><button class="btn" id="onretry">ลองใหม่</button></div>`})}
+function onRender(){const b=$('#onbody');if(!b)return;if(ON.lbUnsub&&ON.tab!=='lb'){ON.lbUnsub();ON.lbUnsub=null}if(ON.tab==='party'){ptDraw();return}if(ON.tab==='friends'){if(!FR.unsubs.length&&frList().length)frWatch();frDraw();return}
  if(ON.tab==='lb'){b.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><b>สัปดาห์เริ่ม ${monKey()}</b><span class="lbl">รีเซ็ตทุกวันจันทร์</span></div><div id="lblist" style="margin-top:8px"><p class="lbl">กำลังโหลด…</p></div></div>`;
   if(!ON.lbUnsub)ON.lbUnsub=FB.db.collection('lb').doc(monKey()).collection('u').orderBy('xp','desc').limit(50).onSnapshot(q=>{const L=$('#lblist');if(!L)return;const rows=q.docs.map(d=>({id:d.id,...d.data()}));
    L.innerHTML=rows.length?rows.map((r,i)=>`<div class="lbrow ${r.id===FB.uid?'me':''}"><span class="lbn">${['🥇','🥈','🥉'][i]||i+1}</span><span class="lbname">${esc(r.name||'?')}${r.id===FB.uid?' (คุณ)':''}</span><span class="lbx"><b>${(r.xp|0).toLocaleString()}</b> XP</span><span class="lbl">จำได้ ${r.m|0} · 🔥${r.st|0}</span></div>`).join(''):'<p class="lbl">ยังไม่มีใครขึ้นกระดานสัปดาห์นี้ · เรียนแล้วชวนเพื่อนเข้าร่วมเลย</p>'},e=>{const L=$('#lblist');if(L)L.innerHTML=`<p class="lbl">โหลดไม่ได้: ${esc(e.message)}</p>`});return}
@@ -2959,7 +2969,20 @@ async function onClick(e){const t=e.target,g=t.closest('[data-go]');if(g){onLeav
  if(t.id==='onjoin'){if(!oName()){toast('ตั้งชื่อด้านบนก่อน');return}joinRoom(($('#oncode').value||'').trim().toUpperCase());return}
  if(t.id==='onleave'){onLeave(true);onRender();return}
  if(t.id==='onrematch'){rematch();return}
- const an=t.closest('[data-oa]');if(an&&ON.game)answer(+an.dataset.oa)}
+ const an=t.closest('[data-oa]');if(an&&ON.game){answer(+an.dataset.oa);return}
+ const needName=()=>{if(!oName()){toast('ตั้งชื่อด้านบนแล้วกดเข้าร่วมก่อน');return true}return false};
+ const pl=t.closest('[data-plang]');if(pl){PT.lang=pl.dataset.plang;PT.lv=null;ptDraw();return}
+ const pv=t.closest('[data-plv]');if(pv){PT.lv=pv.dataset.plv;ptDraw();return}
+ const pn=t.closest('[data-pn]');if(pn){PT.n=+pn.dataset.pn;ptDraw();return}
+ const pd=t.closest('[data-pd]');if(pd){PT.dur=+pd.dataset.pd;ptDraw();return}
+ if(t.id==='ptcreate'){if(!needName())ptCreate();return}
+ if(t.id==='ptjoin'){if(!needName())ptJoin($('#ptcode').value);return}
+ if(t.id==='ptstart'){ptStart();return}if(t.id==='ptagain'){ptAgain();return}
+ if(t.id==='ptleave'){ptLeave(true);ptDraw();return}
+ const pa=t.closest('[data-pa]');if(pa){ptAnswer(+pa.dataset.pa);return}
+ if(t.id==='fradd'){if(!needName())frAdd($('#frcode').value);return}
+ if(t.id==='frcopy'){const c=FR.code||'';try{navigator.clipboard.writeText(c);toast('คัดลอกรหัส '+c)}catch(_){toast(c)}return}
+ const fd=t.closest('[data-frdel]');if(fd){frSave(frList().filter(x=>x!==fd.dataset.frdel));frWatch();frDraw();return}}
 const RC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 async function createRoom(){const code=Array.from({length:4},()=>RC[Math.floor(Math.random()*RC.length)]).join('');
  try{await FB.db.collection('rooms').doc(code).set({host:FB.uid,hname:oName(),guest:null,gname:'',lv:ON.lv,n:10,seed:code+Date.now(),st:'wait',sc:{},ix:{},ts:Date.now()});watchRoom(code)}catch(e){toast('สร้างห้องไม่ได้: '+e.message)}}
@@ -3092,6 +3115,99 @@ function lpAccRender(){const el=$('#lpacc');if(!el)return;if(IN_CLAUDE){el.inner
   const h=$('#accTg');if(h)h.textContent=isReal(u)?'✅':'👤'}).catch(()=>{const b=el.querySelector('[data-lpacc]');if(b)b.innerHTML='👤 เข้าสู่ระบบ (ต้องต่อเน็ต)'})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lpacc]')){ssSet('hskth.entered');closePicker();location.hash='account';return}if(e.target.closest('#accTg'))location.hash='account'});
 setTimeout(()=>{if(IN_CLAUDE)return;fbInit().then(()=>{const h=$('#accTg');if(h)h.textContent=isReal(firebase.auth().currentUser)?'✅':'👤'}).catch(()=>{})},2500);
+/* ================= QUIZ PARTY (multiplayer, Kahoot-style) + FRIENDS & PRESENCE ================= */
+const BANK={};
+async function getBank(lang){if(BANK[lang])return BANK[lang];let out={};
+ if(lang==='zh'){let ws=W;if(!ws||!ws.length){const d=await fetch('data.json').then(r=>r.json());ws=d.words.map(a=>({id:a[0],l:a[1],h:a[2],p:a[3],th:a[6]}))}
+  for(const w of ws){const k=String(w.l);(out[k]=out[k]||[]).push({id:w.id,t:w.h,p:w.p,th:w.th})}}
+ else{const d=await fetch('lang/'+lang+'.json').then(r=>r.json());d.words.forEach((a,i)=>{const k=String(a[0]);(out[k]=out[k]||[]).push({id:lang+i,t:a[1],th:a[3]})})}
+ return BANK[lang]=out}
+const PLV={zh:['1','2','3','4','5','6'],en:['A1','A2','B1','B2','ENG'],de:['A1','A2','B1','ENG'],vi:['1','2','3']};
+const PCOL=['#e53935','#1e88e5','#f9a825','#43a047'],PSHP=['▲','◆','●','■'];
+function partyQs(bank,lv,n,seed,lang){const rng=mkRng(seed),pool=(lv==='mix'?Object.values(bank).flat():(bank[lv]||[])).filter(x=>x.t&&x.th);const qs=[],used=new Set();const pick=()=>pool[Math.floor(rng()*pool.length)];
+ while(qs.length<n&&used.size<pool.length){const w=pick();if(used.has(w.id))continue;used.add(w.id);const types=lang==='zh'&&w.p?[0,1,2]:[0,1];const ty=types[qs.length%types.length];
+  const opts=[w];let g=0;while(opts.length<4&&g++<300){const x=pick();if(!opts.some(o=>o.id===x.id||o.th===x.th||o.t===x.t||(ty===2&&o.p===x.p)))opts.push(x)}
+  for(let i=opts.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+  qs.push({ty,w,opts,ans:opts.findIndex(o=>o.id===w.id)})}return qs}
+const PT={code:null,g:null,players:[],unsubG:null,unsubP:null,qs:null,qsKey:'',seenQi:-1,seenAt:0,my:{},hostTimer:null,lv:null,lang:null,n:10,dur:15,err:'',rewarded:false,revealAt:0};
+function ptLeave(del){if(PT.unsubG)PT.unsubG();if(PT.unsubP)PT.unsubP();clearInterval(PT.hostTimer);PT.unsubG=PT.unsubP=null;PT.hostTimer=null;
+ if(del&&PT.g&&PT.g.host===FB.uid&&PT.code)FB.db.collection('games').doc(PT.code).delete().catch(()=>{});PT.code=null;PT.g=null;PT.players=[];PT.qs=null;PT.qsKey='';PT.my={};PT.rewarded=false}
+async function ptCreate(){const code=Array.from({length:5},()=>'0123456789'[Math.floor(Math.random()*10)]).join('');const lang=PT.lang||LANG||'zh',lv=PT.lv||PLV[lang][0];
+ try{await FB.db.collection('games').doc(code).set({host:FB.uid,hname:oName(),lang,lv,n:PT.n,dur:PT.dur*1000,seed:code+':'+Date.now(),st:'lobby',qi:-1,ts:Date.now()});await ptJoin(code)}catch(e){toast('สร้างห้องไม่ได้: '+e.message)}}
+async function ptJoin(code){PT.err='';code=String(code||'').replace(/\D/g,'');if(code.length!==5){PT.err='รหัสห้องต้องเป็นตัวเลข 5 หลัก';onRender();return}
+ try{const d=await FB.db.collection('games').doc(code).get();if(!d.exists)throw new Error('ไม่พบห้องนี้');if(d.data().st==='end')throw new Error('เกมนี้จบไปแล้ว');
+  await FB.db.collection('games').doc(code).collection('p').doc(FB.uid).set({name:oName(),score:0,qi:-1,ok:false,gain:0,streak:0,ts:Date.now()});PT.code=code;ptWatch()}catch(e){PT.err=e.message;onRender()}}
+function ptWatch(){const ref=FB.db.collection('games').doc(PT.code);
+ PT.unsubG=ref.onSnapshot(async d=>{if(!d.exists){toast('ห้องถูกปิดแล้ว');ptLeave();onRender();return}PT.g=d.data();const g=PT.g;
+  const key=g.seed+'|'+g.lv+'|'+g.lang;if(PT.qsKey!==key){const fresh=!!PT.qsKey;PT.qsKey=key;PT.qs=null;PT.my={};PT.rewarded=false;if(fresh&&g.st==='lobby')ref.collection('p').doc(FB.uid).set({name:oName(),score:0,qi:-1,ok:false,gain:0,streak:0,ts:Date.now()}).catch(()=>{});const bank=await getBank(g.lang);PT.qs=partyQs(bank,g.lv,g.n,g.seed,g.lang)}
+  if(g.qi!==PT.seenQi){PT.seenQi=g.qi;PT.seenAt=Date.now()}if(g.st==='reveal'&&!PT.revealAt)PT.revealAt=Date.now();if(g.st!=='reveal')PT.revealAt=0;
+  if(g.host===FB.uid&&!PT.hostTimer)PT.hostTimer=setInterval(ptHostTick,400);if(ON.tab==='party')ptDraw()});
+ PT.unsubP=ref.collection('p').onSnapshot(q=>{PT.players=q.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>b.score-a.score);if(ON.tab==='party')ptDraw()})}
+async function ptHostTick(){const g=PT.g;if(!g||g.host!==FB.uid)return;const ref=FB.db.collection('games').doc(PT.code),now=Date.now();
+ if(g.st==='q'){const el=now-PT.seenAt,all=PT.players.length&&PT.players.every(p=>p.qi===g.qi);if(el>g.dur+600||all){await ref.update({st:'reveal'}).catch(()=>{})}}
+ else if(g.st==='reveal'){if(PT.revealAt&&now-PT.revealAt>5000){PT.revealAt=0;if(g.qi+1>=g.n)await ref.update({st:'end'}).catch(()=>{});else await ref.update({st:'q',qi:g.qi+1}).catch(()=>{})}}}
+async function ptStart(){if(!PT.g||PT.g.host!==FB.uid)return;await FB.db.collection('games').doc(PT.code).update({st:'q',qi:0,ts:Date.now()}).catch(e=>toast(e.message))}
+async function ptAgain(){if(!PT.g||PT.g.host!==FB.uid)return;await FB.db.collection('games').doc(PT.code).update({st:'lobby',qi:-1,seed:PT.code+':'+Date.now()}).catch(()=>{})}
+async function ptAnswer(k){const g=PT.g;if(!g||g.st!=='q'||PT.my[g.qi]!=null)return;const q=PT.qs[g.qi];const ms=Date.now()-PT.seenAt;const ok=k===q.ans;
+ const me=PT.players.find(p=>p.id===FB.uid)||{score:0,streak:0};const streak=ok?(me.streak|0)+1:0;const gain=ok?Math.round(1000*(1-Math.min(ms,g.dur)/g.dur/2))+(streak>=3?100:0):0;
+ PT.my[g.qi]={k,ok,gain};sfx(ok?'ok':'bad');ptDraw();
+ await FB.db.collection('games').doc(PT.code).collection('p').doc(FB.uid).update({score:(me.score|0)+gain,qi:g.qi,ok,gain,streak,ts:Date.now()}).catch(()=>{})}
+function ptRank(lim){const me=FB.uid;return PT.players.slice(0,lim||50).map((p,i)=>`<div class="lbrow ${p.id===me?'me':''}"><span class="lbn">${['🥇','🥈','🥉'][i]||i+1}</span><span class="lbname">${esc(p.name||'?')}${p.id===me?' (คุณ)':''}</span><span class="lbx"><b>${(p.score|0).toLocaleString()}</b></span>${p.streak>=2?`<span class="lbl">🔥 ถูกติดกัน ${p.streak}</span>`:'<span></span>'}</div>`).join('')}
+function ptPrompt(q,lang){const w=q.w;if(q.ty===1)return`<div class="ptq">${esc(w.th)}</div><p class="lbl">เลือก${lang==='zh'?'คำจีน':'คำศัพท์'}ที่ตรงกับความหมาย</p>`;if(q.ty===2)return`<div class="ptq hz">${esc(w.t)}</div><p class="lbl">เลือกพินอินที่ถูกต้อง</p>`;return`<div class="ptq ${lang==='zh'?'hz':''}">${esc(w.t)}</div>${lang==='zh'&&w.p?'':''}<p class="lbl">เลือกความหมาย</p>`}
+const optTxt=(q,o,lang)=>q.ty===1?`<span class="${lang==='zh'?'hz':''}" style="font-size:22px">${esc(o.t)}</span>`:q.ty===2?esc(o.p):esc(o.th);
+function ptDraw(){const b=$('#onbody');if(!b)return;const g=PT.g,me=FB.uid;
+ if(!PT.code||!g){const lang=PT.lang||LANG||'zh';const lvs=PLV[lang]||PLV.zh;if(!PT.lv||!lvs.includes(PT.lv)&&PT.lv!=='mix')PT.lv=lvs[Math.min(3,lvs.length-1)];
+  b.innerHTML=`<div class="card"><h3 style="margin-top:0">🎮 สร้างห้องควิซปาร์ตี้</h3><p class="lbl">เล่นได้หลายคนพร้อมกัน · ทุกคนเห็นคำถามเดียวกัน · ตอบถูกและเร็วได้คะแนนมาก · ถูกติดกัน 3 ข้อขึ้นไปได้โบนัส</p>
+   <label class="lbl">ภาษา</label><div class="chips" style="flex-wrap:wrap;margin:4px 0 8px">${LANGS.map(([c,f,n])=>`<button class="chip" data-plang="${c}" aria-pressed="${lang===c}">${f} ${esc(n)}</button>`).join('')}</div>
+   <label class="lbl">ระดับ</label><div class="chips" style="flex-wrap:wrap;margin:4px 0 8px">${lvs.map(k=>`<button class="chip" data-plv="${k}" aria-pressed="${PT.lv===k}">${lang==='zh'?'HSK '+k:k}</button>`).join('')}<button class="chip" data-plv="mix" aria-pressed="${PT.lv==='mix'}">🎲 รวมทุกระดับ</button></div>
+   <label class="lbl">จำนวนข้อ · เวลาต่อข้อ</label><div class="chips" style="flex-wrap:wrap;margin:4px 0 8px">${[10,15,20].map(n=>`<button class="chip" data-pn="${n}" aria-pressed="${PT.n===n}">${n} ข้อ</button>`).join('')}${[10,15,20].map(s=>`<button class="chip" data-pd="${s}" aria-pressed="${PT.dur===s}">${s} วิ</button>`).join('')}</div>
+   <button class="btn pri" id="ptcreate">🎮 สร้างห้อง</button></div>
+   <div class="card" style="margin-top:12px"><h3 style="margin-top:0">เข้าห้อง</h3><div class="row" style="flex-wrap:nowrap;gap:6px"><input type="text" inputmode="numeric" id="ptcode" maxlength="5" placeholder="เลขห้อง 5 หลัก" style="flex:1;font-size:22px;letter-spacing:6px"><button class="btn pri" id="ptjoin">เข้าร่วม</button></div>${PT.err?`<p class="fb no" style="margin-top:8px">${esc(PT.err)}</p>`:''}</div>`;return}
+ const host=g.host===me,L=LANGS.find(x=>x[0]===g.lang)||[g.lang,'',g.lang];
+ if(g.st==='lobby'){b.innerHTML=`<div class="card" style="text-align:center"><p class="lbl">${L[1]} ${esc(L[2])} · ${g.lv==='mix'?'รวมทุกระดับ':(g.lang==='zh'?'HSK '+g.lv:g.lv)} · ${g.n} ข้อ · ${g.dur/1000} วิ/ข้อ</p><p style="margin:4px 0">เลขห้อง</p><div class="oncode">${esc(PT.code)}</div><p class="lbl">ให้เพื่อนเปิดแอป › ฝึก › แข่งกับเพื่อน › 🎮 ควิซปาร์ตี้ › ใส่เลขห้อง</p>
+   <h3>ผู้เล่น ${PT.players.length} คน</h3><div class="ptplayers">${PT.players.map(p=>`<span class="ptpl">${esc(p.name||'?')}${p.id===g.host?' 👑':''}</span>`).join('')}</div>
+   <div class="row" style="justify-content:center;gap:8px;margin-top:14px">${host?`<button class="btn pri" id="ptstart" ${PT.qs?'':'disabled'}>▶ เริ่มเกม</button>`:'<p class="lbl">รอเจ้าของห้องกดเริ่ม…</p>'}<button class="btn" id="ptleave">ออก</button></div></div>`;return}
+ if(!PT.qs){b.innerHTML='<div class="card"><div class="spin"></div></div>';return}
+ if(g.st==='end'){const rank=PT.players.findIndex(p=>p.id===me);if(!PT.rewarded&&rank>=0){PT.rewarded=true;const xp=[50,35,25][rank]||15;addXP(xp,'party');sfx(rank===0?'win':'ok')}
+  const top=PT.players.slice(0,3);b.innerHTML=`<div class="card" style="text-align:center"><h2 style="margin-top:0">🏁 จบเกม</h2><div class="podium">${[1,0,2].map(i=>top[i]?`<div class="pod p${i+1}"><b>${esc(top[i].name)}</b><span>${(top[i].score|0).toLocaleString()}</span><div class="podb">${i+1}</div></div>`:'<div></div>').join('')}</div>
+   ${rank>=0?`<p>คุณได้อันดับ <b>${rank+1}</b> จาก ${PT.players.length} คน · +${[50,35,25][rank]||15} XP</p>`:''}<div style="text-align:left">${ptRank()}</div>
+   <div class="row" style="justify-content:center;gap:8px;margin-top:10px">${host?'<button class="btn pri" id="ptagain">🔁 เล่นอีกรอบ (ห้องเดิม)</button>':''}<button class="btn" id="ptleave">ออกจากห้อง</button></div></div>`;return}
+ const q=PT.qs[g.qi];if(!q){b.innerHTML='<div class="card"><div class="spin"></div></div>';return}const mine=PT.my[g.qi],answered=PT.players.filter(p=>p.qi===g.qi).length;
+ if(g.st==='reveal'){const meP=PT.players.find(p=>p.id===me)||{};const r=PT.my[g.qi];
+  b.innerHTML=`<div class="card"><p class="lbl">ข้อ ${g.qi+1}/${g.n} · เฉลย</p>${ptPrompt(q,g.lang)}<div class="ptopts">${q.opts.map((o,k)=>`<div class="ptopt ${k===q.ans?'ok':'dim'}" style="--c:${PCOL[k]}"><span class="pts">${PSHP[k]}</span>${optTxt(q,o,g.lang)}</div>`).join('')}</div>
+   <p style="text-align:center;font-size:20px;margin:12px 0">${r?(r.ok?`✅ ถูก! +${r.gain}`:'❌ ผิด'):'⏰ หมดเวลา'}${meP.streak>=2?` · 🔥 ${meP.streak}`:''}</p><h3>อันดับตอนนี้</h3>${ptRank(5)}</div>`;return}
+ const left=Math.max(0,g.dur-(Date.now()-PT.seenAt));
+ b.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><span class="lbl">ข้อ ${g.qi+1}/${g.n}</span><span class="lbl">ตอบแล้ว ${answered}/${PT.players.length}</span></div><div class="pttime"><div id="pttbar" style="width:${left/g.dur*100}%"></div></div>
+  ${ptPrompt(q,g.lang)}<div class="ptopts">${q.opts.map((o,k)=>`<button class="ptopt ${mine?(mine.k===k?'pick':'dim'):''}" data-pa="${k}" style="--c:${PCOL[k]}" ${mine?'disabled':''}><span class="pts">${PSHP[k]}</span>${optTxt(q,o,g.lang)}</button>`).join('')}</div>
+  ${mine?'<p style="text-align:center" class="lbl">ส่งคำตอบแล้ว · รอเพื่อน…</p>':''}</div>`;
+ const bar=$('#pttbar');if(bar){bar.style.transition='none';requestAnimationFrame(()=>{bar.style.transition=`width ${left}ms linear`;bar.style.width='0%'})}}
+/* ---- friends & presence ---- */
+const FR={codeLoaded:false,code:null,unsubs:[],data:{},err:''};
+const frList=()=>{try{return JSON.parse(localStorage.getItem('hskth.friends')||'[]')}catch(e){return[]}};
+const frSave=l=>{try{localStorage.setItem('hskth.friends',JSON.stringify(l))}catch(e){}};
+async function myCode(){if(FR.code)return FR.code;const p=await FB.db.collection('pub').doc(FB.uid).get();if(p.exists&&p.data().code){FR.code=p.data().code;return FR.code}
+ for(let t=0;t<6;t++){const c=Array.from({length:6},()=>RC[Math.floor(Math.random()*RC.length)]).join('');const ref=FB.db.collection('codes').doc(c);const ex=await ref.get();if(ex.exists)continue;await ref.set({uid:FB.uid});FR.code=c;await presence(true);return c}throw new Error('สร้างรหัสไม่ได้')}
+let presLast=0;
+async function presence(force,away){if(!S.online||!oName()||IN_CLAUDE||!FB)return;if(!force&&Date.now()-presLast<55000)return;presLast=Date.now();
+ const page={home:'หน้าแรก',words:'คำศัพท์',cards:'แฟลชการ์ด',talk:'ฝึกพูด',more:'ฝึกเพิ่มเติม',write:'ฝึกเขียน',read:'อ่าน',intern:'ศัพท์ฝึกงาน',exam:'ศูนย์สอบ',online:'แข่งกับเพื่อน',quiz:'แบบทดสอบ'}[(location.hash||'#home').slice(1).split('/')[0]]||'เรียนอยู่';
+ const m=Object.values(S.srs||{}).filter(c=>c.i>=21).length;const L=LANGS.find(x=>x[0]===(LANG||'zh'));
+ try{await FB.db.collection('pub').doc(FB.uid).set({name:oName(),code:FR.code||null,ls:Date.now(),away:!!away,page,lang:L?L[1]+' '+L[2]:'',dxp:S.xpDay[dkey()]||0,wxp:monXP(),xp:S.xp|0,m,st:streak(),lvl:lvlOf(S.xp)},{merge:true})}catch(e){}}
+setInterval(()=>presence(false),60000);setTimeout(()=>{if(S.online&&!IN_CLAUDE)fbInit().then(()=>presence(true)).catch(()=>{})},7000);
+document.addEventListener('visibilitychange',()=>{if(FB)presence(true,document.hidden)});addEventListener('hashchange',()=>{if(FB)setTimeout(()=>presence(true),300)});
+function frWatch(){FR.unsubs.forEach(u=>u());FR.unsubs=frList().map(uid=>FB.db.collection('pub').doc(uid).onSnapshot(d=>{FR.data[uid]=d.exists?d.data():null;if(ON.tab==='friends')frDraw()}))}
+function ago(t){const s=(Date.now()-t)/1000;if(s<90)return'เมื่อสักครู่';if(s<3600)return Math.round(s/60)+' นาทีที่แล้ว';if(s<86400)return Math.round(s/3600)+' ชม.ที่แล้ว';return Math.round(s/86400)+' วันที่แล้ว'}
+async function frAdd(code){FR.err='';code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){FR.err='รหัสเพื่อนมี 6 ตัว';frDraw();return}
+ try{const d=await FB.db.collection('codes').doc(code).get();if(!d.exists)throw new Error('ไม่พบรหัสนี้');const uid=d.data().uid;if(uid===FB.uid)throw new Error('นี่คือรหัสของคุณเอง');const l=frList();if(!l.includes(uid)){l.push(uid);frSave(l)}frWatch();toast('เพิ่มเพื่อนแล้ว')}catch(e){FR.err=e.message;frDraw()}}
+function frDraw(){const b=$('#onbody');if(!b)return;const l=frList();
+ const cards=l.map(uid=>{const p=FR.data[uid];if(p===undefined)return`<div class="frc"><div class="spin" style="width:20px;height:20px"></div></div>`;if(!p)return`<div class="frc"><b>ผู้ใช้ไม่พบ</b><button class="btn" data-frdel="${uid}">ลบ</button></div>`;
+  const on=!p.away&&Date.now()-p.ls<150000;return`<div class="frc"><div class="frtop"><span class="frdot ${on?'on':''}"></span><b>${esc(p.name||'?')}</b><span class="lbl">${on?'ออนไลน์ · '+esc(p.page||''):'ออฟไลน์ · '+ago(p.ls||0)}</span></div>
+   <div class="frstats"><span>${esc(p.lang||'')}</span><span>เลเวล <b>${p.lvl|0}</b></span><span>วันนี้ <b>${(p.dxp|0).toLocaleString()}</b> XP</span><span>สัปดาห์นี้ <b>${(p.wxp|0).toLocaleString()}</b> XP</span><span>จำได้ <b>${(p.m|0).toLocaleString()}</b> คำ</span><span>🔥 ${p.st|0} วัน</span></div>
+   <button class="btn frdel" data-frdel="${uid}" aria-label="ลบเพื่อน">ลบ</button></div>`}).join('');
+ b.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div><p class="lbl" style="margin:0">รหัสเพื่อนของคุณ</p><div class="oncode" style="font-size:36px;letter-spacing:6px" id="frmy">${esc(FR.code||'……')}</div></div><button class="btn" id="frcopy">📋 คัดลอก</button></div>
+  <div class="row" style="flex-wrap:nowrap;gap:6px;margin-top:8px"><input type="text" id="frcode" maxlength="6" placeholder="ใส่รหัสเพื่อน 6 ตัว" style="flex:1;text-transform:uppercase;letter-spacing:3px"><button class="btn pri" id="fradd">＋ เพิ่มเพื่อน</button></div>${FR.err?`<p class="fb no" style="margin-top:8px">${esc(FR.err)}</p>`:''}</div>
+  <h3 style="margin:14px 0 8px">เพื่อน ${l.length} คน</h3>${cards||'<p class="lbl">ยังไม่มีเพื่อน · ส่งรหัสของคุณให้เพื่อน หรือใส่รหัสเพื่อนด้านบน</p>'}`;
+ if(!FR.code)myCode().then(()=>{const m=$('#frmy');if(m)m.textContent=FR.code}).catch(e=>{FR.err=e.message})}
+
 /* ---- settings panel ---- */
 function openUI(){let d=$('#uipanel');if(d){d.remove();return}d=document.createElement('div');d.id='uipanel';d.className='uip';sfx('open');
  d.innerHTML=`<div class="uip-box" role="dialog" aria-label="ตั้งค่าธีมและเสียง"><div class="row" style="justify-content:space-between"><h3 style="margin:0">⚙️ ตั้งค่า</h3><button class="btn" id="uix">✕</button></div>

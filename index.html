@@ -200,6 +200,8 @@ mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <style>
 /* write */
+body.hasyt{padding-bottom:250px}
+.updgo{margin-top:22px;min-height:56px;padding:0 34px;font-size:19px;font-weight:700;border-radius:16px;background:#ffd27a;color:#5a1210;border:0;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .lp-acc{margin:4px 0 6px}.lp-accb{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.92);color:#7a1a14;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}.lp-accb.in{background:rgba(255,255,255,.16);color:inherit}
 .lbrow{display:grid;grid-template-columns:40px 1fr auto;gap:2px 8px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line)}.lbrow .lbl{grid-column:2/4}.lbrow.me{background:rgba(200,40,40,.08);border-radius:10px}.lbn{font-size:20px;text-align:center;grid-row:1/3}.lbname{font-weight:600}
 .oncode{font-size:56px;font-weight:800;letter-spacing:10px;margin:6px 0;color:var(--red)}
@@ -441,7 +443,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-24';
+const APP_VER='2026.12.13-25';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -2327,7 +2329,7 @@ async function checkUpdate(manual){
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();UPD.latest=j.v;UPD.notes=j.notes||'';
   const has=!!j.v&&j.v!==APP_VER;showUpdBar(has);if(manual)toast(has?'มีเวอร์ชันใหม่ '+j.v:'เป็นเวอร์ชันล่าสุดแล้ว ('+APP_VER+')');return has}catch(e){if(manual)toast('ตรวจอัปเดตไม่ได้ (ออฟไลน์?)');return false}
 }
-function showUpdBar(on){let b=$('#updbar');if(!on){if(b)b.remove();return}if(b)return;b=document.createElement('div');b.id='updbar';b.className='updbar';
+function showUpdBar(on){let b=$('#updbar');if(!on){if(b)b.remove();return}if(!window.__updating&&!$('#updforce')){const f=document.createElement('div');f.id='updforce';f.className='updfs';f.innerHTML=`<div class="updin"><div class="updseal">词</div><h2>มีอัปเดตใหม่</h2><p class="updver">${esc(APP_VER)} → <b>${esc(UPD.latest||'')}</b></p>${UPD.notes?`<p class="updnote">${esc(UPD.notes)}</p>`:''}<button class="btn updgo" id="updNow">⬇️ อัปเดตเลย</button><p class="updsmall">ต้องอัปเดตก่อนใช้งานต่อ · ความคืบหน้าการเรียนไม่หาย</p></div>`;document.body.appendChild(f);document.body.style.overflow='hidden'}return;if(b)return;b=document.createElement('div');b.id='updbar';b.className='updbar';
  b.innerHTML=`<span><b>มีเวอร์ชันใหม่</b> ${esc(UPD.notes)}</span><button class="btn pri" id="updGo">อัปเดตเลย</button><button class="btn" id="updX" aria-label="ปิด">×</button>`;document.body.appendChild(b)}
 const UPD_FILES=['index.html','data.json','read.json','mywords.json','conv.json','tw.json','sbank.json','wx.json','songs.json','creator.jpg','comp.json','lang/en.json','lang/de.json','lang/vi.json','charpy.json','extra.json','hanzi-writer.min.js',...Array.from({length:64},(_,i)=>`hw/${i}.json`)];
 function updScreen(){let d=$('#updfs');if(d)return d;d=document.createElement('div');d.id='updfs';d.className='updfs';
@@ -2337,7 +2339,7 @@ function updScreen(){let d=$('#updfs');if(d)return d;d=document.createElement('d
 function updSet(p,t){const f=$('#updfill'),c=$('#updpct'),st=$('#updstep');p=Math.max(0,Math.min(100,p));if(f)f.style.width=p+'%';if(c)c.textContent=Math.round(p)+'%';if(t&&st)st.textContent=t}
 async function doUpdate(){
  if(window.__updating)return;window.__updating=true;try{save()}catch(e){}try{stopMusic()}catch(e){}
- updScreen();updSet(2,'บันทึกความคืบหน้า…');await new Promise(r=>setTimeout(r,250));
+ {const f=$('#updforce');if(f)f.remove()}updScreen();updSet(2,'บันทึกความคืบหน้า…');await new Promise(r=>setTimeout(r,250));
  updSet(5,'ล้างไฟล์เวอร์ชันเก่า…');
  try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
  try{if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}}catch(e){}
@@ -2351,7 +2353,7 @@ async function doUpdate(){
 }
 try{const v=sessionStorage.getItem('hskth.updated');if(v!==null){sessionStorage.removeItem('hskth.updated');setTimeout(()=>{const d=document.createElement('div');d.className='updfs updok';d.innerHTML=`<div class="updin"><div class="updseal">✓</div><h2>อัปเดตเรียบร้อย</h2><p class="updver">เวอร์ชัน <b>${esc(APP_VER)}</b></p></div>`;document.body.appendChild(d);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),500)},1400)},50)}}catch(e){}
 document.addEventListener('click',e=>{if(e.target.closest('#updGo')||e.target.closest('#updNow'))doUpdate();else if(e.target.closest('#updX'))showUpdBar(false);else if(e.target.closest('#updChk'))checkUpdate(true)});
-setTimeout(()=>checkUpdate(false),4000);setInterval(()=>checkUpdate(false),10*60*1000);
+setTimeout(()=>checkUpdate(false),1200);setInterval(()=>checkUpdate(false),10*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
 ['selectstart','contextmenu'].forEach(ev=>document.addEventListener(ev,e=>{const el=e.target.nodeType===3?e.target.parentElement:e.target;if(el&&el.closest&&el.closest('.nosel')&&!el.closest('input,textarea'))e.preventDefault()}));
 document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('#wbox'))e.preventDefault()},{passive:false});
@@ -2637,7 +2639,7 @@ function ytApi(cb){if(window.YT&&YT.Player)return cb();const prev=window.onYouTu
 function ytLoad(c){const p=c&&ytParse(c.u);if(!YTP||!p)return;try{if(p.id)YTP.loadVideoById(p.id);else YTP.loadPlaylist({list:p.list,listType:'playlist'})}catch(_){}}
 function ytBgUI(){let d=$('#ytbg');const c=ytCur();if(!c)return null;
  if(!d){d=document.createElement('div');d.id='ytbg';d.className='ytbg';d.innerHTML=`<div class="ytbgbar"><b id="ytbgt"></b><button class="btn" id="ytbgn" aria-label="เพลงถัดไป">⏭</button><button class="btn" id="ytbgm" aria-label="ย่อ/ขยาย">▾</button></div><div class="ytbgbox"><div id="ytbgp"></div></div><div class="ytcred" id="ytbgc"></div>`;document.body.appendChild(d)}
- $('#ytbgt').textContent='🎵 '+(c.n||'YouTube');$('#ytbgc').innerHTML=`เครดิต: เพลงและคลิปเป็นของช่องเจ้าของบน YouTube · <a href="${esc(ytWatch(c.u))}" target="_blank" rel="noopener">เปิดต้นฉบับ ↗</a>`;d.hidden=false;return d}
+ $('#ytbgt').textContent='🎵 '+(c.n||'YouTube');$('#ytbgc').innerHTML=`เครดิต: เพลงและคลิปเป็นของช่องเจ้าของบน YouTube · <a href="${esc(ytWatch(c.u))}" target="_blank" rel="noopener">เปิดต้นฉบับ ↗</a>`;d.hidden=false;document.body.classList.add('hasyt');return d}
 function ytBgStart(i){if(i!=null){UI.ytI=i;uiSave()}MUS.on=true;if(IN_CLAUDE){muHint();return}const c=ytCur();if(!c)return;ytBgUI();
  if(YTP){if(i!=null)ytLoad(c);else{try{YTP.playVideo();if(YTGEST)YTP.unMute()}catch(_){}}return}
  const p=ytParse(c.u);ytApi(()=>{if(YTP)return;YTP=new YT.Player('ytbgp',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:p.id||undefined,
@@ -2645,7 +2647,7 @@ function ytBgStart(i){if(i!=null){UI.ytI=i;uiSave()}MUS.on=true;if(IN_CLAUDE){mu
   events:{onReady:e=>{if(!UI.music){e.target.pauseVideo();return}e.target.playVideo();if(YTGEST)e.target.unMute();muHint()},
    onStateChange:e=>{if(e.data===0)ytBgNext()},onError:()=>setTimeout(ytBgNext,1500)}})})}
 function ytBgNext(){const n=UI.ytList.length;if(!n)return;UI.ytI=((UI.ytI|0)+1)%n;uiSave();ytBgUI();ytLoad(ytCur())}
-function ytBgStop(){try{if(YTP)YTP.pauseVideo()}catch(_){}const d=$('#ytbg');if(d)d.hidden=true}
+function ytBgStop(){try{if(YTP)YTP.pauseVideo()}catch(_){}const d=$('#ytbg');if(d)d.hidden=true;document.body.classList.remove('hasyt')}
 document.addEventListener('click',e=>{const id=e.target.id;if(id==='ytbgn')ytBgNext();else if(id==='ytbgm'){const d=$('#ytbg');d.classList.toggle('mini');e.target.textContent=d.classList.contains('mini')?'▴':'▾'}});
 function openSpotify(){if(!UI.spotify){toast('ใส่ลิงก์เพลย์ลิสต์ Spotify ใน ⚙️ ก่อน');return}if(UI.music){UI.music=false;uiSave();stopMusic()}mixWithOthers();window.open(UI.spotify,'_blank','noopener')}
 function applyTheme(){const t=UI.theme;if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t)}
@@ -2982,10 +2984,10 @@ function abToB64(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.lengt
 function b64ToU8(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
 async function packCode(){const s=JSON.stringify({v:1,app:'hskth',at:Date.now(),d:bundle()});
  try{const st=new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'));return 'HSK1:'+abToB64(await new Response(st).arrayBuffer())}catch(e){return 'HSK0:'+btoa(unescape(encodeURIComponent(s)))}}
-async function unpackCode(c){c=String(c||'').replace(/\s+/g,'');let s;
- if(c.startsWith('HSK1:')){const st=new Blob([b64ToU8(c.slice(5))]).stream().pipeThrough(new DecompressionStream('gzip'));s=await new Response(st).text()}
- else if(c.startsWith('HSK0:'))s=decodeURIComponent(escape(atob(c.slice(5))));else throw new Error('รหัสไม่ถูกต้อง');
- const o=JSON.parse(s);if(o.app!=='hskth'||!o.d)throw new Error('ไม่ใช่ข้อมูลของแอปนี้');return o}
+async function unpackCode(c){c=String(c||'').replace(/[\s\u200B-\u200D\uFEFF]+/g,'');const at=c.search(/HSK[01]:/);if(at>0)c=c.slice(at);let s;
+ if(c.startsWith('HSK1:')){try{const st=new Blob([b64ToU8(c.slice(5))]).stream().pipeThrough(new DecompressionStream('gzip'));s=await new Response(st).text()}catch(_){throw new Error('รหัสไม่ครบหรือเสียหาย (อาจคัดลอกมาไม่หมด)')}}
+ else if(c.startsWith('HSK0:'))s=decodeURIComponent(escape(atob(c.slice(5))));else throw new Error('ไม่พบรหัสที่ขึ้นต้นด้วย HSK1: · ตรวจว่าคัดลอกมาครบ');
+ let o;try{o=JSON.parse(s)}catch(_){throw new Error('รหัสไม่ครบ (อาจคัดลอกมาไม่หมด)')}if(o.app!=='hskth'||!o.d)throw new Error('ไม่ใช่ข้อมูลของแอปนี้');return o}
 (()=>{const _si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(window.__freeze&&String(k).startsWith('hskth.'))return;return _si.call(this,k,v)}})();
 function applyBundle(d){window.__freeze=false;for(const k of bundleKeys())if(!(k in d)&&k!=='hskth.ui'){try{localStorage.removeItem(k)}catch(e){}}for(const k in d){if(k.startsWith('hskth.')&&!CS_SKIP.test(k)){try{localStorage.setItem(k,d[k])}catch(e){}}}window.__freeze=true}
 /* ---- auth state ---- */
@@ -3026,7 +3028,7 @@ function account(){const u=ACC.user;
   <textarea id="acout" readonly hidden style="width:100%;min-height:90px;font-size:11px"></textarea>
   <p class="lbl" id="acsz"></p>
   <div style="margin-top:10px"><label class="lbl">วางรหัสที่ได้จากเครื่องเก่า</label><textarea id="acin" style="width:100%;min-height:80px;font-size:11px" placeholder="HSK1:..."></textarea>
-  <div class="row" style="gap:6px;margin-top:6px"><button class="btn pri" id="acimp">📥 นำเข้า (แทนที่ข้อมูลเครื่องนี้)</button><label class="btn" style="cursor:pointer">📂 เลือกไฟล์<input type="file" id="acfile" accept=".txt,text/plain" hidden></label></div></div></div>`;
+  <div class="row" style="gap:6px;margin-top:6px"><button class="btn pri" id="acimp">📥 นำเข้า (แทนที่ข้อมูลเครื่องนี้)</button><label class="btn" style="cursor:pointer">📂 เลือกไฟล์<input type="file" id="acfile" accept=".txt,text/plain" hidden></label></div><p id="acerr" hidden style="margin-top:8px"></p></div></div>`;
  if(IN_CLAUDE){V.innerHTML=`<button class="btn" data-go="more">‹ ฝึกเพิ่มเติม</button><h2 style="margin-top:10px">👤 บัญชีและย้ายข้อมูล</h2><div class="card"><p>ล็อกอินบัญชีใช้ได้ในแอปที่เปิดจากลิงก์ GitHub (<b>tantikorn0213-coder.github.io/HSK_APP</b>) · ใน Claude ใช้ส่วนด้านล่างเพื่อส่งออกความคืบหน้าไปแอป GitHub ได้</p></div>${mover}`;V.onclick=accClick;return}
  V.innerHTML=`<div class="row" style="justify-content:space-between"><button class="btn" data-go="more">‹ ฝึกเพิ่มเติม</button><span class="lbl" id="acst">${FB?'':'กำลังเชื่อมต่อ…'}</span></div><h2 style="margin-top:10px">👤 บัญชี</h2><div id="acbody"></div>${mover}`;V.onclick=accClick;
  accReady().then(()=>{const s=$('#acst');if(s)s.textContent='🟢 ออนไลน์';accBody()}).catch(e=>{const b=$('#acbody');if(b)b.innerHTML=`<div class="card"><p>เชื่อมต่อไม่ได้: ${esc(aErr(e))}</p><button class="btn" id="acretry">ลองใหม่</button></div>`})}
@@ -3054,8 +3056,14 @@ async function accClick(e){const t=e.target,g=t.closest('[data-go]');if(g){locat
  if(id==='acexp'){try{save()}catch(_){}ACCODE=await packCode();const o=$('#acout');o.value=ACCODE;o.hidden=false;$('#accopy').hidden=false;$('#acdl').hidden=IN_CLAUDE;$('#acsz').textContent=`ขนาดรหัส ${(ACCODE.length/1024).toFixed(0)} KB · ${bundleKeys().length} รายการ`;o.focus();o.select();return}
  if(id==='accopy'){const o=$('#acout');o.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}try{await navigator.clipboard.writeText(ACCODE);ok=true}catch(_){}toast(ok?'คัดลอกแล้ว':'กดค้างที่ช่องข้อความ › เลือกทั้งหมด › คัดลอก');return}
  if(id==='acdl'){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ACCODE],{type:'text/plain'}));a.download='hsk-progress-'+dkey(new Date())+'.txt';document.body.appendChild(a);a.click();a.remove()}catch(_){toast('บันทึกไฟล์ไม่ได้ ใช้ปุ่มคัดลอกแทน')}return}
- if(id==='acimp'){const c=($('#acin').value||'').trim();if(!c){toast('วางรหัสก่อน');return}try{const o=await unpackCode(c);if(!confirm(`นำเข้าข้อมูล (สร้างเมื่อ ${new Date(o.at).toLocaleString('th-TH')}) แทนข้อมูลในเครื่องนี้?`))return;applyBundle(o.d);try{localStorage.removeItem('hskth.csync')}catch(_){}
-   if(FB&&isReal(firebase.auth().currentUser)){ACC.sent={};await cloudPush(true)}toast('นำเข้าแล้ว กำลังเปิดใหม่…');setTimeout(()=>location.reload(),700)}catch(err){toast('นำเข้าไม่ได้: '+(err.message||err))}return}}
+ if(id==='acimp'){const er=$('#acerr'),c=($('#acin').value||'').trim();const show=(m,ok)=>{if(er){er.className='fb '+(ok?'ok':'no');er.textContent=m;er.hidden=false}};
+  if(!c){show('ยังไม่ได้วางรหัส');return}
+  let o;try{o=await unpackCode(c)}catch(err){show('นำเข้าไม่ได้: '+(err.message||err)+` · ความยาวที่วาง ${c.length.toLocaleString()} ตัวอักษร`);return}
+  const nk=Object.keys(o.d).length,srs=(()=>{try{return Object.keys(JSON.parse(o.d['hskth.v1']||'{}').srs||{}).length}catch(_){return 0}})();
+  if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='✅ แตะอีกครั้งเพื่อยืนยัน';show(`พบข้อมูล ${nk} รายการ · คำศัพท์ที่เคยเรียน ${srs.toLocaleString()} คำ · สร้างเมื่อ ${new Date(o.at).toLocaleString('th-TH')} · แตะปุ่มอีกครั้งเพื่อแทนที่ข้อมูลเครื่องนี้`,true);return}
+  try{applyBundle(o.d);try{localStorage.removeItem('hskth.csync')}catch(_){}
+   if(FB&&isReal(firebase.auth().currentUser)){ACC.sent={};window.__freeze=false;await cloudPush(true);window.__freeze=true}
+   show('นำเข้าสำเร็จ กำลังเปิดแอปใหม่…',true);setTimeout(()=>location.reload(),900)}catch(err){window.__freeze=false;show('บันทึกไม่ได้: '+(err.message||err))}return}}
 document.addEventListener('change',async e=>{if(e.target.id!=='acfile')return;const f=e.target.files[0];if(!f)return;const t=await f.text();const i=$('#acin');if(i)i.value=t.trim();toast('อ่านไฟล์แล้ว กด "นำเข้า"')});
 
 

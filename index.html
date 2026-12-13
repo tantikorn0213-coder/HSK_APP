@@ -278,6 +278,7 @@ mark{background:none;color:var(--red);text-decoration:underline}
 .bggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}.bgb{height:72px;border-radius:14px;border:2px solid var(--line);display:flex;align-items:flex-end;padding:6px;color:#fff}.bgb small{background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px;font-size:11px}
 .accb{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}.accb[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}#pacc{width:40px;height:36px;border:0;background:none}
 @media(max-width:560px){.pst2{grid-template-columns:1fr 1fr}.phtop{flex-direction:column;align-items:flex-start}}
+.c3map{position:absolute;inset:0}.mt3h .btn{background:#fff;color:#111}.mt3d .mt3hint{background:rgba(0,0,0,.45);color:#fff;width:max-content;max-width:90%;margin:0 auto;padding:4px 12px;border-radius:999px;pointer-events:none}.mt3d .mpload{pointer-events:none}.mt3d.night .c3map{filter:brightness(.75) saturate(1.2)}.mt3d .maplibregl-ctrl-attrib{font-size:10px}
 #intro{position:fixed;inset:0;z-index:400;background:#000;overflow:hidden;font-family:inherit;color:#fff;cursor:pointer}
 #intro.wait .inshk *,#intro.wait .inflash{animation-play-state:paused!important}#intro.wait .inskip{display:none}
 #intro .intap{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(60% 60% at 50% 50%,#1a1f3a,#000)}
@@ -709,7 +710,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-50';
+const APP_VER='2026.12.13-51';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -3938,7 +3939,7 @@ function mapOpen(){try{history.pushState({hskmap:1},'')}catch(_){}let d=$('#mapo
  d=document.createElement('div');d.id='mapov';d.className='mapov';
  d.innerHTML=`<div class="mphd"><button class="btn mpx" data-mpx aria-label="กลับ">‹ กลับ</button><b>🗺️ แผนที่จีน</b><span class="mpclk" data-cnclk title="เวลาจีน">🇨🇳 --:--</span><form class="mpsr" data-mpsr><input id="mpq" placeholder="ค้นหาสถานที่ เช่น 故宫 / Shanghai Tower / 清华大学" autocomplete="off"><button class="btn primary">ค้นหา</button></form></div>
  <div class="mpbody"><div id="mpmap" class="mpmap"><div class="mpload">กำลังโหลดแผนที่…</div></div>
-  <div class="mptools"><button class="mpt" data-mpme title="ตำแหน่งของฉัน">📍</button><button class="mpt" data-mplay title="สลับแผนที่">🗂️</button></div>
+  <div class="mptools"><button class="mpt" data-mpme title="ตำแหน่งของฉัน">📍</button><button class="mpt" data-mplay title="สลับแผนที่">🗂️</button><button class="mpt" data-c3here title="ดูเมืองแบบ 3D">🏙️</button></div>
   <div class="mpside"><div id="mpres" class="mpres" hidden></div><div id="mpcard" class="mpcard" hidden></div>
    <div class="mptabs"><button class="chip" data-mptab="city" aria-pressed="true">เมือง / ที่เที่ยว</button><button class="chip" data-mptab="fav" aria-pressed="false">⭐ ที่บันทึก</button><button class="chip" data-mptab="metro" aria-pressed="false">🚇 รถไฟใต้ดิน</button><button class="chip" data-mptab="wx" aria-pressed="false">🌤️ อากาศ · เวลา</button><button class="chip" data-mptab="phr" aria-pressed="false">🗣️ ประโยคถามทาง</button></div><div id="mplist" class="mplist"></div></div></div>`;
  document.body.appendChild(d);mpTab('city');
@@ -3957,7 +3958,7 @@ function mpPick(p,fly=true,keep){MP.sel=p;if(MP.m){const ll=mpPos(p.lat,p.lng);i
  const nm=encodeURIComponent(p.zh||p.name);
  c.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px"><div><b class="mpnm ${p.zh?'hz':''}">${esc(p.zh||p.name)}</b>${p.py?`<div class="lbl">${esc(p.py)} · ${esc(p.th||'')}</div>`:''}<div class="lbl mpsub">${esc(p.sub||'')}</div><div class="lbl" style="font-size:11px">${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</div></div>
   <div class="row" style="gap:6px">${p.zh?`<button class="btn" data-mpsay="${esc(p.zh)}" title="ฟังเสียง">🔊</button>`:''}<button class="btn" data-mpfav aria-pressed="${isF}">${isF?'★':'☆'}</button></div></div>
-  <div class="mpnav"><a class="btn" target="_blank" rel="noopener" href="https://uri.amap.com/marker?position=${p.lng},${p.lat}&name=${nm}&coordinate=wgs84&callnative=1">🟦 高德 Amap</a><a class="btn" target="_blank" rel="noopener" href="https://maps.apple.com/?ll=${p.lat},${p.lng}&q=${nm}">🍎 Apple Maps</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}">🌐 Google Maps</a><a class="btn" target="_blank" rel="noopener" href="https://uri.amap.com/navigation?to=${p.lng},${p.lat},${nm}&mode=bus&coordinate=wgs84&callnative=1">🚇 นำทาง (高德)</a></div>
+  <button class="btn primary" data-c3here style="width:100%;margin-top:10px">🏙️ ดูที่นี่แบบเมือง 3D</button><div class="mpnav"><a class="btn" target="_blank" rel="noopener" href="https://uri.amap.com/marker?position=${p.lng},${p.lat}&name=${nm}&coordinate=wgs84&callnative=1">🟦 高德 Amap</a><a class="btn" target="_blank" rel="noopener" href="https://maps.apple.com/?ll=${p.lat},${p.lng}&q=${nm}">🍎 Apple Maps</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}">🌐 Google Maps</a><a class="btn" target="_blank" rel="noopener" href="https://uri.amap.com/navigation?to=${p.lng},${p.lat},${nm}&mode=bus&coordinate=wgs84&callnative=1">🚇 นำทาง (高德)</a></div>
   <div class="mpwx" data-mpwx>🌡️ กำลังโหลดอากาศ…</div><button class="btn" data-mpcopy style="width:100%;margin-top:6px">📋 คัดลอกชื่อให้คนขับ / DiDi</button>`;
  const wl=p.lat,wg=p.lng;wxOne(wl,wg).then(c=>{const w=$('#mpcard [data-mpwx]');if(!w||!MP.sel||MP.sel.lat!==wl)return;const [e,t]=wmo(c.weather_code);w.innerHTML=`<span style="font-size:26px">${e}</span><b>${Math.round(c.temperature_2m)}°C</b><span>${t} · รู้สึก ${Math.round(c.apparent_temperature)}° · ความชื้น ${c.relative_humidity_2m}% · เวลาที่นี่ ${cnTime()}</span>`}).catch(()=>{const w=$('#mpcard [data-mpwx]');if(w)w.textContent='โหลดอากาศไม่ได้'})}
 async function mpSearch(q){q=q.trim();if(!q)return;const r=$('#mpres');r.hidden=false;$('#mpcard').hidden=true;r.innerHTML='<p class="lbl">กำลังค้นหา…</p>';
@@ -4006,7 +4007,7 @@ async function mtFetch(i){if(MT.cache[i])return MT.cache[i];const [zh,,la,lo,r]=
 async function mtShow(i){const l=$('#mplist');MT.cur=i;l.innerHTML=`<p class="lbl">กำลังโหลดเส้นทางรถไฟใต้ดิน ${METRO[i][0]} จาก OpenStreetMap… (ครั้งแรกอาจใช้ 10–30 วินาที)</p>`;
  let d;try{d=await mtFetch(i)}catch(e){l.innerHTML='<p class="lbl">โหลดไม่ได้ ลองใหม่อีกครั้ง (เซิร์ฟเวอร์ข้อมูลอาจไม่ว่าง)</p><button class="btn" data-mtcity="'+i+'">ลองใหม่</button>';return}
  if(MT.cur!==i)return;mtDraw2D(d);
- l.innerHTML=`<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn primary" data-mt3d>🧊 ดูแบบ 3D</button><button class="btn" data-mptab="metro">‹ เลือกเมืองอื่น</button></div><b class="hz" style="font-size:18px">${METRO[i][0]} 地铁 · ${d.lines.length} สาย · ${d.st.length} สถานี</b>`+
+ l.innerHTML=`<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn primary" data-mt3d>🏙️ ดูเมือง 3D + รถไฟใต้ดิน</button><button class="btn" data-mt3dl>🧊 แผนผังเส้น 3D</button><button class="btn" data-mptab="metro">‹ เลือกเมืองอื่น</button></div><b class="hz" style="font-size:18px">${METRO[i][0]} 地铁 · ${d.lines.length} สาย · ${d.st.length} สถานี</b>`+
   d.lines.map((x,k)=>`<button class="mpit mtl" data-mtl="${k}"><b><i style="background:${esc(x.c)}"></i><span class="hz">${esc(x.n)}</span></b><small>${esc(x.en)}</small></button>`).join('')}
 function mtDraw2D(d){if(!MP.m)return;if(MT.lay)MP.m.removeLayer(MT.lay);const g=[];
  d.lines.forEach(x=>x.s.forEach(s=>{g.push(L.polyline(s.map(p=>mpPos(p[0],p[1])),{color:'#fff',weight:7,opacity:.9,interactive:false}));g.push(L.polyline(s.map(p=>mpPos(p[0],p[1])),{color:x.c,weight:4.5}).bindTooltip(x.n,{sticky:true}))}));
@@ -4057,8 +4058,39 @@ setInterval(()=>{const c=document.querySelectorAll('[data-cnclk]');c.forEach(x=>
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#mapov'))return;
  const m=t.closest('[data-mtcity]');if(m)return mtShow(+m.dataset.mtcity);
  const ml=t.closest('[data-mtl]');if(ml&&MP.m){const x=MT.cache[MT.cur].lines[+ml.dataset.mtl];const b=L.latLngBounds(x.s.flat().map(p=>mpPos(p[0],p[1])));MP.m.flyToBounds(b,{duration:1});return}
- if(t.closest('[data-mt3d]'))return mt3D();if(t.closest('[data-mt3x]')){$('#mt3d').hidden=true;return}
+ if(t.closest('[data-mt3d]')){const c=METRO[MT.cur];return city3D({lat:c[2],lng:c[3],z:11.6,title:c[0]+' 地铁',metro:MT.cache[MT.cur]})}if(t.closest('[data-mt3dl]'))return mt3D();if(t.closest('[data-mt3x]')){$('#mt3d').hidden=true;cancelAnimationFrame(C3.raf);if(C3.m){try{C3.m.remove()}catch(_){}C3.m=null}return}
+ if(t.closest('[data-c3here]')){if(MP.sel)return city3D({lat:MP.sel.lat,lng:MP.sel.lng,z:16.3,title:MP.sel.zh||MP.sel.name});if(MP.m){const c=MP.m.getCenter(),ll=MP.lay==='amap'?ungcj(c.lat,c.lng):[c.lat,c.lng];return city3D({lat:ll[0],lng:ll[1],z:Math.max(15,MP.m.getZoom()),title:'เมือง'})}}
  const w=t.closest('[data-mpcityw]');if(w){const c=METRO[+w.dataset.mpcityw];return mpPick({zh:c[0],th:c[1],name:c[0],lat:c[2],lng:c[3],z:11})}});
+/* ---- 3D city (MapLibre + OpenFreeMap buildings) ---- */
+function mlLoad(){return new Promise((ok,no)=>{if(window.maplibregl)return ok();const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css';document.head.appendChild(c);
+ const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js';s.onload=()=>ok();s.onerror=no;document.head.appendChild(s)})}
+const C3={m:null,orbit:true,raf:0};
+function city3D(o){/* o:{lat,lng,z,title,metro} */let v=$('#mt3d');if(!v){v=document.createElement('div');v.id='mt3d';v.className='mt3d';$('#mapov .mpbody').appendChild(v)}
+ v.hidden=false;v.innerHTML=`<div id="c3map" class="c3map"><div class="mpload" style="color:#fff">กำลังโหลดเมือง 3D…</div></div><div class="mt3h"><button class="btn" data-mt3x>‹ กลับแผนที่</button><b class="hz">${esc(o.title||'')} 3D</b></div>
+ <div class="mt3c"><button class="mpt" data-c3="orbit" title="หมุนรอบอัตโนมัติ">🔄</button><button class="mpt" data-c3="l">⟲</button><button class="mpt" data-c3="r">⟳</button><button class="mpt" data-c3="i">＋</button><button class="mpt" data-c3="o">－</button><button class="mpt" data-c3="t" title="ปรับมุมเอียง">⇕</button><button class="mpt" data-c3="n" title="กลางคืน/กลางวัน">🌙</button></div>
+ <p class="mt3hint">ลากเพื่อเลื่อน · คลิกขวา/2 นิ้วบิดเพื่อหมุนและเอียง · ตึกสูงจริงจาก OpenStreetMap</p>`;
+ if(C3.m){try{C3.m.remove()}catch(_){}C3.m=null}cancelAnimationFrame(C3.raf);C3.orbit=true;C3.err=0;
+ mlLoad().then(()=>{$('#c3map').innerHTML='';const m=C3.m=new maplibregl.Map({container:'c3map',style:'https://tiles.openfreemap.org/styles/liberty',center:[o.lng,o.lat],zoom:o.z||16,pitch:62,bearing:-20,maxPitch:80,antialias:true,attributionControl:{compact:true},maxBounds:[[68,12],[142,57]]});
+  m.on('load',()=>{const st=m.getStyle();
+   (st.layers||[]).forEach(l=>{if(l.type==='fill-extrusion')m.setLayoutProperty(l.id,'visibility','none');if(l.type==='symbol'&&l.layout&&l.layout['text-field']){try{m.setLayoutProperty(l.id,'text-field',['coalesce',['get','name:zh'],['get','name_zh'],['get','name'],['get','name:latin']])}catch(_){}}});
+   const src=Object.keys(st.sources).find(k=>st.sources[k].type==='vector')||'openmaptiles';
+   try{m.addLayer({id:'c3b',type:'fill-extrusion',source:src,'source-layer':'building',minzoom:12,paint:{'fill-extrusion-color':['interpolate',['linear'],['coalesce',['get','render_height'],10],0,'#e6e1d6',30,'#c9d3e3',90,'#92a8cf',200,'#5f7fc0',400,'#3a5aa8'],'fill-extrusion-height':['interpolate',['linear'],['zoom'],12,0,13,['coalesce',['get','render_height'],10]],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.92,'fill-extrusion-vertical-gradient':true}});}catch(_){}
+   try{m.setLight({anchor:'viewport',color:'#fff',intensity:.45,position:[1.4,200,40]})}catch(_){}
+   if(o.metro){const d=o.metro;m.addSource('mt',{type:'geojson',data:{type:'FeatureCollection',features:d.lines.flatMap(x=>x.s.map(s=>({type:'Feature',properties:{c:x.c,n:x.n},geometry:{type:'LineString',coordinates:s.map(p=>[p[1],p[0]])}})))}});
+    m.addLayer({id:'mtc',type:'line',source:'mt',paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],10,3,16,9],'line-opacity':.9},layout:{'line-cap':'round','line-join':'round'}});
+    m.addLayer({id:'mtl',type:'line',source:'mt',paint:{'line-color':['get','c'],'line-width':['interpolate',['linear'],['zoom'],10,2,16,6]},layout:{'line-cap':'round','line-join':'round'}});
+    m.addSource('ms',{type:'geojson',data:{type:'FeatureCollection',features:d.st.map(s=>({type:'Feature',properties:{n:s[0]},geometry:{type:'Point',coordinates:[s[2],s[1]]}}))}});
+    m.addLayer({id:'msc',type:'circle',source:'ms',paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,2.5,16,7],'circle-color':'#fff','circle-stroke-color':'#222','circle-stroke-width':1.5}});
+    m.addLayer({id:'msl',type:'symbol',source:'ms',minzoom:12.5,layout:{'text-field':['get','n'],'text-size':13,'text-offset':[0,1.1],'text-anchor':'top'},paint:{'text-color':'#111','text-halo-color':'#fff','text-halo-width':2}});
+    m.on('click','msc',e=>{const f=e.features[0];new maplibregl.Popup({closeButton:false}).setLngLat(f.geometry.coordinates).setHTML(`<b class="hz" style="font-size:16px">${esc(f.properties.n)}</b>`).addTo(m);try{say(f.properties.n)}catch(_){}})}
+   else new maplibregl.Marker({color:'#d32f2f'}).setLngLat([o.lng,o.lat]).addTo(m);
+   const spin=()=>{if(!C3.m||!v.isConnected||v.hidden)return;if(C3.orbit)m.setBearing(m.getBearing()+.06);C3.raf=requestAnimationFrame(spin)};spin()});
+  ['dragstart','rotatestart','pitchstart','zoomstart','touchstart','wheel'].forEach(ev=>m.on(ev,e=>{if(e&&e.originalEvent)C3.orbit=false}));
+  m.on('error',e=>{if(!C3.err&&/style/.test(String(e&&e.error&&e.error.message||''))&&!m.isStyleLoaded()&&(C3.err=1))$('#c3map').insertAdjacentHTML('beforeend','<div class="mpload" style="color:#fff">โหลดเมือง 3D ไม่ได้ (เน็ตช้า?)</div>')})
+ }).catch(()=>{if(o.metro)mt3D();else $('#c3map').innerHTML='<div class="mpload" style="color:#fff">โหลดตัวแสดงผล 3D ไม่ได้</div>'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c3]');if(!b||!C3.m)return;const m=C3.m,k=b.dataset.c3;if(k!=='orbit')C3.orbit=false;
+ ({orbit:()=>C3.orbit=!C3.orbit,l:()=>m.easeTo({bearing:m.getBearing()-45}),r:()=>m.easeTo({bearing:m.getBearing()+45}),i:()=>m.easeTo({zoom:m.getZoom()+1}),o:()=>m.easeTo({zoom:m.getZoom()-1}),t:()=>m.easeTo({pitch:m.getPitch()>40?0:65}),
+  n:()=>{const v=$('#mt3d');v.classList.toggle('night');try{m.setLight(v.classList.contains('night')?{anchor:'viewport',color:'#9db4ff',intensity:.25}:{anchor:'viewport',color:'#fff',intensity:.45,position:[1.4,200,40]});if(m.getLayer('c3b'))m.setPaintProperty('c3b','fill-extrusion-color',v.classList.contains('night')?['interpolate',['linear'],['coalesce',['get','render_height'],10],0,'#2a2f4a',100,'#3d4a8a',300,'#ffd27a']:['interpolate',['linear'],['coalesce',['get','render_height'],10],0,'#e6e1d6',30,'#c9d3e3',90,'#92a8cf',200,'#5f7fc0',400,'#3a5aa8'])}catch(_){}}})[k]()});
 /* ---- settings panel ---- */
 function openUI(){let d=$('#uipanel');if(d){d.remove();return}d=document.createElement('div');d.id='uipanel';d.className='uip';sfx('open');
  d.innerHTML=`<div class="uip-box" role="dialog" aria-label="ตั้งค่าธีมและเสียง"><div class="row" style="justify-content:space-between"><h3 style="margin:0">⚙️ ตั้งค่า</h3><button class="btn" id="uix">✕</button></div>

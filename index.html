@@ -564,7 +564,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-38';
+const APP_VER='2026.12.13-39';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -3513,7 +3513,7 @@ function chMain(){const el=$('#chmain'),p=chPeer(CH.peer)||{name:'เพื่�
 function chMsgList(){const el=$('#chmsgs');if(!el)return;const me=FB.uid;let lastDay='';el.innerHTML=CH.msgs.map(m=>{const d=new Date(m.ts),day=d.toLocaleDateString('th-TH');const sep=day!==lastDay?`<div class="chday">${day}</div>`:'';lastDay=day;
   return sep+`<div class="chm ${m.from===me?'me':''}"><div class="chb">${m.call?`📞 ${esc(m.text)}`:esc(m.text)}</div><small>${d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}</small></div>`}).join('')||'<p class="lbl" style="text-align:center;margin-top:30px">ทักทายกันเลย 👋</p>';el.scrollTop=el.scrollHeight}
 async function chSend(text,call){text=String(text||'').trim();if(!text||!CH.open)return;const me=FB.uid,cid=CH.open,ts=Date.now();const names={[me]:oName()};const pp=chPeer(CH.peer);if(pp&&pp.name)names[CH.peer]=pp.name;
- try{await FB.db.collection('chats').doc(cid).set({members:cid.split('_'),names,last:{text:text.slice(0,200),from:me,ts}},{merge:true});await FB.db.collection('chats').doc(cid).collection('msgs').add({from:me,text:text.slice(0,1000),ts,...(call?{call:1}:{})})}catch(e){toast('ส่งไม่ได้: '+e.message)}}
+ try{await FB.db.collection('chats').doc(cid).set({members:cid.split('_'),names,last:{text:text.slice(0,200),from:me,ts}},{merge:true});await FB.db.collection('chats').doc(cid).collection('msgs').add({from:me,text:text.slice(0,1000),ts,...(call?{call:1}:{})})}catch(e){toast(e.code==='permission-denied'?'ส่งไม่ได้: ยังไม่ได้อัปเดตกฎ Firebase ชุดล่าสุด (ส่วน chats)':'ส่งไม่ได้: '+e.message)}}
 document.addEventListener('click',e=>{const t=e.target;const c=t.closest('[data-chat]');if(c){e.preventDefault();stClose();chatOpen(c.dataset.chat);return}if(t.closest('[data-chopen]')){e.preventDefault();chatOpen();return}
  if(!t.closest('#chatov'))return;if(t.closest('[data-chclose]')){chClose();return}if(t.closest('[data-chback]')){$('#chatov').classList.remove('inroom');return}
  const s=t.closest('[data-chsel]');if(s){chSelect(s.dataset.chsel);return}if(t.id==='chsend'){const i=$('#chtext');chSend(i.value);i.value='';i.focus();return}

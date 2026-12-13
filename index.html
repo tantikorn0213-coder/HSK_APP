@@ -205,6 +205,7 @@ mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <style>
 /* write */
+.pushcard{border-color:color-mix(in srgb,var(--red) 40%,var(--line))}.chside .pushcard{margin:0;padding:10px 12px}.chside .pushcard p{font-size:12px}
 .lp-play{grid-template-columns:repeat(5,1fr)}.lp-quiz.q5{background:linear-gradient(135deg,#11998e,#38ef7d)}
 header #chTg{display:inline-grid}@media(min-width:700px){header #chTg{display:none}}
 .strow{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.stc{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:var(--ink);cursor:pointer;width:74px;position:relative}.stc span:last-child{font-size:12px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -564,7 +565,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-39';
+const APP_VER='2026.12.13-40';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -3176,8 +3177,8 @@ function account(){const u=ACC.user;
   <div style="margin-top:10px"><label class="lbl">วางรหัสที่ได้จากเครื่องเก่า</label><textarea id="acin" style="width:100%;min-height:80px;font-size:11px" placeholder="HSK1:..."></textarea>
   <div class="row" style="gap:6px;margin-top:6px"><button class="btn pri" id="acimp">📥 นำเข้า (แทนที่ข้อมูลเครื่องนี้)</button><label class="btn" style="cursor:pointer">📂 เลือกไฟล์<input type="file" id="acfile" accept=".txt,text/plain" hidden></label></div><p id="acerr" hidden style="margin-top:8px"></p></div></div>`;
  if(IN_CLAUDE){V.innerHTML=`<button class="btn" data-go="more">‹ ฝึกเพิ่มเติม</button><h2 style="margin-top:10px">👤 บัญชีและย้ายข้อมูล</h2><div class="card"><p>ล็อกอินบัญชีใช้ได้ในแอปที่เปิดจากลิงก์ GitHub (<b>tantikorn0213-coder.github.io/HSK_APP</b>) · ใน Claude ใช้ส่วนด้านล่างเพื่อส่งออกความคืบหน้าไปแอป GitHub ได้</p></div>${mover}`;V.onclick=accClick;return}
- V.innerHTML=`<div class="row" style="justify-content:space-between"><button class="btn" data-go="more">‹ ฝึกเพิ่มเติม</button><span class="lbl" id="acst">${FB?'':'กำลังเชื่อมต่อ…'}</span></div><h2 style="margin-top:10px">👤 บัญชี</h2><div id="acbody"></div>${mover}`;V.onclick=accClick;
- accReady().then(()=>{const s=$('#acst');if(s)s.textContent='🟢 ออนไลน์';accBody()}).catch(e=>{const b=$('#acbody');if(b)b.innerHTML=`<div class="card"><p>เชื่อมต่อไม่ได้: ${esc(aErr(e))}</p><button class="btn" id="acretry">ลองใหม่</button></div>`})}
+ V.innerHTML=`<div class="row" style="justify-content:space-between"><button class="btn" data-go="more">‹ ฝึกเพิ่มเติม</button><span class="lbl" id="acst">${FB?'':'กำลังเชื่อมต่อ…'}</span></div><h2 style="margin-top:10px">👤 บัญชี</h2><div id="acbody"></div><div class="pushslot" style="margin-top:12px"></div>${mover}`;V.onclick=accClick;
+ accReady().then(()=>{const s=$('#acst');if(s)s.textContent='🟢 ออนไลน์';accBody();pushUI()}).catch(e=>{const b=$('#acbody');if(b)b.innerHTML=`<div class="card"><p>เชื่อมต่อไม่ได้: ${esc(aErr(e))}</p><button class="btn" id="acretry">ลองใหม่</button></div>`})}
 function accBody(){const b=$('#acbody');if(!b)return;const u=ACC.user=firebase.auth().currentUser;
  if(ACC.pending){const m=ACC.pending;b.innerHTML=`<div class="card" style="border-color:var(--red)"><h3 style="margin-top:0">พบข้อมูลในบัญชีนี้</h3><p>บันทึกล่าสุด ${new Date(m.ts).toLocaleString('th-TH')}</p><p class="lbl">เลือกว่าจะใช้ข้อมูลชุดไหน</p><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn pri" id="acuse">☁️ ใช้ข้อมูลในบัญชี</button><button class="btn" id="acover">📱 ใช้ข้อมูลเครื่องนี้ (อัปทับบัญชี)</button></div></div>`;return}
  if(isReal(u)){b.innerHTML=`<div class="card"><p style="margin:0 0 4px">เข้าสู่ระบบเป็น</p><h3 style="margin:0 0 6px">${esc(accName(u))}</h3><p class="lbl">บันทึกขึ้นคลาวด์อัตโนมัติทุก 30 วินาที และตอนออกจากแอป · ล็อกอินอีเมลนี้ในเครื่องอื่นจะได้ข้อมูลเดียวกัน${ACC.last?` · ซิงก์ล่าสุด ${new Date(ACC.last).toLocaleTimeString('th-TH')}`:''}</p><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn pri" id="acsync">🔄 ซิงก์ตอนนี้</button><button class="btn" id="acout2">ออกจากระบบ</button></div></div>`;return}
@@ -3316,7 +3317,7 @@ document.addEventListener('visibilitychange',()=>{if(FB)presence(true,document.h
 function frWatch(){FR.unsubs.forEach(u=>u());FR.unsubs=frList().map(uid=>FB.db.collection('pub').doc(uid).onSnapshot(d=>{FR.data[uid]=d.exists?d.data():null;if(ON.tab==='friends')frDraw();frMiniUpdate()}))}
 function ago(t){const s=(Date.now()-t)/1000;if(s<90)return'เมื่อสักครู่';if(s<3600)return Math.round(s/60)+' นาทีที่แล้ว';if(s<86400)return Math.round(s/3600)+' ชม.ที่แล้ว';return Math.round(s/86400)+' วันที่แล้ว'}
 async function frAdd(code){FR.err='';code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){FR.err='รหัสเพื่อนมี 6 ตัว';frDraw();return}
- try{const d=await FB.db.collection('codes').doc(code).get();if(!d.exists)throw new Error('ไม่พบรหัสนี้');const uid=d.data().uid;if(uid===FB.uid)throw new Error('นี่คือรหัสของคุณเอง');const l=frList();if(!l.includes(uid)){l.push(uid);frSave(l)}frWatch();await FB.db.collection('inbox').doc(uid).collection('req').doc(FB.uid).set({name:oName(),code:FR.code||null,ts:Date.now()}).catch(()=>{});NOTI.list=NOTI.list.filter(r=>r.id!==uid);badgeSet();toast('เพิ่มเพื่อนแล้ว · เพื่อนจะได้รับการแจ้งเตือน')}catch(e){FR.err=e.message;frDraw()}}
+ try{const d=await FB.db.collection('codes').doc(code).get();if(!d.exists)throw new Error('ไม่พบรหัสนี้');const uid=d.data().uid;if(uid===FB.uid)throw new Error('นี่คือรหัสของคุณเอง');const l=frList();if(!l.includes(uid)){l.push(uid);frSave(l)}frWatch();await FB.db.collection('inbox').doc(uid).collection('req').doc(FB.uid).set({name:oName(),code:FR.code||null,ts:Date.now()}).catch(()=>{});NOTI.list=NOTI.list.filter(r=>r.id!==uid);badgeSet();pushNotify(uid,'friend',oName(),'เพิ่มคุณเป็นเพื่อน 👥');toast('เพิ่มเพื่อนแล้ว · เพื่อนจะได้รับการแจ้งเตือน')}catch(e){FR.err=e.message;frDraw()}}
 function frDraw(){const b=$('#onbody');if(!b)return;const l=frList();
  const cards=l.map(uid=>{const p=FR.data[uid];if(p===undefined)return`<div class="frc"><div class="spin" style="width:20px;height:20px"></div></div>`;if(!p)return`<div class="frc"><b>ผู้ใช้ไม่พบ</b><button class="btn" data-frdel="${uid}">ลบ</button></div>`;
   const on=!p.away&&Date.now()-p.ls<150000;return`<div class="frc"><div class="frtop" data-pv="${uid}" style="cursor:pointer">${avHTML(p,40)}<span class="frdot ${on?'on':''}"></span><b>${esc(p.name||'?')}</b><span class="lbl">${on?'ออนไลน์ · '+esc(p.page||''):'ออฟไลน์ · '+ago(p.ls||0)}</span></div>
@@ -3427,7 +3428,7 @@ function cmDetail(){const V=$('#commV'),p=CM.open;if(!V||!p)return;const fresh=C
   <div class="card"><h3 style="margin-top:0">ความคิดเห็น ${CM.comments.length}</h3>${CM.comments.map(c=>`<div class="cmt"><span data-pv="${c.uid}">${avHTML(c,34)}</span><div class="cmtb"><b data-pv="${c.uid}">${esc(c.name||'?')}</b> <span class="lbl">${ago(c.ts||0)}</span>${c.uid===FB.uid?` <button class="linkbtn" data-cdel="${c.id}">ลบ</button>`:''}<div>${esc(c.text)}</div></div></div>`).join('')||'<p class="lbl">ยังไม่มีความคิดเห็น</p>'}
   <div class="row" style="gap:6px;margin-top:10px;flex-wrap:nowrap"><input id="cmcin" maxlength="500" placeholder="เขียนความคิดเห็น…" style="flex:1"><button class="btn pri" id="cmcsend">ส่ง</button></div></div>`}
 async function cmComment(){const t=($('#cmcin')||{}).value.trim();if(!t)return;if(!oName()){toast('ตั้งชื่อในโปรไฟล์ก่อน');return}const p=myProf(),id=CM.open.id,ref=FB.db.collection('posts').doc(id);
- try{await ref.collection('cm').add({uid:FB.uid,name:oName(),av:p.av,img:p.img||'',text:t.slice(0,500),ts:Date.now()});await ref.update({cm:FB.FV.increment(1)});if(CM.open)CM.open.cm=(CM.open.cm|0)+1}catch(e){toast(e.message)}}
+ try{await ref.collection('cm').add({uid:FB.uid,name:oName(),av:p.av,img:p.img||'',text:t.slice(0,500),ts:Date.now()});await ref.update({cm:FB.FV.increment(1)});if(CM.open){CM.open.cm=(CM.open.cm|0)+1;if(CM.open.uid!==FB.uid)pushNotify(CM.open.uid,'comment',oName(),'คอมเมนต์โพสต์ของคุณ: '+t)}}catch(e){toast(e.message)}}
 document.addEventListener('click',async e=>{const t=e.target;if(t.closest('[data-comm]')){e.preventDefault();cmOpen();return}if(!t.closest('#commov'))return;
  if(t.closest('#cmclose')){cmClose();return}if(t.closest('#cmback')){if(CM.cUnsub){CM.cUnsub();CM.cUnsub=null}CM.open=null;cmRender();return}
  if(t.closest('[data-arena-prof]')){cmClose();arenaOpen('profile');return}
@@ -3496,8 +3497,8 @@ function chWatch(){if(CH.unsub||!FB||!FB.uid)return;CH.unsub=FB.db.collection('c
 const chUnread=()=>CH.list.filter(c=>c.last&&c.last.from!==FB.uid&&c.last.ts>(CH.read[c.id]||0)).length;
 function chBadge(){const n=FB?chUnread():0;document.querySelectorAll('[data-chbadge]').forEach(b=>{b.hidden=!n;b.textContent=n>9?'9+':String(n)})}
 function chMarkRead(cid){CH.read[cid]=Date.now();try{localStorage.setItem('hskth.chread',JSON.stringify(CH.read))}catch(e){}chBadge()}
-async function chatOpen(uid){if(IN_CLAUDE){toast('แชทใช้ได้ในแอปจากลิงก์ GitHub');return}let ov=$('#chatov');if(!ov){ov=document.createElement('div');ov.id='chatov';ov.className='arenaov chatov';ov.innerHTML=`<div class="chwrap"><aside class="chside"><div class="chsh"><b>💬 ข้อความ</b><button class="btn" data-chclose>✕</button></div><div id="chlist"></div></aside><section class="chmain" id="chmain"><div class="chempty">เลือกเพื่อนทางซ้ายเพื่อเริ่มคุย</div></section></div>`;document.body.appendChild(ov)}
- document.documentElement.classList.add('arena-open');try{await fbInit();chWatch();if(!FR.unsubs.length&&frList().length)frWatch()}catch(e){toast('เชื่อมต่อไม่ได้');return}chList();if(uid)chSelect(uid)}
+async function chatOpen(uid){if(IN_CLAUDE){toast('แชทใช้ได้ในแอปจากลิงก์ GitHub');return}let ov=$('#chatov');if(!ov){ov=document.createElement('div');ov.id='chatov';ov.className='arenaov chatov';ov.innerHTML=`<div class="chwrap"><aside class="chside"><div class="chsh"><b>💬 ข้อความ</b><button class="btn" data-chclose>✕</button></div><div class="pushslot" style="padding:8px"></div><div id="chlist"></div></aside><section class="chmain" id="chmain"><div class="chempty">เลือกเพื่อนทางซ้ายเพื่อเริ่มคุย</div></section></div>`;document.body.appendChild(ov)}
+ document.documentElement.classList.add('arena-open');pushUI();try{await fbInit();chWatch();if(!FR.unsubs.length&&frList().length)frWatch()}catch(e){toast('เชื่อมต่อไม่ได้');return}chList();if(uid)chSelect(uid)}
 function chClose(){if(CH.mUnsub){CH.mUnsub();CH.mUnsub=null}CH.open=null;const o=$('#chatov');if(o)o.remove();if(!$('#arenaov')&&!$('#commov'))document.documentElement.classList.remove('arena-open')}
 function chPeer(uid){return FR.data[uid]||null}
 function chList(){const el=$('#chlist');if(!el)return;const me=FB.uid,ids=new Set(frList());CH.list.forEach(c=>c.members.forEach(m=>m!==me&&ids.add(m)));
@@ -3513,7 +3514,7 @@ function chMain(){const el=$('#chmain'),p=chPeer(CH.peer)||{name:'เพื่�
 function chMsgList(){const el=$('#chmsgs');if(!el)return;const me=FB.uid;let lastDay='';el.innerHTML=CH.msgs.map(m=>{const d=new Date(m.ts),day=d.toLocaleDateString('th-TH');const sep=day!==lastDay?`<div class="chday">${day}</div>`:'';lastDay=day;
   return sep+`<div class="chm ${m.from===me?'me':''}"><div class="chb">${m.call?`📞 ${esc(m.text)}`:esc(m.text)}</div><small>${d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}</small></div>`}).join('')||'<p class="lbl" style="text-align:center;margin-top:30px">ทักทายกันเลย 👋</p>';el.scrollTop=el.scrollHeight}
 async function chSend(text,call){text=String(text||'').trim();if(!text||!CH.open)return;const me=FB.uid,cid=CH.open,ts=Date.now();const names={[me]:oName()};const pp=chPeer(CH.peer);if(pp&&pp.name)names[CH.peer]=pp.name;
- try{await FB.db.collection('chats').doc(cid).set({members:cid.split('_'),names,last:{text:text.slice(0,200),from:me,ts}},{merge:true});await FB.db.collection('chats').doc(cid).collection('msgs').add({from:me,text:text.slice(0,1000),ts,...(call?{call:1}:{})})}catch(e){toast(e.code==='permission-denied'?'ส่งไม่ได้: ยังไม่ได้อัปเดตกฎ Firebase ชุดล่าสุด (ส่วน chats)':'ส่งไม่ได้: '+e.message)}}
+ try{await FB.db.collection('chats').doc(cid).set({members:cid.split('_'),names,last:{text:text.slice(0,200),from:me,ts}},{merge:true});await FB.db.collection('chats').doc(cid).collection('msgs').add({from:me,text:text.slice(0,1000),ts,...(call?{call:1}:{})});if(!call)pushNotify(CH.peer,'chat',oName(),text)}catch(e){toast(e.code==='permission-denied'?'ส่งไม่ได้: ยังไม่ได้อัปเดตกฎ Firebase ชุดล่าสุด (ส่วน chats)':'ส่งไม่ได้: '+e.message)}}
 document.addEventListener('click',e=>{const t=e.target;const c=t.closest('[data-chat]');if(c){e.preventDefault();stClose();chatOpen(c.dataset.chat);return}if(t.closest('[data-chopen]')){e.preventDefault();chatOpen();return}
  if(!t.closest('#chatov'))return;if(t.closest('[data-chclose]')){chClose();return}if(t.closest('[data-chback]')){$('#chatov').classList.remove('inroom');return}
  const s=t.closest('[data-chsel]');if(s){chSelect(s.dataset.chsel);return}if(t.id==='chsend'){const i=$('#chtext');chSend(i.value);i.value='';i.focus();return}
@@ -3543,7 +3544,7 @@ async function callStart(uid,kind){if(CL.pc){toast('กำลังอยู่�
  CL.cid=cid;CL.sid=sid;CL.peer=uid;CL.role='caller';CL.kind=kind;callUI('กำลังโทร…');
  try{const pc=newPC(cid,sid,'o');await attachLocal(pc,kind==='video');const off=await pc.createOffer();await pc.setLocalDescription(off);
   await callRef(cid).set({from:me,to:uid,fname:oName(),fav:myProf().av,kind,sid,st:'ring',offer:{type:off.type,sdp:off.sdp},answer:null,ts:Date.now()});
-  chSend(kind==='video'?'วิดีโอคอล':'โทรเสียง',true);
+  chSend(kind==='video'?'วิดีโอคอล':'โทรเสียง',true);pushNotify(uid,'call',oName(),kind==='video'?'🎥 วิดีโอคอลเข้า · แตะเพื่อรับสาย':'📞 โทรเข้า · แตะเพื่อรับสาย');
   CL.unsubs.push(callRef(cid).onSnapshot(async d=>{const c=d.data();if(!c||c.sid!==sid)return;if(c.answer&&!pc.currentRemoteDescription){await pc.setRemoteDescription(c.answer).catch(()=>{});callUI()}if(c.st==='end'||c.st==='declined'){toast(c.st==='declined'?'เพื่อนไม่รับสาย':'วางสายแล้ว');callEnd(false)}}));
   CL.noAns=setTimeout(()=>{if(CL.pc&&!CL.pc.currentRemoteDescription){toast('ไม่มีคนรับสาย');callEnd(true)}},45000)}catch(e){callEnd(true)}}
 async function callAccept(){const r=CL.ring;if(!r)return;callRingStop();CL.cid=r.cid;CL.sid=r.sid;CL.peer=r.from;CL.role='callee';CL.kind=r.kind;callUI('กำลังเชื่อมต่อ…');
@@ -3572,6 +3573,29 @@ document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-cacce
 setTimeout(()=>{if(!IN_CLAUDE&&S.online)fbInit().then(()=>{chWatch();callWatch();stWatch()}).catch(()=>{})},4500);
 window.__soc={chatOpen,cmOpen,stClose,cmClose,CL:()=>CL};
 
+
+/* ================= PUSH NOTIFICATIONS (FCM + Cloudflare relay) ================= */
+const PUSH={url:'',vapid:''};
+try{const o=JSON.parse(localStorage.getItem('hskth.pushcfg')||'null');if(o){if(o.url)PUSH.url=o.url;if(o.vapid)PUSH.vapid=o.vapid}}catch(e){}
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function pushState(){if(IN_CLAUDE)return'claude';if(!('serviceWorker' in navigator)||!('Notification' in window)||!('PushManager' in window))return isIOS&&!standalone?'needhome':'nosupport';if(!PUSH.url||!PUSH.vapid)return'nocfg';if(Notification.permission==='denied')return'denied';return Notification.permission==='granted'&&S.pushOn?'on':'off'}
+async function pushEnable(){const st=pushState();if(st==='needhome'){toast('ต้องเพิ่มแอปไปที่หน้าจอโฮมก่อน แล้วเปิดจากไอคอน');return}if(st==='nocfg'){toast('ระบบแจ้งเตือนยังตั้งค่าเซิร์ฟเวอร์ไม่เสร็จ');return}if(st==='nosupport'||st==='claude'){toast('อุปกรณ์/หน้านี้ไม่รองรับการแจ้งเตือน');return}
+ const perm=await Notification.requestPermission();if(perm!=='granted'){toast('ยังไม่ได้อนุญาตการแจ้งเตือน');pushUI();return}
+ try{await fbInit();await loadJS(`https://www.gstatic.com/firebasejs/${FBV}/firebase-messaging-compat.js`);const reg=await navigator.serviceWorker.ready;
+  const tok=await firebase.messaging().getToken({vapidKey:PUSH.vapid,serviceWorkerRegistration:reg});if(!tok)throw new Error('no token');
+  await FB.db.collection('push').doc(FB.uid).set({tokens:firebase.firestore.FieldValue.arrayUnion(tok),ts:Date.now()},{merge:true});S.pushOn=1;S.pushTok=tok;save();toast('🔔 เปิดการแจ้งเตือนแล้ว');}catch(e){toast('เปิดแจ้งเตือนไม่ได้: '+(e.message||e))}pushUI()}
+async function pushDisable(){try{if(S.pushTok&&FB)await FB.db.collection('push').doc(FB.uid).set({tokens:firebase.firestore.FieldValue.arrayRemove(S.pushTok)},{merge:true})}catch(e){}S.pushOn=0;save();toast('ปิดการแจ้งเตือนแล้ว');pushUI()}
+function pushCard(){const st=pushState();const msg={on:'✅ เปิดอยู่ · จะแจ้งเตือนเมื่อมีข้อความ สายเข้า คำขอเพื่อน และคอมเมนต์',off:'ยังไม่ได้เปิด',denied:'ถูกปิดไว้ในการตั้งค่า iPad › การแจ้งเตือน › ศัพท์จีน',needhome:'ต้องเพิ่มแอปไปที่หน้าจอโฮม (Safari › แชร์ › เพิ่มไปยังหน้าจอโฮม) แล้วเปิดจากไอคอน',nosupport:'เบราว์เซอร์นี้ไม่รองรับ',nocfg:'รอตั้งค่าเซิร์ฟเวอร์แจ้งเตือน',claude:'ใช้ได้ในแอปจากลิงก์ GitHub'}[st];
+ return`<div class="card pushcard"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><div><b>🔔 การแจ้งเตือน</b><p class="lbl" style="margin:2px 0 0">${msg}</p></div>${st==='on'?'<button class="btn" data-pushoff>ปิด</button>':st==='off'?'<button class="btn pri" data-pushon>เปิดแจ้งเตือน</button>':''}</div></div>`}
+function pushUI(){document.querySelectorAll('.pushslot').forEach(el=>el.innerHTML=pushCard())}
+document.addEventListener('click',e=>{if(e.target.closest('[data-pushon]'))pushEnable();else if(e.target.closest('[data-pushoff]'))pushDisable()});
+async function pushNotify(to,kind,title,body){if(!PUSH.url||!to||IN_CLAUDE||!FB)return;try{const u=firebase.auth().currentUser;if(!u)return;const idToken=await u.getIdToken();
+ fetch(PUSH.url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idToken,to,kind,title:String(title||'').slice(0,60),body:String(body||'').slice(0,160)})}).catch(()=>{})}catch(e){}}
+function pushOpen(kind,from){if(!kind)return;fbInit().then(()=>{if((kind==='chat'||kind==='call')&&from)chatOpen(from);else if(kind==='friend')arenaOpen('friends');else if(kind==='comment'||kind==='like')cmOpen()}).catch(()=>{})}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='hsk-open')pushOpen(e.data.kind,e.data.from)});
+(()=>{const q=new URLSearchParams(location.search);const k=q.get('open');if(k){setTimeout(()=>{if($('#langpk')){ssSet('hskth.entered');closePicker()}pushOpen(k,q.get('from'))},2500);history.replaceState(null,'',location.pathname+location.hash)}})();
+const clrBadge=()=>{try{navigator.clearAppBadge&&navigator.clearAppBadge()}catch(e){}};clrBadge();document.addEventListener('visibilitychange',()=>{if(!document.hidden)clrBadge()});
 /* ---- race track animation ---- */
 const CARS=['🏎️','🚗','🚙','🚕','🛻','🚓','🏍️','🚌','🚑','🚒'];
 const carOf=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))|0;return CARS[Math.abs(h)%CARS.length]};

@@ -498,7 +498,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-32';
+const APP_VER='2026.12.13-33';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -3085,14 +3085,15 @@ async function cloudBoot(){if(IN_CLAUDE)return;try{await accReady();const u=ACC.
 setTimeout(cloudBoot,3500);
 setInterval(()=>{if(FB&&isReal(firebase.auth().currentUser))cloudPush(false).catch(()=>{})},30000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&FB&&isReal(firebase.auth().currentUser)){try{save()}catch(e){}cloudPush(false).catch(()=>{})}});
-const AUTHERR={'auth/invalid-email':'อีเมลไม่ถูกต้อง','auth/missing-password':'ใส่รหัสผ่านด้วย','auth/weak-password':'รหัสผ่านต้องยาวอย่างน้อย 6 ตัว','auth/email-already-in-use':'อีเมลนี้สมัครแล้ว · กด "เข้าสู่ระบบ" แทน','auth/credential-already-in-use':'บัญชีนี้มีอยู่แล้ว · กด "เข้าสู่ระบบ" แทน','auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/wrong-password':'รหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ไม่พบบัญชีนี้ · กด "สมัครใหม่"','auth/too-many-requests':'ลองผิดหลายครั้งเกินไป รอสักครู่','auth/network-request-failed':'ต่อเน็ตไม่ได้','auth/operation-not-allowed':'ยังไม่ได้เปิดการล็อกอินแบบนี้ใน Firebase','auth/popup-blocked':'เบราว์เซอร์บล็อกหน้าต่าง Google · ลองใช้อีเมลแทน','auth/unauthorized-domain':'ยังไม่ได้เพิ่มโดเมนนี้ใน Firebase (Authorized domains)'};
+const UDOM='user.hskth.app';const accName=u=>{const e=(u&&u.email)||'';return e.endsWith('@'+UDOM)?e.slice(0,-UDOM.length-1):(e||(u&&u.displayName)||'บัญชี')};
+const AUTHERR={'auth/invalid-email':'ชื่อผู้ใช้หรืออีเมลไม่ถูกต้อง','auth/missing-password':'ใส่รหัสผ่านด้วย','auth/weak-password':'รหัสผ่านต้องยาวอย่างน้อย 6 ตัว','auth/email-already-in-use':'ชื่อผู้ใช้/อีเมลนี้มีคนใช้แล้ว · ถ้าเป็นของคุณ กด "เข้าสู่ระบบ"','auth/credential-already-in-use':'บัญชีนี้มีอยู่แล้ว · กด "เข้าสู่ระบบ" แทน','auth/invalid-credential':'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','auth/wrong-password':'รหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ไม่พบบัญชีนี้ · กด "สมัครใหม่"','auth/too-many-requests':'ลองผิดหลายครั้งเกินไป รอสักครู่','auth/network-request-failed':'ต่อเน็ตไม่ได้','auth/operation-not-allowed':'ยังไม่ได้เปิดการล็อกอินแบบนี้ใน Firebase','auth/popup-blocked':'เบราว์เซอร์บล็อกหน้าต่าง Google · ลองใช้อีเมลแทน','auth/unauthorized-domain':'ยังไม่ได้เพิ่มโดเมนนี้ใน Firebase (Authorized domains)'};
 const aErr=e=>AUTHERR[e&&e.code]||((e&&e.message)||'เกิดข้อผิดพลาด');
 async function afterSignIn(prevUid){const u=firebase.auth().currentUser;ACC.user=u;
  if(prevUid&&prevUid!==u.uid){try{await FB.db.collection('lb').doc(monKey()).collection('u').doc(prevUid).delete()}catch(e){}}
  const m=await cloudMeta(u.uid);if(m){ACC.pending=m;account();return}ACC.sent={};await cloudPush(true);if(S.online)lbPush(true);toast('เข้าสู่ระบบแล้ว · บันทึกข้อมูลขึ้นบัญชีแล้ว');account()}
 async function doSignup(email,pw){const au=firebase.auth(),cur=au.currentUser;
  if(cur&&cur.isAnonymous){await cur.linkWithCredential(firebase.auth.EmailAuthProvider.credential(email,pw));await cur.reload()}else await au.createUserWithEmailAndPassword(email,pw);
- ACC.user=au.currentUser;ACC.sent={};await cloudPush(true);if(S.online)lbPush(true);toast('สมัครเรียบร้อย · ข้อมูลในเครื่องนี้บันทึกขึ้นบัญชีแล้ว');account()}
+ ACC.user=au.currentUser;ACC.sent={};await cloudPush(true);if(S.online)lbPush(true);toast('สมัครเรียบร้อย · จดชื่อผู้ใช้และรหัสผ่านไว้ด้วยนะ');account()}
 async function doSignin(email,pw){const au=firebase.auth(),prev=au.currentUser&&au.currentUser.isAnonymous?au.currentUser.uid:null;await au.signInWithEmailAndPassword(email,pw);await afterSignIn(prev)}
 async function doGoogle(){const au=firebase.auth(),cur=au.currentUser,pv=new firebase.auth.GoogleAuthProvider();
  if(cur&&cur.isAnonymous){try{await cur.linkWithPopup(pv);ACC.user=au.currentUser;ACC.sent={};await cloudPush(true);toast('เชื่อมบัญชี Google แล้ว');account();return}catch(e){if(e.code!=='auth/credential-already-in-use')throw e;const prev=cur.uid;await au.signInWithCredential(e.credential);await afterSignIn(prev);return}}
@@ -3111,21 +3112,23 @@ function account(){const u=ACC.user;
  accReady().then(()=>{const s=$('#acst');if(s)s.textContent='🟢 ออนไลน์';accBody()}).catch(e=>{const b=$('#acbody');if(b)b.innerHTML=`<div class="card"><p>เชื่อมต่อไม่ได้: ${esc(aErr(e))}</p><button class="btn" id="acretry">ลองใหม่</button></div>`})}
 function accBody(){const b=$('#acbody');if(!b)return;const u=ACC.user=firebase.auth().currentUser;
  if(ACC.pending){const m=ACC.pending;b.innerHTML=`<div class="card" style="border-color:var(--red)"><h3 style="margin-top:0">พบข้อมูลในบัญชีนี้</h3><p>บันทึกล่าสุด ${new Date(m.ts).toLocaleString('th-TH')}</p><p class="lbl">เลือกว่าจะใช้ข้อมูลชุดไหน</p><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn pri" id="acuse">☁️ ใช้ข้อมูลในบัญชี</button><button class="btn" id="acover">📱 ใช้ข้อมูลเครื่องนี้ (อัปทับบัญชี)</button></div></div>`;return}
- if(isReal(u)){b.innerHTML=`<div class="card"><p style="margin:0 0 4px">เข้าสู่ระบบเป็น</p><h3 style="margin:0 0 6px">${esc(u.email||u.displayName||'บัญชี Google')}</h3><p class="lbl">บันทึกขึ้นคลาวด์อัตโนมัติทุก 30 วินาที และตอนออกจากแอป · ล็อกอินอีเมลนี้ในเครื่องอื่นจะได้ข้อมูลเดียวกัน${ACC.last?` · ซิงก์ล่าสุด ${new Date(ACC.last).toLocaleTimeString('th-TH')}`:''}</p><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn pri" id="acsync">🔄 ซิงก์ตอนนี้</button><button class="btn" id="acout2">ออกจากระบบ</button></div></div>`;return}
+ if(isReal(u)){b.innerHTML=`<div class="card"><p style="margin:0 0 4px">เข้าสู่ระบบเป็น</p><h3 style="margin:0 0 6px">${esc(accName(u))}</h3><p class="lbl">บันทึกขึ้นคลาวด์อัตโนมัติทุก 30 วินาที และตอนออกจากแอป · ล็อกอินอีเมลนี้ในเครื่องอื่นจะได้ข้อมูลเดียวกัน${ACC.last?` · ซิงก์ล่าสุด ${new Date(ACC.last).toLocaleTimeString('th-TH')}`:''}</p><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn pri" id="acsync">🔄 ซิงก์ตอนนี้</button><button class="btn" id="acout2">ออกจากระบบ</button></div></div>`;return}
  b.innerHTML=`<div class="card"><p class="lbl" style="margin-top:0">ล็อกอินเพื่อเก็บความคืบหน้าไว้ในบัญชี ใช้ได้หลายเครื่อง ไม่หายเมื่อล้างเบราว์เซอร์</p>
-  <input type="email" id="acem" placeholder="อีเมล" autocomplete="email" style="width:100%;margin-bottom:6px"><input type="password" id="acpw" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" autocomplete="current-password" style="width:100%">
+  <form id="acform" onsubmit="return false" autocomplete="on"><label class="lbl">ชื่อผู้ใช้ (หรืออีเมลก็ได้)</label><input type="text" id="acem" name="username" placeholder="เช่น ton_hsk" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc((()=>{try{return localStorage.getItem('hskth.lastuser')||''}catch(_){return''}})())}" style="width:100%;margin:4px 0 8px"><label class="lbl">รหัสผ่าน</label><input type="password" id="acpw" name="password" placeholder="อย่างน้อย 6 ตัว" autocomplete="current-password" style="width:100%;margin-top:4px"></form>
+  <p class="lbl" style="margin:6px 0 0">ชื่อผู้ใช้ใช้ได้ a–z 0–9 _ . - (3–20 ตัว) · ไม่ต้องมีอีเมล</p>
   <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn pri" id="acin1">เข้าสู่ระบบ</button><button class="btn" id="acup">สมัครใหม่</button><button class="btn" id="acforgot">ลืมรหัสผ่าน</button></div>
   <div style="margin-top:10px"><button class="btn" id="acg" style="width:100%">🇬 เข้าสู่ระบบด้วย Google</button><p class="lbl" style="margin:4px 0 0">ถ้าเปิดจากไอคอนหน้าจอโฮมแล้ว Google ไม่ขึ้น ให้ใช้อีเมลแทน</p></div>
   ${ACC.msg?`<p class="fb no" style="margin-top:8px">${esc(ACC.msg)}</p>`:''}</div>`}
 async function accRun(fn){if(ACC.busy)return;ACC.busy=true;ACC.msg='';try{await fn()}catch(e){ACC.msg=aErr(e);console.warn(e)}ACC.busy=false;accBody()}
 let ACCODE='';
 async function accClick(e){const t=e.target,g=t.closest('[data-go]');if(g){location.hash=g.dataset.go;return}const id=t.id;
- const em=()=>($('#acem')||{}).value.trim(),pw=()=>($('#acpw')||{}).value;
+ const raw=()=>($('#acem')||{}).value.trim(),pw=()=>($('#acpw')||{}).value;const em=()=>{const v=raw();if(!v)throw Object.assign(new Error('ใส่ชื่อผู้ใช้ก่อน'),{code:'x'});if(v.includes('@'))return v;const u=v.toLowerCase();if(!/^[a-z0-9_.-]{3,20}$/.test(u))throw Object.assign(new Error('ชื่อผู้ใช้ใช้ได้ a–z 0–9 _ . - ยาว 3–20 ตัว'),{code:'x'});try{localStorage.setItem('hskth.lastuser',u)}catch(_){}return u+'@'+UDOM};
  if(id==='acretry'){account();return}
  if(id==='acin1')return accRun(()=>doSignin(em(),pw()));
+ if(id==='acin1x')return;
  if(id==='acup')return accRun(()=>doSignup(em(),pw()));
  if(id==='acg')return accRun(doGoogle);
- if(id==='acforgot')return accRun(async()=>{if(!em())throw new Error('ใส่อีเมลก่อน');await firebase.auth().sendPasswordResetEmail(em());toast('ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมลแล้ว')});
+ if(id==='acforgot')return accRun(async()=>{if(!raw().includes('@'))throw new Error('บัญชีแบบชื่อผู้ใช้กู้รหัสผ่านทางอีเมลไม่ได้ · ถ้ายังล็อกอินอยู่ในเครื่องอื่น ข้อมูลยังปลอดภัย · ควรจดรหัสผ่านไว้');await firebase.auth().sendPasswordResetEmail(em());toast('ส่งลิงก์ตั้งรหัสใหม่ไปที่อีเมลแล้ว')});
  if(id==='acsync')return accRun(async()=>{try{save()}catch(_){}const n=await cloudPush(false);toast(n?`ซิงก์แล้ว ${n} รายการ`:'ข้อมูลตรงกับบัญชีแล้ว')});
  if(id==='acout2')return accRun(async()=>{try{save()}catch(_){}await cloudPush(false).catch(()=>{});await firebase.auth().signOut();await firebase.auth().signInAnonymously();try{localStorage.removeItem('hskth.csync')}catch(_){}toast('ออกจากระบบแล้ว (ข้อมูลยังอยู่ในเครื่องนี้)')});
  if(id==='acuse')return accRun(async()=>{const uid=firebase.auth().currentUser.uid;ACC.pending=null;await cloudApplyAndReload(uid)});
@@ -3147,7 +3150,7 @@ document.addEventListener('change',async e=>{if(e.target.id!=='acfile')return;co
 function lpAccRender(){const el=$('#lpacc');if(!el)return;if(IN_CLAUDE){el.innerHTML=`<button class="lp-accb" data-lpacc>👤 บัญชี / ย้ายข้อมูลไปแอป GitHub</button>`;return}
  el.innerHTML=`<button class="lp-accb" data-lpacc>👤 กำลังตรวจบัญชี…</button>`;
  fbInit().then(()=>{const u=firebase.auth().currentUser,b=el.querySelector('[data-lpacc]');if(!b)return;
-  b.innerHTML=isReal(u)?`✅ เข้าสู่ระบบแล้ว · <b>${esc(u.email||u.displayName||'บัญชี')}</b>`:`👤 <b>เข้าสู่ระบบ / สมัคร</b> · เก็บความคืบหน้าในบัญชี ใช้ได้ทุกเครื่อง`;b.classList.toggle('in',isReal(u));
+  b.innerHTML=isReal(u)?`✅ เข้าสู่ระบบแล้ว · <b>${esc(accName(u))}</b>`:`👤 <b>เข้าสู่ระบบ / สมัคร</b> · เก็บความคืบหน้าในบัญชี ใช้ได้ทุกเครื่อง`;b.classList.toggle('in',isReal(u));
   const h=$('#accTg');if(h)h.textContent=isReal(u)?'✅':'👤'}).catch(()=>{const b=el.querySelector('[data-lpacc]');if(b)b.innerHTML='👤 เข้าสู่ระบบ (ต้องต่อเน็ต)'})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lpacc]')){ssSet('hskth.entered');closePicker();location.hash='account';return}if(e.target.closest('#accTg'))location.hash='account'});
 setTimeout(()=>{if(IN_CLAUDE)return;fbInit().then(()=>{const h=$('#accTg');if(h)h.textContent=isReal(firebase.auth().currentUser)?'✅':'👤'}).catch(()=>{})},2500);

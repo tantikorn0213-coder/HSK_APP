@@ -296,6 +296,8 @@ mark{background:none;color:var(--red);text-decoration:underline}
 .paper.gnp-blank{background:#fff}
 .paper[data-tool=er] canvas{cursor:cell}
 @media(max-width:600px){.gnb{width:36px;height:36px}.gnsw{width:24px;height:24px}.gnsep{display:none}}
+@media(min-width:700px){html body nav.tabs{transform:translate3d(0,0,0);will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden;isolation:isolate}}
+html body header{transform:translate3d(0,0,0);-webkit-backface-visibility:hidden}
 #intro{position:fixed;inset:0;z-index:400;background:#000;overflow:hidden;font-family:inherit;color:#fff;cursor:pointer}
 #intro.wait .inshk *,#intro.wait .inflash{animation-play-state:paused!important}#intro.wait .inskip{display:none}
 #intro .intap{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(60% 60% at 50% 50%,#1a1f3a,#000)}
@@ -727,7 +729,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-55';
+const APP_VER='2026.12.13-56';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -1310,16 +1312,40 @@ function hwChunk(c){const k=c.codePointAt(0)%64;if(!HWC[k])HWC[k]=fetch('hw/'+k+
 const hwLoader=(c,onLoad,onErr)=>{hwChunk(c).then(m=>m[c]?onLoad(m[c]):onErr&&onErr()).catch(()=>onErr&&onErr())};
 let sampleFn=null;
 (async()=>{try{if(window.claude&&claude.use){const s=await claude.use('sample');if(s){const lim=await s.limits().catch(()=>({}));if(lim&&lim.images)sampleFn=s;if(location.hash==='#write'&&WD.cur)drawWrite()}}}catch(e){}})();
+let WBAG=null;
+function bagPick(key,arr,idf){if(!arr.length)return null;idf=idf||(x=>typeof x==='string'?x:(x.id||x.text||x.h));if(!WBAG){try{WBAG=JSON.parse(localStorage.getItem('hskth.wbag')||'{}')}catch(e){WBAG={}}}
+ const ids=arr.map(idf),idx=new Map(ids.map((x,i)=>[x,i]));let B=WBAG[key];
+ if(!B||B.n!==ids.length){const left=B?B.q.filter(x=>idx.has(x)):[];const inQ=new Set(left),rec=new Set(B?B.r:[]);B={n:ids.length,q:left.concat(shuf(ids.filter(x=>!inQ.has(x)&&!rec.has(x)))),r:B?B.r.filter(x=>idx.has(x)):[]}}
+ if(!B.q.length){const rec=new Set(B.r);B.q=shuf(ids.filter(x=>!rec.has(x)));if(!B.q.length)B.q=shuf(ids.slice())}
+ let id=B.q.shift();while(id!=null&&!idx.has(id))id=B.q.shift();if(id==null)id=ids[0];
+ B.r=[id,...B.r.filter(x=>x!==id)].slice(0,Math.max(1,Math.min(12,ids.length>>1)));WBAG[key]=B;
+ clearTimeout(bagPick._t);bagPick._t=setTimeout(()=>{try{const o={};for(const k of Object.keys(WBAG)){const v=WBAG[k];o[k]={n:v.n,q:v.q.slice(0,3000),r:v.r}}localStorage.setItem('hskth.wbag',JSON.stringify(o))}catch(e){}},500);
+ return arr[idx.get(id)]}
+const WFUNC=new Set('的 了 是 我 你 他 她 它 我们 你们 他们 她们 不 没 没有 在 有 很 也 吗 呢 吧 啊 呀 这 那 这个 那个 这儿 那儿 这里 那里 个 一 两 和 跟 就 都 还 要 会 能 想 去 来 说 好 太 真 什么 怎么 哪 谁 多 得 地 着 过 把 被 给 对 从 到 让 请 上 下 里 中 一个 一下 一点儿 可以 因为 所以 但是 如果 吗 么 啦'.split(' '));
+let MSENT=null;
+function mineSents(){const lib=S.wmine.map(m=>m.t).filter(t=>!wIsSent(t));const sig=lib.length+':'+lib.slice(-3).join('');if(MSENT&&MSENT.sig===sig)return MSENT.L;
+ const LS=new Set(lib),LC=new Set([...lib.join('')]),FC=new Set([...[...WFUNC].join('')]),isP=t=>!/[一-鿿]/.test(t);const out=[],seen=new Set();
+ for(const w of [...W,...I]){if(!w.toks)continue;const t=sentOf(w),n=t.replace(/[^一-鿿]/g,'').length;if(n<3||n>16||seen.has(t))continue;let hit=0,ok=true;for(const k of w.toks){if(isP(k))continue;if(LS.has(k)){hit++;continue}if(WFUNC.has(k))continue;ok=false;break}
+  if(ok&&hit){seen.add(t);out.push({text:t,py:w.py,th:w.exth||`ใช้คำ ${w.h} (${w.th})`,kind:'sent',id:'d'+w.id})}}
+ for(const x of (SB||[])){const t=x.text,n=t.replace(/[^一-鿿]/g,'').length;if(n<3||n>16||seen.has(t))continue;if(![...t.replace(/[^一-鿿]/g,'')].every(c=>LC.has(c)||FC.has(c)))continue;if(!lib.some(w=>w.length>=1&&!WFUNC.has(w)&&t.includes(w)))continue;seen.add(t);out.push(Object.assign({},x,{id:'s'+t}))}
+ MSENT={sig,L:out};return out}
 function pickWrite(){
  if(WD.xm&&WX){const x=pickX();if(x)return x}
  const ws=S.wset;
- if(ws.src==='mine'||ws.src==='wrongw'){const list=ws.src==='mine'?S.wmine.map(m=>m.t):Object.keys(S.wwrong);const L=ws.kind==='word'?list.filter(t=>!wIsSent(t)):list;if(!L.length){toast(ws.src==='mine'?'ยังไม่มีคำในคลังของฉัน':'ยังไม่มีคำที่เขียนผิด');ws.src='6'}else{const t=rnd(L);if(ws.kind==='word'||wIsSent(t))return wInfo(t,'auto');const s=sentFor(t);if(s)return s;return wInfo(t,'auto')}}
- if(ws.kind==='word'){const pool=srcWords(ws.src==='ph'?'6':ws.src);const w=rnd(pool);return {text:w.h,py:w.p,th:w.th,id:w.id}}
- if(ws.src==='ph'){const p=rnd(P.filter(p=>(p[1].replace(/[^一-鿿]/g,'').length)<=14));const zh=p[1].split('|').join('');return {text:zh,py:p[2],th:p[3]}}
- if(SB&&SB.length){const lv=String(ws.src);const L=SB.filter(x=>/^[1-6]$/.test(lv)?x.lv===lv:lv==='i'?x.lv==='i':true);if(L.length)return Object.assign({},rnd(L))}
+ if(ws.src==='mine'||ws.src==='wrongw'){const list=ws.src==='mine'?S.wmine.map(m=>m.t):Object.keys(S.wwrong);
+  if(!list.length){toast(ws.src==='mine'?'ยังไม่มีคำในคลังของฉัน':'ยังไม่มีคำที่เขียนผิด');ws.src='6'}
+  else if(ws.kind==='word'){const L=list.filter(t=>!wIsSent(t));if(L.length)return wInfo(bagPick('w:'+ws.src,L),'auto')}
+  else{const own=list.filter(wIsSent);const ms=ws.src==='mine'?mineSents():[];const pool=own.map(t=>wInfo(t,'auto')).concat(ms);
+   if(pool.length){const x=bagPick('s:'+ws.src,pool,x=>x.text);return Object.assign({},x)}
+   if(!WD.msWarn){WD.msWarn=1;toast('คำในคลังยังน้อย หาประโยคที่ใช้แต่คำในคลังไม่ได้ เลยใช้ประโยคที่มีคำในคลังแทน')}
+   const t=bagPick('w:'+ws.src,list.filter(t=>!wIsSent(t)));const s=t&&sentFor(t);if(s)return s;if(t)return wInfo(t,'auto')}}
+ if(ws.kind==='word'){const pool=srcWords(ws.src==='ph'?'6':ws.src);const w=bagPick('w:'+ws.src,pool,w=>w.id);return {text:w.h,py:w.p,th:w.th,id:w.id}}
+ if(ws.src==='ph'){const L=P.filter(p=>(p[1].replace(/[^一-鿿]/g,'').length)<=14);const p=bagPick('s:ph',L,p=>p[1]);const zh=p[1].split('|').join('');return {text:zh,py:p[2],th:p[3]}}
+ if(SB&&SB.length){const lv=String(ws.src);const L=SB.filter(x=>/^[1-6]$/.test(lv)?x.lv===lv:lv==='i'?x.lv==='i':true);if(L.length)return Object.assign({},bagPick('s:'+lv,L,x=>x.text))}
  const pool=srcWords(ws.src).filter(w=>{const n=sentOf(w).replace(/[^一-鿿]/g,'').length;return n>=3&&n<=12});
- const w=rnd(pool);return {text:sentOf(w),py:w.py,th:w.exth||`ใช้คำ ${w.h} (${w.th})`,id:w.id};
+ const w=bagPick('sd:'+ws.src,pool,w=>w.id);return {text:sentOf(w),py:w.py,th:w.exth||`ใช้คำ ${w.h} (${w.th})`,id:w.id};
 }
+window.__wr={pickWrite,mineSents,S:()=>S,loadSB};
 function write(){
  const ws=S.wset;
  V.innerHTML=`<div class="row" style="justify-content:space-between"><h2>ฝึกเขียนตัวจีน</h2><span class="lbl">เขียนด้วยนิ้ว เมาส์ หรือ Apple Pencil</span></div>

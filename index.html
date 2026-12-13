@@ -82,7 +82,7 @@ main.wrap{padding-top:22px;padding-bottom:48px}
  <div class="wrap top">
   <div class="seal hz" aria-hidden="true">词</div>
   <div class="brand"><b>ศัพท์จีน HSK 1–6</b><span>เตรียมตัวฝึกงานที่จีน</span></div>
-  <button id="langTg" class="sctg" aria-label="เปลี่ยนภาษาที่เรียน" title="เปลี่ยนภาษา">🌐</button><button id="ytTg" class="sctg" aria-label="เครื่องเล่น YouTube" title="YouTube" style="margin-left:6px" hidden>▶️</button><button id="spTg" class="sctg" aria-label="เครื่องเล่น Spotify" title="Spotify" style="margin-left:6px" hidden>🟢</button><button id="muTg" class="sctg" aria-label="ปิดเพลง" title="ปิดเพลง" style="margin-left:6px">🔊</button><button id="uiTg" class="sctg" aria-label="ตั้งค่าธีมและเสียง" title="ธีม เสียง เพลง" style="margin-left:6px">⚙️</button><button id="scTg" class="sctg hz" data-noconv aria-label="สลับตัวย่อ/ตัวเต็ม" style="margin-left:6px">简</button>
+  <button id="langTg" class="sctg" aria-label="เปลี่ยนภาษาที่เรียน" title="เปลี่ยนภาษา">🌐</button><button id="spTg" class="sctg" aria-label="เครื่องเล่น Spotify" title="Spotify" style="margin-left:6px" hidden>🟢</button><button id="muTg" class="sctg" aria-label="ปิดเพลง" title="ปิดเพลง" style="margin-left:6px">🔊</button><button id="uiTg" class="sctg" aria-label="ตั้งค่าธีมและเสียง" title="ธีม เสียง เพลง" style="margin-left:6px">⚙️</button><button id="scTg" class="sctg hz" data-noconv aria-label="สลับตัวย่อ/ตัวเต็ม" style="margin-left:6px">简</button>
   <nav class="tabs" aria-label="เมนูหลัก">
    <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>หน้าแรก</a>
    <a href="#words"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>คำศัพท์</a>
@@ -200,6 +200,10 @@ mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <style>
 /* write */
+.ytbg{position:fixed;left:12px;bottom:84px;z-index:66;width:240px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.22);overflow:hidden}
+.ytbgbar{display:flex;align-items:center;gap:4px;padding:4px 6px}.ytbgbar b{flex:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ytbgbar .btn{min-height:30px;padding:0 8px}
+.ytbgbox{position:relative;width:240px;height:135px;background:#000}.ytbgbox iframe,#ytbgp{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytbg.mini{width:220px}.ytbg.mini .ytbgbox{width:220px;height:124px}.ytbg.mini .ytcred{display:none}
 .ytrow{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}.ytn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ytcred{font-size:12px;color:var(--mute);padding:6px 10px;line-height:1.4}.ytcred a{color:var(--teal)}.ytmini.mini .ytcred{display:none}
 .ytbox{position:relative;aspect-ratio:16/9;background:#000}.ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ytmini.mini .ytbox{height:0;aspect-ratio:auto;overflow:hidden}.ytmini{bottom:auto;top:76px}
 .muhint{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:200;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--red);color:#fff;font-size:16px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;animation:muP 1.6s ease-in-out infinite}
@@ -426,7 +430,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-19';
+const APP_VER='2026.12.13-20';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -2582,7 +2586,7 @@ function lexam(){
 }
 
 /* ================= UI SETTINGS: THEME · SFX · AMBIENT MUSIC ================= */
-const UI=(()=>{const d={theme:'auto',sfx:true,sfxVol:.5,music:true,musicVol:.35,style:'guzheng'};let u=d;try{u=Object.assign(d,JSON.parse(localStorage.getItem('hskth.ui')||'{}'))}catch(e){}if(!u.gzMig){u.gzMig=1;u.music=true;u.style='guzheng';try{localStorage.setItem('hskth.ui',JSON.stringify(u))}catch(e){}}return u})();
+const UI=(()=>{const d={theme:'auto',sfx:true,sfxVol:.5,music:true,musicVol:.35,style:'yt'};let u=d;try{u=Object.assign(d,JSON.parse(localStorage.getItem('hskth.ui')||'{}'))}catch(e){}if(!u.ytMig){u.ytMig=1;u.music=true;u.style='yt';u.gzMig=1;try{localStorage.setItem('hskth.ui',JSON.stringify(u))}catch(e){}}if(!u.gzMig){u.gzMig=1;u.music=true;u.style='guzheng';try{localStorage.setItem('hskth.ui',JSON.stringify(u))}catch(e){}}return u})();
 const uiSave=()=>{try{localStorage.setItem('hskth.ui',JSON.stringify(UI))}catch(e){}};
 const THEMES=[['auto','อัตโนมัติ','ตามเครื่อง','#f7f5f0','#c8321f'],['light','สว่าง','ครีมขาว','#f7f5f0','#c8321f'],['dark','มืด','สบายตา','#121417','#ef5b47'],['sakura','ซากุระ','ชมพูอ่อน','#fff4f6','#d9467a'],['bamboo','ป่าไผ่','เขียวสงบ','#f1f6ee','#3f7d3a'],['ocean','มหาสมุทร','ฟ้าคราม','#eef5fa','#1f6fae'],['sepia','กระดาษเก่า','อ่านสบาย','#f4ecd8','#9a4b1c'],['night','ราตรี','ม่วงเข้ม','#141226','#a98bff'],['ink','หมึกจีน','ขาวดำ','#fafafa','#222222']];
 function spEmbed(u){const m=String(u||'').match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist|show|episode)\/([A-Za-z0-9]+)/);return m?`https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0`:null}
@@ -2601,13 +2605,21 @@ if(!Array.isArray(UI.ytList)){UI.ytList=YT_DEF.map(x=>({...x}));if(UI.yt&&!UI.yt
 const ytCur=()=>UI.ytList[UI.ytI|0]||UI.ytList[0];
 function ytWatch(u){const p=ytParse(u);return p&&p.id?`https://www.youtube.com/watch?v=${p.id}`:u}
 function openYT(i){if(i!=null)UI.ytI=i;const c=ytCur();if(!c){toast('ยังไม่มีลิงก์ YouTube · เพิ่มใน ⚙️');return}if(UI.music){UI.music=false;uiSave();stopMusic();muSync()}uiSave();window.open(ytWatch(c.u),'_blank','noopener')}
-function ytMini(show,i){let d=$('#ytmini');if(show===false||(show===undefined&&d&&i==null)){if(d)d.remove();UI.ytMini=false;uiSave();return}
- if(i!=null)UI.ytI=i;const c=ytCur(),src=c&&ytEmbed(c.u);if(!src||IN_CLAUDE){openYT();return}if(UI.music){UI.music=false;uiSave();stopMusic();muSync()}if(d)d.remove();
- const n=UI.ytList.length,k=(UI.ytI|0)+1;
- d=document.createElement('div');d.id='ytmini';d.className='spmini ytmini';d.innerHTML=`<div class="spbar"><b>▶️ ${esc(c.n||'YouTube')} <span class="lbl">${k}/${n}</span></b>${n>1?'<button class="btn" id="ytprev" aria-label="ก่อนหน้า">⏮</button><button class="btn" id="ytnext" aria-label="ถัดไป">⏭</button>':''}<button class="btn" id="ytmin" aria-label="ย่อ">▁</button><button class="btn" id="ytcl" aria-label="ปิด">✕</button></div><div class="ytbox"><iframe src="${src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="YouTube"></iframe></div><div class="ytcred">🎵 เครดิต: เพลงและคลิปเป็นของช่องเจ้าของบน YouTube · เล่นผ่านเครื่องเล่นของ YouTube · <a href="${esc(ytWatch(c.u))}" target="_blank" rel="noopener">เปิดคลิปต้นฉบับ ↗</a></div>`;
- document.body.appendChild(d);UI.ytMini=true;uiSave()}
-document.addEventListener('click',e=>{const id=e.target.id,n=UI.ytList.length;if(id==='ytcl')ytMini(false);else if(id==='ytmin')$('#ytmini').classList.toggle('mini');else if(id==='ytnext')ytMini(true,((UI.ytI|0)+1)%n);else if(id==='ytprev')ytMini(true,((UI.ytI|0)-1+n)%n);else if(e.target.closest&&e.target.closest('#ytTg'))ytMini()});
-setTimeout(()=>{const b=$('#ytTg');if(b&&UI.ytList.length&&!IN_CLAUDE)b.hidden=false},800);
+let YTP=null,YTAPI=false,YTGEST=false;
+function ytApi(cb){if(window.YT&&YT.Player)return cb();const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(prev)try{prev()}catch(_){}cb()};if(!YTAPI){YTAPI=true;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}}
+function ytLoad(c){const p=c&&ytParse(c.u);if(!YTP||!p)return;try{if(p.id)YTP.loadVideoById(p.id);else YTP.loadPlaylist({list:p.list,listType:'playlist'})}catch(_){}}
+function ytBgUI(){let d=$('#ytbg');const c=ytCur();if(!c)return null;
+ if(!d){d=document.createElement('div');d.id='ytbg';d.className='ytbg';d.innerHTML=`<div class="ytbgbar"><b id="ytbgt"></b><button class="btn" id="ytbgn" aria-label="เพลงถัดไป">⏭</button><button class="btn" id="ytbgm" aria-label="ย่อ/ขยาย">▾</button></div><div class="ytbgbox"><div id="ytbgp"></div></div><div class="ytcred" id="ytbgc"></div>`;document.body.appendChild(d)}
+ $('#ytbgt').textContent='🎵 '+(c.n||'YouTube');$('#ytbgc').innerHTML=`เครดิต: เพลงและคลิปเป็นของช่องเจ้าของบน YouTube · <a href="${esc(ytWatch(c.u))}" target="_blank" rel="noopener">เปิดต้นฉบับ ↗</a>`;d.hidden=false;return d}
+function ytBgStart(i){if(i!=null){UI.ytI=i;uiSave()}MUS.on=true;if(IN_CLAUDE){muHint();return}const c=ytCur();if(!c)return;ytBgUI();
+ if(YTP){if(i!=null)ytLoad(c);else{try{YTP.playVideo();if(YTGEST)YTP.unMute()}catch(_){}}return}
+ const p=ytParse(c.u);ytApi(()=>{if(YTP)return;YTP=new YT.Player('ytbgp',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:p.id||undefined,
+  playerVars:Object.assign({autoplay:1,mute:YTGEST?0:1,playsinline:1,rel:0},p.id?{}:{listType:'playlist',list:p.list}),
+  events:{onReady:e=>{if(!UI.music){e.target.pauseVideo();return}e.target.playVideo();if(YTGEST)e.target.unMute();muHint()},
+   onStateChange:e=>{if(e.data===0)ytBgNext()},onError:()=>setTimeout(ytBgNext,1500)}})})}
+function ytBgNext(){const n=UI.ytList.length;if(!n)return;UI.ytI=((UI.ytI|0)+1)%n;uiSave();ytBgUI();ytLoad(ytCur())}
+function ytBgStop(){try{if(YTP)YTP.pauseVideo()}catch(_){}const d=$('#ytbg');if(d)d.hidden=true}
+document.addEventListener('click',e=>{const id=e.target.id;if(id==='ytbgn')ytBgNext();else if(id==='ytbgm'){const d=$('#ytbg');d.classList.toggle('mini');e.target.textContent=d.classList.contains('mini')?'▴':'▾'}});
 function openSpotify(){if(!UI.spotify){toast('ใส่ลิงก์เพลย์ลิสต์ Spotify ใน ⚙️ ก่อน');return}if(UI.music){UI.music=false;uiSave();stopMusic()}mixWithOthers();window.open(UI.spotify,'_blank','noopener')}
 function applyTheme(){const t=UI.theme;if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t)}
 applyTheme();
@@ -2629,24 +2641,24 @@ function sfx(k){if(!UI.sfx)return;const a=ac();if(!a)return;const t=a.currentTim
 }
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button,.chip,a.btn,[role=button]');if(b&&!b.closest('#paper')&&!b.matches('[data-xo],[data-lg],[data-g]'))sfx('tap');if(AC&&AC.state==='suspended')AC.resume();if(UI.music&&!MUS.on&&!(e.target.closest&&e.target.closest('#muTg,#lpmu')))startMusic()},{capture:true,passive:true});
 function muSync(){const on=!!UI.music;const b=$('#muTg');if(b){b.textContent=on?'🔊':'🔇';b.classList.toggle('muoff',!on);b.title=b.ariaLabel=on?'ปิดเพลง':'เปิดเพลง'}const c=$('#uimus');if(c)c.checked=on;const p=$('#lpmu');if(p){p.classList.toggle('muoff',!on);p.innerHTML=on?'🔊 <b>เพลงเปิดอยู่</b> · แตะเพื่อปิด':'🔇 <b>ปิดเพลงอยู่</b> · แตะเพื่อเปิด'}}
-function muToggle(){UI.music=!UI.music;uiSave();UI.music?startMusic():stopMusic();muSync();toast(UI.music?'🔊 เปิดเพลงแล้ว':'🔇 ปิดเพลงแล้ว')}
+function muToggle(){if(IN_CLAUDE&&UI.style==='yt'&&!UI.music)toast('เพลง YouTube เล่นได้ในแอปที่เปิดจากลิงก์ GitHub (Claude บล็อก YouTube)');UI.music=!UI.music;uiSave();UI.music?startMusic():stopMusic();muSync();toast(UI.music?'🔊 เปิดเพลงแล้ว':'🔇 ปิดเพลงแล้ว')}
 document.addEventListener('click',e=>{if(e.target.closest('#muTg,#lpmu')){e.stopPropagation();muToggle()}},true);
-let SILA=null;function audioKick(e){if(e&&e.target&&e.target.closest&&e.target.closest('#muTg,#lpmu'))return;if(!UI.music)return;
+let SILA=null;function audioKick(e){if(e&&e.target&&e.target.closest&&e.target.closest('#muTg,#lpmu'))return;YTGEST=true;if(!UI.music)return;if(UI.style==='yt'){if(YTP){try{YTP.unMute();YTP.playVideo()}catch(_){}}else if(!MUS.on)startMusic();setTimeout(muHint,500);return}
  try{if(navigator.audioSession&&!$('#spmini'))navigator.audioSession.type='playback'}catch(_){}
  try{if(!SILA){SILA=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');SILA.setAttribute('playsinline','');}SILA.play().catch(()=>{})}catch(_){}
  ac();if(AC&&AC.state!=='running')AC.resume().catch(()=>{});if(!MUS.on)startMusic();setTimeout(muHint,400)}
 ['click','touchend','keydown'].forEach(t=>document.addEventListener(t,audioKick,{capture:true,passive:true}));
-function muHint(){let h=$('#muhint');const need=UI.music&&!(AC&&AC.state==='running'&&MUS.on);if(!need){if(h)h.remove();return}
- if(!h){h=document.createElement('button');h.id='muhint';h.className='muhint';h.type='button';h.innerHTML='🔊 แตะเพื่อเริ่มเพลงพื้นหลัง';document.body.appendChild(h)}}
+function muHint(){let h=$('#muhint');let need=UI.music&&!(AC&&AC.state==='running'&&MUS.on);if(UI.style==='yt'){let m=true;try{m=!YTP||YTP.isMuted()}catch(_){}need=UI.music&&!IN_CLAUDE&&m&&!YTGEST}if(!need){if(h)h.remove();return}
+ if(!h){h=document.createElement('button');h.id='muhint';h.className='muhint';h.type='button';h.innerHTML='🔊 แตะเพื่อเปิดเสียงเพลง';document.body.appendChild(h)}}
 setInterval(muHint,1500);
-setTimeout(()=>{muSync();muHint();if(UI.music){try{ac();if(AC&&AC.state==='running'&&!MUS.on)startMusic()}catch(_){}}},600);
+setTimeout(()=>{muSync();muHint();if(UI.music&&UI.style==='yt'){startMusic();return}if(UI.music){try{ac();if(AC&&AC.state==='running'&&!MUS.on)startMusic()}catch(_){}}},600);
 /* ---- generative ambient music (no recordings, synthesized live) ---- */
 const MUS={on:false,timer:null,step:0};
 const SCALES={piano:[261.63,293.66,329.63,392,440,523.25,587.33,659.25],bells:[392,440,493.88,587.33,659.25,783.99,880],rain:[220,246.94,293.66,329.63,369.99,440],lofi:[261.63,311.13,349.23,392,466.16,523.25]};
 const CHORDS={piano:[[130.81,196,261.63,329.63],[110,164.81,220,261.63],[87.31,130.81,174.61,220],[98,146.83,196,246.94]],bells:[[98,146.83,196],[110,164.81,220],[82.41,123.47,164.81],[98,146.83,196]],rain:[[110,164.81,220],[92.5,138.59,185],[98,146.83,196],[82.41,123.47,164.81]],lofi:[[130.81,155.56,196,233.08],[103.83,155.56,207.65,261.63],[116.54,146.83,174.61,233.08],[98,116.54,146.83,196]]};
 function pad(freqs,t0,dur){for(const f of freqs){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*1.003;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.05,t0+2.5);g.gain.linearRampToValueAtTime(.04,t0+dur-2.5);g.gain.linearRampToValueAtTime(0,t0+dur);o.connect(g);o2.connect(g);g.connect(lp);lp.connect(MG);o.start(t0);o2.start(t0);o.stop(t0+dur+.1);o2.stop(t0+dur+.1)}}
 function noiseRain(t0,dur){const len=AC.sampleRate*dur,b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource();s.buffer=b;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.6;const g=AC.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.035,t0+1.5);g.gain.linearRampToValueAtTime(.035,t0+dur-1.5);g.gain.linearRampToValueAtTime(0,t0+dur);s.connect(bp);bp.connect(g);g.connect(MG);s.start(t0)}
-function musicBar(){if(!MUS.on||!AC||UI.style==='mine'||UI.style==='songs'||UI.style==='guzheng')return;const st=UI.style,t=AC.currentTime+.1,bar=8,ch=CHORDS[st][MUS.step%4],sc=SCALES[st];MUS.step++;
+function musicBar(){if(!MUS.on||!AC||UI.style==='mine'||UI.style==='songs'||UI.style==='guzheng'||UI.style==='yt')return;const st=UI.style,t=AC.currentTime+.1,bar=8,ch=CHORDS[st][MUS.step%4],sc=SCALES[st];MUS.step++;
  pad(ch,t,bar+1);if(st==='rain')noiseRain(t,bar+1);
  const n=st==='bells'?5:st==='lofi'?8:6;for(let i=0;i<n;i++){if(Math.random()<.25)continue;const f=sc[Math.floor(Math.random()*sc.length)]*(st==='bells'?2:1);const at=t+i*(bar/n)+Math.random()*.3;
   if(st==='bells')bell(f,at,3.2,.05,MG);else if(st==='lofi'){tone(f,at,.9,.05,'triangle',MG);if(i%2===0)tone(ch[0]/2,at,.6,.06,'sine',MG)}else bell(f,at,2.4,.045,MG)}
@@ -2659,8 +2671,8 @@ async function myDel(id){const db=await mdb();await new Promise(r=>{const t=db.t
 async function playMine(){MYM.list=await myList();if(!MYM.list.length){toast('ยังไม่มีเพลงของคุณ กด "เลือกไฟล์เพลง" ในตั้งค่าก่อน');return false}
  if(!MYM.el){MYM.el=new Audio();MYM.el.onended=()=>{MYM.i=(MYM.i+1)%MYM.list.length;playMine()}}
  const it=MYM.list[MYM.i%MYM.list.length];MYM.urls.forEach(u=>URL.revokeObjectURL(u));const u=URL.createObjectURL(it.blob);MYM.urls=[u];MYM.el.src=u;MYM.el.volume=Math.min(1,UI.musicVol);try{await MYM.el.play()}catch(e){}return true}
-function startMusic(){if(UI.style==='guzheng'){startGZ();muSync();return}stopGZ();if(UI.style==='songs'){startSongs();muSync();return}stopSongs();if(UI.style==='mine'){if(MUS.on&&AC&&MG)MG.gain.setTargetAtTime(0,AC.currentTime,.3);MUS.on=true;clearTimeout(MUS.timer);playMine();return}if(MYM.el)MYM.el.pause();if(!ac())return;MUS.on=true;clearTimeout(MUS.timer);MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(UI.musicVol*.6,AC.currentTime,.8);musicBar()}
-function stopMusic(){MUS.on=false;clearTimeout(MUS.timer);stopSongs();stopGZ();if(MYM.el)MYM.el.pause();if(AC&&MG)MG.gain.setTargetAtTime(0,AC.currentTime,.4)}
+function startMusic(){if(UI.style==='guzheng'){UI.style='yt';uiSave()}stopGZ();if(UI.style==='yt'){ytBgStart();muSync();return}ytBgStop();if(UI.style==='songs'){startSongs();muSync();return}stopSongs();if(UI.style==='mine'){if(MUS.on&&AC&&MG)MG.gain.setTargetAtTime(0,AC.currentTime,.3);MUS.on=true;clearTimeout(MUS.timer);playMine();return}if(MYM.el)MYM.el.pause();if(!ac())return;MUS.on=true;clearTimeout(MUS.timer);MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(UI.musicVol*.6,AC.currentTime,.8);musicBar()}
+function stopMusic(){MUS.on=false;clearTimeout(MUS.timer);stopSongs();stopGZ();ytBgStop();if(MYM.el)MYM.el.pause();if(AC&&MG)MG.gain.setTargetAtTime(0,AC.currentTime,.4)}
 /* ================= ORIGINAL SONGS: synthesized karaoke ================= */
 let SONGS=null;const SP={si:0,pos:0,timer:null,on:false,ktm:[]};
 async function loadSongs(){if(!SONGS){try{SONGS=await fetch('songs.json').then(r=>r.json())}catch(e){SONGS=[]}}return SONGS}
@@ -2861,7 +2873,7 @@ function openUI(){let d=$('#uipanel');if(d){d.remove();return}d=document.createE
   <h4>🔔 เสียงเอฟเฟกต์</h4><label class="row uirow"><input type="checkbox" id="uisfx" ${UI.sfx?'checked':''}> <span>เสียงตอนกด ตอบถูก/ผิด ตีบอส (นุ่มๆ ผ่อนคลาย)</span></label>
   <label class="row uirow"><span class="lbl" style="width:70px">ความดัง</span><input type="range" id="uisv" min="0" max="1" step="0.05" value="${UI.sfxVol}" style="flex:1"></label>
   <h4>🎵 เพลงบรรเลงพื้นหลัง</h4><label class="row uirow"><input type="checkbox" id="uimus" ${UI.music?'checked':''}> <span>เปิดเพลงผ่อนคลาย (สร้างเสียงสดในเครื่อง เล่นได้ไม่จำกัด)</span></label>
-  <div class="chips" style="flex-wrap:wrap;margin:6px 0">${[['guzheng','🪕 กู่เจิงจีน 8 บท (~25 นาที)'],['songs','🎤 เพลงแต่งใหม่ (คาราโอเกะ)'],['piano','🎹 เปียโนนุ่ม'],['bells','🔔 ระฆังลม'],['rain','🌧️ ฝนพรำ'],['lofi','☕ โลไฟ'],['mine','🎧 เพลงของฉัน']].map(([k,n])=>`<button class="chip" data-mst="${k}" aria-pressed="${UI.style===k}">${n}</button>`).join('')}</div>
+  <div class="chips" style="flex-wrap:wrap;margin:6px 0">${[['yt','▶️ YouTube (ลิงก์ที่บันทึก)'],['songs','🎤 เพลงแต่งใหม่ (คาราโอเกะ)'],['piano','🎹 เปียโนนุ่ม'],['bells','🔔 ระฆังลม'],['rain','🌧️ ฝนพรำ'],['lofi','☕ โลไฟ'],['mine','🎧 เพลงของฉัน']].map(([k,n])=>`<button class="chip" data-mst="${k}" aria-pressed="${UI.style===k}">${n}</button>`).join('')}</div>
   <label class="row uirow"><input type="checkbox" id="uikara" ${UI.kara!==false?'checked':''}> <span>แสดงแถบชื่อเพลง/เนื้อเพลงมุมล่างจอ</span></label>
   <div id="mymus" class="mymus" ${UI.style==='mine'?'':'hidden'}><p class="lbl" style="margin:4px 0">เลือกไฟล์เพลงจากเครื่องคุณ (mp3, m4a, mp4) ไฟล์เก็บและเล่นในเครื่องนี้เท่านั้น ไม่ถูกอัปโหลด ไม่แชร์ให้ใคร</p><label class="btn" style="cursor:pointer">📂 เลือกไฟล์เพลง<input type="file" id="mymf" accept="audio/*,video/mp4" multiple hidden></label><div id="mylist" style="margin-top:8px"></div></div>
   <label class="row uirow"><span class="lbl" style="width:70px">ความดัง</span><input type="range" id="uimv" min="0" max="1" step="0.05" value="${UI.musicVol}" style="flex:1"></label>
@@ -2877,8 +2889,8 @@ function openUI(){let d=$('#uipanel');if(d){d.remove();return}d=document.createE
  document.body.appendChild(d);renderMyList();
  d.onclick=e=>{if(e.target===d||e.target.id==='uix'){d.remove();return}
   if(e.target.id==='spsave'){const v=$('#spurl').value.trim();if(v&&!/^https:\/\/(open\.spotify\.com|spotify\.link)\//.test(v)){toast('ลิงก์ต้องขึ้นต้นด้วย https://open.spotify.com/ หรือ https://spotify.link/');return}UI.spotify=v;uiSave();d.remove();openUI();toast(v?'บันทึกลิงก์ Spotify แล้ว':'ลบลิงก์แล้ว');return}
-  if(e.target.id==='ytsave'){const v=$('#yturl').value.trim(),nm=$('#ytname').value.trim();if(!ytParse(v)){toast('ลิงก์ YouTube ไม่ถูกต้อง');return}UI.ytList.push({u:v,n:nm||('ลิงก์ '+(UI.ytList.length+1))});uiSave();const b=$('#ytTg');if(b&&!IN_CLAUDE)b.hidden=false;d.remove();openUI();toast('บันทึกลิงก์แล้ว');return}
-  {const pp=e.target.closest('[data-ytp]');if(pp){const i=+pp.dataset.ytp;d.remove();IN_CLAUDE?openYT(i):ytMini(true,i);return}const dd=e.target.closest('[data-ytd]');if(dd){const i=+dd.dataset.ytd;UI.ytList.splice(i,1);if((UI.ytI|0)>=UI.ytList.length)UI.ytI=0;uiSave();d.remove();openUI();return}}
+  if(e.target.id==='ytsave'){const v=$('#yturl').value.trim(),nm=$('#ytname').value.trim();if(!ytParse(v)){toast('ลิงก์ YouTube ไม่ถูกต้อง');return}UI.ytList.push({u:v,n:nm||('ลิงก์ '+(UI.ytList.length+1))});uiSave();d.remove();openUI();toast('บันทึกลิงก์แล้ว');return}
+  {const pp=e.target.closest('[data-ytp]');if(pp){const i=+pp.dataset.ytp;d.remove();if(IN_CLAUDE){openYT(i);return}UI.style='yt';UI.music=true;uiSave();stopGZ();stopSongs();ytBgStart(i);muSync();return}const dd=e.target.closest('[data-ytd]');if(dd){const i=+dd.dataset.ytd;UI.ytList.splice(i,1);if((UI.ytI|0)>=UI.ytList.length)UI.ytI=0;uiSave();d.remove();openUI();return}}
   if(e.target.id==='spopen'){openSpotify();return}
   if(e.target.id==='spplay'){d.remove();spMini(true);return}
   if(e.target.id==='spclr'){UI.spotify='';uiSave();d.remove();openUI();return}

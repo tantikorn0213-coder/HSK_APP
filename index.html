@@ -565,7 +565,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-40';
+const APP_VER='2026.12.13-41';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -3575,7 +3575,7 @@ window.__soc={chatOpen,cmOpen,stClose,cmClose,CL:()=>CL};
 
 
 /* ================= PUSH NOTIFICATIONS (FCM + Cloudflare relay) ================= */
-const PUSH={url:'',vapid:''};
+const PUSH={url:'https://hsk-push.tantikorn0213.workers.dev/',vapid:'BDSFg_oL-wMN3QoZcpUe_mD_hxhXxFd6xcWl-8cmWjsuMK5hHRr8WgHvCp_Ih-v-WAPA6h0eGD_RxHQWt9-6xvk'};
 try{const o=JSON.parse(localStorage.getItem('hskth.pushcfg')||'null');if(o){if(o.url)PUSH.url=o.url;if(o.vapid)PUSH.vapid=o.vapid}}catch(e){}
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;

@@ -82,7 +82,7 @@ main.wrap{padding-top:22px;padding-bottom:48px}
  <div class="wrap top">
   <div class="seal hz" aria-hidden="true">词</div>
   <div class="brand"><b>ศัพท์จีน HSK 1–6</b><span>เตรียมตัวฝึกงานที่จีน</span></div>
-  <button id="langTg" class="sctg" aria-label="เปลี่ยนภาษาที่เรียน" title="เปลี่ยนภาษา">🌐</button><button id="spTg" class="sctg" aria-label="เครื่องเล่น Spotify" title="Spotify" style="margin-left:6px" hidden>🟢</button><button id="accTg" class="sctg" aria-label="บัญชี" title="บัญชี" style="margin-left:6px">👤</button><button id="muTg" class="sctg" aria-label="ปิดเพลง" title="ปิดเพลง" style="margin-left:6px">🔊</button><button id="uiTg" class="sctg" aria-label="ตั้งค่าธีมและเสียง" title="ธีม เสียง เพลง" style="margin-left:6px">⚙️</button><button id="scTg" class="sctg hz" data-noconv aria-label="สลับตัวย่อ/ตัวเต็ม" style="margin-left:6px">简</button>
+  <button id="langTg" class="sctg" aria-label="เปลี่ยนภาษาที่เรียน" title="เปลี่ยนภาษา">🌐</button><button id="spTg" class="sctg" aria-label="เครื่องเล่น Spotify" title="Spotify" style="margin-left:6px" hidden>🟢</button><button id="arTg" class="sctg" aria-label="ศูนย์เกม" title="ศูนย์เกม" style="margin-left:6px;position:relative">🎮<i class="nbadge" data-badge hidden></i></button><button id="accTg" class="sctg" aria-label="บัญชี" title="บัญชี" style="margin-left:6px">👤</button><button id="muTg" class="sctg" aria-label="ปิดเพลง" title="ปิดเพลง" style="margin-left:6px">🔊</button><button id="uiTg" class="sctg" aria-label="ตั้งค่าธีมและเสียง" title="ธีม เสียง เพลง" style="margin-left:6px">⚙️</button><button id="scTg" class="sctg hz" data-noconv aria-label="สลับตัวย่อ/ตัวเต็ม" style="margin-left:6px">简</button>
   <nav class="tabs" aria-label="เมนูหลัก">
    <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>หน้าแรก</a>
    <a href="#words"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>คำศัพท์</a>
@@ -92,7 +92,7 @@ main.wrap{padding-top:22px;padding-bottom:48px}
    <a href="#intern"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M5 11h14M9 14h.01M15 14h.01"/></svg>ฝึกงาน</a>
    <a href="#write"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18" stroke-dasharray="2 2"/><path d="M8 16c2-1 5-5 8-8"/></svg>เขียน</a>
    <a href="#read"><svg viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg>อ่าน</a>
-   <a href="#online"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15 11h.01M18 13.5h.01"/></svg>ศูนย์เกม</a>
+   <a href="#online" data-arena><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15 11h.01M18 13.5h.01"/></svg>ศูนย์เกม</a>
   </nav>
  </div>
 </header>
@@ -201,25 +201,22 @@ mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <style>
 /* write */
-.arena{background:radial-gradient(900px 500px at 0% 0%,#4a1d7a 0%,transparent 60%),radial-gradient(700px 500px at 100% 0%,#7a1d4a 0%,transparent 55%),linear-gradient(160deg,#170d2c,#120a1f 60%,#0b1424);color:#fff;border-radius:24px;padding:18px;min-height:70vh}
-.arhero{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}.artitle{font-size:30px;font-weight:800;letter-spacing:.5px}.arsub{opacity:.75;font-size:14px}
-.artabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.artab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;text-align:left;transition:transform .15s}
-.artab span{font-size:26px}.artab b{font-size:16px}.artab small{opacity:.65;font-size:12px}.artab[aria-pressed=true]{background:linear-gradient(135deg,#ff3d6e,#ff9a3d);border-color:transparent;transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,61,110,.35)}
-.arena .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#fff}.arena .lbl,.arena .muted{color:rgba(255,255,255,.68)}
-.arena .chip{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.18)}.arena .chip[aria-pressed=true]{background:#ffd27a;color:#2a1a00;border-color:#ffd27a}
-.arena input{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.22)}.arena input::placeholder{color:rgba(255,255,255,.45)}
-.arena .btn{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.22)}.arena .btn.pri{background:linear-gradient(135deg,#ff3d6e,#ff7a3d);border:0}
-.arena .oncode{color:#ffd27a}.arena .lbrow{border-color:rgba(255,255,255,.1)}.arena .lbrow.me{background:rgba(255,210,122,.14)}.arena .frc{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}.arena .frstats b{color:#fff}.arena .frstats{color:rgba(255,255,255,.7)}
-.arena .dp{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}.arena .dp.me{border-color:#ff3d6e}.arena .dopt{background:rgba(255,255,255,.1)}.arena .ptpl{background:rgba(255,210,122,.18);color:#ffd27a}.arena .pttime{background:rgba(255,255,255,.15)}.arena .pttime div{background:#ffd27a}
-.race{position:relative;display:flex;flex-direction:column;background:#26263a;border-radius:18px;padding:6px 40px 6px 8px;border:1px solid rgba(255,255,255,.12);overflow:hidden}
-.race.run{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 30px,transparent 30px 60px);animation:road .5s linear infinite}@keyframes road{to{background-position:-60px 0}}
+.arena{color:var(--ink)}
+.arenaov{position:fixed;inset:0;z-index:95;background:var(--bg);overflow:auto;padding:16px 0 120px;animation:lpIn .3s ease}html.arena-open,html.arena-open body{overflow:hidden}
+.arhero{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,var(--red),color-mix(in srgb,var(--red) 55%,#f9a825));color:#fff}.artitle{font-size:28px;font-weight:800}.arsub{opacity:.9;font-size:14px}.arhero .lbl{color:rgba(255,255,255,.9)}.arhero .btn{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.35)}
+.artabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.artab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;transition:transform .15s}
+.artab span{font-size:26px}.artab b{font-size:16px}.artab small{color:var(--mute);font-size:12px}.artab[aria-pressed=true]{background:var(--ink);color:var(--bg);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.15)}.artab[aria-pressed=true] small{color:inherit;opacity:.7}
+.nbadge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#e53935;color:#fff;font-size:12px;font-style:normal;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg);animation:nb 1.4s ease-in-out infinite}.nbadge[hidden]{display:none}.nbadge.inl{position:static;display:inline-grid;vertical-align:middle;margin-left:4px}.nbadge.inl[hidden]{display:none}@keyframes nb{50%{transform:scale(1.15)}}
+.reqcard{border-color:#e53935!important;margin-bottom:12px}.reqrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.reqrow:last-child{border-bottom:0}
+.race{position:relative;display:flex;flex-direction:column;background:color-mix(in srgb,var(--ink) 8%,var(--card));border-radius:18px;padding:6px 40px 6px 8px;border:1px solid var(--line);overflow:hidden;margin-bottom:10px}
+.race.run{background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 6%,transparent) 0 30px,transparent 30px 60px);animation:road .5s linear infinite}@keyframes road{to{background-position:-60px 0}}
 .rflag{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:24px}.race::after{content:'';position:absolute;right:34px;top:0;bottom:0;width:8px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/8px 8px;opacity:.8}
-.lane{position:relative;height:52px;border-bottom:2px dashed rgba(255,255,255,.12)}.lane:last-child{border-bottom:0}.lane.me{background:rgba(255,210,122,.07);border-radius:10px}
+.lane{position:relative;height:52px;border-bottom:2px dashed var(--line)}.lane:last-child{border-bottom:0}.lane.me{background:color-mix(in srgb,var(--red) 10%,transparent);border-radius:10px}
 .rc{position:absolute;bottom:2px;transition:left 1s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;align-items:flex-start;transform:translateX(-10%)}
-.remo{font-size:30px;line-height:1;display:inline-block;transform:scaleX(-1)}.rtag{font-size:11px;white-space:nowrap;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:8px;margin-bottom:1px}
+.remo{font-size:30px;line-height:1;display:inline-block;transform:scaleX(-1)}.rtag{font-size:11px;white-space:nowrap;background:var(--ink);color:var(--bg);padding:1px 6px;border-radius:8px;margin-bottom:1px}
 .rc.boost .remo{animation:boost .9s ease-out}@keyframes boost{20%{transform:scaleX(-1) translateY(-4px) rotate(-6deg)}100%{transform:scaleX(-1)}}
 .rc.boost::before{content:'💨';position:absolute;left:-26px;bottom:2px;font-size:20px;animation:puff .9s ease-out forwards}@keyframes puff{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-18px)}}
-@media(max-width:700px){.artabs{grid-template-columns:repeat(2,1fr)}.arena{border-radius:0;margin:0 -16px;padding:14px}}
+@media(max-width:700px){.artabs{grid-template-columns:repeat(2,1fr)}}
 .lp-play{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px}
 .lp-quiz{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;border-radius:18px;border:0;color:#fff;cursor:pointer;background:linear-gradient(135deg,#7b2ff7,#e1306c);box-shadow:0 10px 26px rgba(0,0,0,.3);min-height:96px}
 .lp-quiz span{font-size:28px}.lp-quiz b{font-size:18px}.lp-quiz small{opacity:.85;font-size:12px}.lp-quiz.q2{background:linear-gradient(135deg,#ff6a00,#ee0979)}.lp-quiz.q3{background:linear-gradient(135deg,#1d976c,#2b5876)}
@@ -501,7 +498,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-31';
+const APP_VER='2026.12.13-32';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -2428,8 +2425,8 @@ function langPicker(first){
   <div class="lp-top"><span class="lp-seal">言</span><span class="lp-greet">${greet}${S.name?' '+esc(S.name):''} 👋</span></div>
   <h1 class="lp-title">เลือกเส้นทาง<br><span>ภาษาของคุณ</span></h1>
   <div id="lpacc" class="lp-acc"></div>
-  <div class="lp-play"><button class="lp-quiz" data-lpgo="party"><span>🎮</span><b>ควิซปาร์ตี้</b><small>แข่งตอบเร็วกับเพื่อน · ใส่เลขห้อง</small></button><button class="lp-quiz q2" data-lpgo="duel"><span>⚔️</span><b>ดวล 1v1</b><small>ส่งรหัสให้เพื่อน</small></button><button class="lp-quiz q3" data-lpgo="lb"><span>🏆</span><b>อันดับสัปดาห์</b><small>ใครเรียนเยอะสุด</small></button></div>
-  <aside class="lp-fr"><div class="lp-frh"><b>👥 เพื่อน</b><button class="lp-frall" data-lpgo="friends">จัดการ ›</button></div><div class="frmini"></div></aside>
+  <div class="lp-play"><button class="lp-quiz" data-lpgo="party" style="position:relative"><i class="nbadge" data-badge hidden></i><span>🎮</span><b>ควิซปาร์ตี้</b><small>แข่งตอบเร็วกับเพื่อน · ใส่เลขห้อง</small></button><button class="lp-quiz q2" data-lpgo="duel"><span>⚔️</span><b>ดวล 1v1</b><small>ส่งรหัสให้เพื่อน</small></button><button class="lp-quiz q3" data-lpgo="lb"><span>🏆</span><b>อันดับสัปดาห์</b><small>ใครเรียนเยอะสุด</small></button></div>
+  <aside class="lp-fr"><div class="lp-frh"><b>👥 เพื่อน <i class="nbadge inl" data-badge hidden></i></b><button class="lp-frall" data-lpgo="friends">จัดการ ›</button></div><div class="frmini"></div></aside>
   <button class="lp-mu" id="lpmu" type="button">🔊 <b>เพลงเปิดอยู่</b> · แตะเพื่อปิด</button>
   <p class="lp-sub">4 ภาษา · 8,800+ คำ · แฟลชการ์ด · ตีบอส · ศูนย์สอบ · ความคืบหน้าแยกแต่ละภาษา</p>
   ${L&&!first?`<button class="lp-cta" data-lang="${cur}"><span class="lf">${L[1]}</span><span><small>เรียนต่อ</small><b>${esc(L[2])}</b></span><span class="lp-arrow">→</span></button>`:''}
@@ -2958,6 +2955,10 @@ function gzShow(P){let k=$('#gzbar');if(UI.kara===false){if(k)k.remove();return}
  k.innerHTML=`<div class="krow"><span class="lbl">🪕 古筝 · บทที่ ${GZ.pi%GZP.length+1}/${GZP.length}</span><button class="btn" id="gzn" aria-label="บทถัดไป">⏭</button><button class="btn" id="gzx" aria-label="ซ่อน">✕</button></div><div class="hz" style="font-size:24px;margin-top:2px">${esc(P[0])}</div><div class="kth">${esc(P[1])}</div>`}
 window.__gz={gzCompose,gzPlay,gzRev,GZP,st:()=>({on:GZ.on,pi:GZ.pi,off:AC?AC.currentTime-GZ.T0:0,saved:UI.gzPos})};
 
+/* language-neutral helpers */
+function curSt(){if(LANG&&LANG!=='zh'&&typeof LG!=='undefined'&&LG)return{xp:LG.xp|0,xpDay:LG.xpDay||{},srs:LG.srs||{},log:LG.log||{}};return{xp:S.xp|0,xpDay:S.xpDay||{},srs:S.srs||{},log:S.log||{}}}
+function stStreak(log){let s=0,d=new Date();if(!log[dkey(d)])d.setDate(d.getDate()-1);while(log[dkey(d)]){s++;d.setDate(d.getDate()-1)}return s}
+function gameXP(n){if(LANG&&LANG!=='zh'&&typeof LG!=='undefined'&&LG){LG.xp=(LG.xp|0)+n;const k=dkey();LG.xpDay=LG.xpDay||{};LG.xpDay[k]=(LG.xpDay[k]||0)+n;LG.log=LG.log||{};LG.log[k]=1;try{localStorage.setItem('hskth.lang.'+LANG,JSON.stringify(LG))}catch(e){}toast('+'+n+' XP')}else addXP(n,'party')}
 /* ================= ONLINE (Firebase): weekly leaderboard + live 1v1 duel ================= */
 const FBCFG={apiKey:"AIzaSyBIGPhu6uFA2Vb-iVDSrgzCMdeOn511Hq8",authDomain:"hskdata-ba284.firebaseapp.com",projectId:"hskdata-ba284",storageBucket:"hskdata-ba284.firebasestorage.app",messagingSenderId:"1097778127166",appId:"1:1097778127166:web:14a73def6418b919968c6f"};
 const FBV='10.12.2';let FB=null,FBP=null;const ON={tab:'party',lbUnsub:null,room:null,code:null,rUnsub:null,game:null,lv:'4',err:''};
@@ -2968,36 +2969,36 @@ function fbInit(){if(FB)return Promise.resolve(FB);if(IN_CLAUDE)return Promise.r
   FB={db:firebase.firestore(),get uid(){const u=firebase.auth().currentUser;return u?u.uid:null},FV:firebase.firestore.FieldValue};return FB})();
  FBP.catch(()=>{FBP=null});return FBP}
 function monKey(){const d=new Date();const wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd);return dkey(d)}
-function monXP(){let s=0;const d=new Date(),wd=(d.getDay()+6)%7;for(let i=0;i<=wd;i++){s+=S.xpDay[dkey(d)]||0;d.setDate(d.getDate()-1)}return s}
+function monXP(){const X=curSt().xpDay;let s=0;const d=new Date(),wd=(d.getDay()+6)%7;for(let i=0;i<=wd;i++){s+=X[dkey(d)]||0;d.setDate(d.getDate()-1)}return s}
 const oName=()=>(S.oname||S.name||'').trim().slice(0,20);
 let lbLast=0;
 async function lbPush(force){if(!S.online||!oName()||IN_CLAUDE)return;if(!force&&Date.now()-lbLast<60000)return;lbLast=Date.now();
- try{const f=await fbInit();const m=Object.values(S.srs||{}).filter(c=>c.i>=21).length;
-  await f.db.collection('lb').doc(monKey()).collection('u').doc(f.uid).set({name:oName(),xp:monXP(),tot:S.xp|0,m,st:streak(),ts:Date.now()})}catch(e){console.warn('lb',e)}}
+ try{const f=await fbInit();const C=curSt();const m=Object.values(C.srs).filter(c=>c.i>=21).length;
+  await f.db.collection('lb').doc(monKey()).collection('u').doc(f.uid).set({name:oName(),xp:monXP(),tot:C.xp,m,st:stStreak(C.log),ts:Date.now()})}catch(e){console.warn('lb',e)}}
 setInterval(()=>lbPush(false),90000);setTimeout(()=>lbPush(true),6000);
 /* ---- page ---- */
-function online(){
- if(IN_CLAUDE){V.innerHTML=`<div class="arena"><div class="artitle">🎮 ศูนย์เกม</div><div class="card"><p>ระบบออนไลน์ใช้ได้ในแอปที่เปิดจากลิงก์ GitHub เท่านั้น (Claude บล็อกเว็บภายนอก)</p><p><b>tantikorn0213-coder.github.io/HSK_APP</b></p><p class="lbl">เปิดลิงก์ใน Safari › แชร์ › เพิ่มไปยังหน้าจอโฮม</p></div></div>`;V.onclick=e=>{const g=e.target.closest('[data-go]');if(g)location.hash=g.dataset.go};return}
+function arenaHost(){return $('#arenaV')||V}
+function online(){const V=arenaHost();
+ if(IN_CLAUDE){V.innerHTML=`<div class="arena"><div class="arhero"><div class="artitle">🎮 ศูนย์เกม</div><button class="btn" id="arclose">✕ ปิด</button></div><div class="card"><p>ระบบออนไลน์ใช้ได้ในแอปที่เปิดจากลิงก์ GitHub เท่านั้น (Claude บล็อกเว็บภายนอก)</p><p><b>tantikorn0213-coder.github.io/HSK_APP</b></p><p class="lbl">เปิดลิงก์ใน Safari › แชร์ › เพิ่มไปยังหน้าจอโฮม</p></div></div>`;V.onclick=e=>{const g=e.target.closest('[data-go]');if(g)location.hash=g.dataset.go};return}
  const nm=oName();
- V.innerHTML=`<div class="arena"><div class="arhero"><div><div class="artitle">🎮 ศูนย์เกม</div><div class="arsub">แข่งศัพท์กับเพื่อน · ตอบเร็ว รถวิ่งเร็ว · ใครนำอยู่หน้า</div></div><span class="lbl" id="onst">กำลังเชื่อมต่อ…</span></div>
+ V.innerHTML=`<div class="arena"><div class="arhero"><div><div class="artitle">🎮 ศูนย์เกม</div><div class="arsub">ใช้ได้ทุกภาษา · แข่งศัพท์กับเพื่อน · ตอบเร็ว รถวิ่งเร็ว</div></div><div class="row" style="gap:8px;align-items:center"><span class="lbl" id="onst">กำลังเชื่อมต่อ…</span><button class="btn" id="arclose">✕ ปิด</button></div></div>
  <div class="card" style="margin-bottom:12px"><label class="lbl">ชื่อที่เพื่อนเห็น</label><div class="row" style="flex-wrap:nowrap;gap:6px;margin-top:4px"><input type="text" id="onname" maxlength="20" value="${esc(nm)}" placeholder="เช่น ต้น" style="flex:1"><button class="btn pri" id="onsave">${S.online?'บันทึก':'เข้าร่วม'}</button></div>${S.online?'':'<p class="lbl" style="margin:6px 0 0">กดเข้าร่วมแล้ว คะแนน XP สัปดาห์นี้ คำที่จำได้ และวันต่อเนื่องจะขึ้นกระดานให้เพื่อนเห็น</p>'}</div>
- <div class="artabs">${[['party','🎮','ควิซปาร์ตี้','หลายคน · เลขห้อง'],['duel','⚔️','ดวล 1v1','ตัวต่อตัว'],['lb','🏆','อันดับ','รายสัปดาห์'],['friends','👥','เพื่อน','ใครออนไลน์']].map(([k,i,n,d])=>`<button class="artab" data-ot="${k}" aria-pressed="${ON.tab===k}"><span>${i}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div>
+ <div class="artabs">${[['party','🎮','ควิซปาร์ตี้','หลายคน · เลขห้อง'],['duel','⚔️','ดวล 1v1','ตัวต่อตัว'],['lb','🏆','อันดับ','รายสัปดาห์'],['friends','👥','เพื่อน','ใครออนไลน์']].map(([k,i,n,d])=>`<button class="artab" data-ot="${k}" aria-pressed="${ON.tab===k}"><span>${i}</span><b>${n}</b><small>${d}</small>${k==='friends'?'<i class="nbadge" data-badge hidden></i>':''}</button>`).join('')}</div>
  <div id="racewrap" hidden></div><div id="onbody"></div></div>`;
  V.onclick=onClick;
- fbInit().then(()=>{const s=$('#onst');if(s)s.textContent='🟢 ออนไลน์';if(S.online){lbPush(true);presence(true)}onRender()}).catch(e=>{const s=$('#onst');if(s)s.textContent='🔴 เชื่อมต่อไม่ได้';const b=$('#onbody');if(b)b.innerHTML=`<div class="card"><p>เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจว่าต่อเน็ตอยู่ แล้วลองใหม่</p><p class="lbl">${esc(String(e&&e.message||e))}</p><button class="btn" id="onretry">ลองใหม่</button></div>`})}
+ fbInit().then(()=>{const s=$('#onst');if(s)s.textContent='🟢 ออนไลน์';if(S.online){lbPush(true);presence(true);notiWatch()}onRender()}).catch(e=>{const s=$('#onst');if(s)s.textContent='🔴 เชื่อมต่อไม่ได้';const b=$('#onbody');if(b)b.innerHTML=`<div class="card"><p>เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจว่าต่อเน็ตอยู่ แล้วลองใหม่</p><p class="lbl">${esc(String(e&&e.message||e))}</p><button class="btn" id="onretry">ลองใหม่</button></div>`})}
 function onRender(){const b=$('#onbody');if(!b)return;raceSet(null);if(ON.lbUnsub&&ON.tab!=='lb'){ON.lbUnsub();ON.lbUnsub=null}if(ON.tab==='party'){ptDraw();return}if(ON.tab==='friends'){if(!FR.unsubs.length&&frList().length)frWatch();frDraw();return}
  if(ON.tab==='lb'){b.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><b>สัปดาห์เริ่ม ${monKey()}</b><span class="lbl">รีเซ็ตทุกวันจันทร์</span></div><div id="lblist" style="margin-top:8px"><p class="lbl">กำลังโหลด…</p></div></div>`;
   if(!ON.lbUnsub)ON.lbUnsub=FB.db.collection('lb').doc(monKey()).collection('u').orderBy('xp','desc').limit(50).onSnapshot(q=>{const L=$('#lblist');if(!L)return;const rows=q.docs.map(d=>({id:d.id,...d.data()}));
    L.innerHTML=rows.length?rows.map((r,i)=>`<div class="lbrow ${r.id===FB.uid?'me':''}"><span class="lbn">${['🥇','🥈','🥉'][i]||i+1}</span><span class="lbname">${esc(r.name||'?')}${r.id===FB.uid?' (คุณ)':''}</span><span class="lbx"><b>${(r.xp|0).toLocaleString()}</b> XP</span><span class="lbl">จำได้ ${r.m|0} · 🔥${r.st|0}</span></div>`).join(''):'<p class="lbl">ยังไม่มีใครขึ้นกระดานสัปดาห์นี้ · เรียนแล้วชวนเพื่อนเข้าร่วมเลย</p>'},e=>{const L=$('#lblist');if(L)L.innerHTML=`<p class="lbl">โหลดไม่ได้: ${esc(e.message)}</p>`});return}
  if(ON.game){drawGame();return}
  if(ON.room){drawRoom();return}
- b.innerHTML=`<div class="card"><h3 style="margin-top:0">สร้างห้องดวล</h3><p class="lbl">เลือกระดับคำศัพท์ · 10 ข้อ · ตอบถูกและเร็วได้คะแนนมากกว่า</p>
-  <div class="chips" style="flex-wrap:wrap;margin:6px 0">${['1','2','3','4','5','6'].map(k=>`<button class="chip" data-olv="${k}" aria-pressed="${ON.lv===k}">HSK ${k}</button>`).join('')}</div>
+ b.innerHTML=`<div class="card"><h3 style="margin-top:0">สร้างห้องดวล</h3><p class="lbl">10 ข้อ · ตอบถูกและเร็วได้คะแนนมากกว่า</p>${ptLangLv()}
   <button class="btn pri" id="oncreate">⚔️ สร้างห้อง</button></div>
   <div class="card" style="margin-top:12px"><h3 style="margin-top:0">เข้าห้องเพื่อน</h3><div class="row" style="flex-wrap:nowrap;gap:6px"><input type="text" id="oncode" maxlength="5" placeholder="รหัสห้อง" style="flex:1;text-transform:uppercase;font-size:20px;letter-spacing:4px"><button class="btn pri" id="onjoin">เข้าร่วม</button></div>${ON.err?`<p class="fb no" style="margin-top:8px">${esc(ON.err)}</p>`:''}</div>`}
 async function onClick(e){const t=e.target,g=t.closest('[data-go]');if(g){onLeave();location.hash=g.dataset.go;return}
  if(t.id==='onretry'){online();return}
- if(t.id==='onsave'){const v=$('#onname').value.trim().slice(0,20);if(!v){toast('ใส่ชื่อก่อน');return}S.oname=v;S.online=1;save();lbPush(true);toast('บันทึกแล้ว · ขึ้นกระดานแล้ว');online();return}
+ if(t.id==='onsave'){const v=$('#onname').value.trim().slice(0,20);if(!v){toast('ใส่ชื่อก่อน');return}S.oname=v;S.online=1;save();lbPush(true);presence(true);notiWatch();toast('บันทึกแล้ว');online();return}
  const ot=t.closest('[data-ot]');if(ot){ON.tab=ot.dataset.ot;online();return}
  const lv=t.closest('[data-olv]');if(lv){ON.lv=lv.dataset.olv;onRender();return}
  if(t.id==='oncreate'){if(!oName()){toast('ตั้งชื่อด้านบนก่อน');return}createRoom();return}
@@ -3006,8 +3007,8 @@ async function onClick(e){const t=e.target,g=t.closest('[data-go]');if(g){onLeav
  if(t.id==='onrematch'){rematch();return}
  const an=t.closest('[data-oa]');if(an&&ON.game){answer(+an.dataset.oa);return}
  const needName=()=>{if(!oName()){toast('ตั้งชื่อด้านบนแล้วกดเข้าร่วมก่อน');return true}return false};
- const pl=t.closest('[data-plang]');if(pl){PT.lang=pl.dataset.plang;PT.lv=null;ptDraw();return}
- const pv=t.closest('[data-plv]');if(pv){PT.lv=pv.dataset.plv;ptDraw();return}
+ const pl=t.closest('[data-plang]');if(pl){PT.lang=pl.dataset.plang;PT.lv=null;onRender();return}
+ const pv=t.closest('[data-plv]');if(pv){PT.lv=pv.dataset.plv;onRender();return}
  const pn=t.closest('[data-pn]');if(pn){PT.n=+pn.dataset.pn;ptDraw();return}
  const pd=t.closest('[data-pd]');if(pd){PT.dur=+pd.dataset.pd;ptDraw();return}
  if(t.id==='ptcreate'){if(!needName())ptCreate();return}
@@ -3017,35 +3018,35 @@ async function onClick(e){const t=e.target,g=t.closest('[data-go]');if(g){onLeav
  const pa=t.closest('[data-pa]');if(pa){ptAnswer(+pa.dataset.pa);return}
  if(t.id==='fradd'){if(!needName())frAdd($('#frcode').value);return}
  if(t.id==='frcopy'){const c=FR.code||'';try{navigator.clipboard.writeText(c);toast('คัดลอกรหัส '+c)}catch(_){toast(c)}return}
+ const ra=t.closest('[data-reqadd]');if(ra){await reqDone(ra.dataset.reqadd,true);toast('เป็นเพื่อนกันแล้ว');frDraw();return}const rx=t.closest('[data-reqx]');if(rx){await reqDone(rx.dataset.reqx,false);frDraw();return}
  const fd=t.closest('[data-frdel]');if(fd){frSave(frList().filter(x=>x!==fd.dataset.frdel));frWatch();frDraw();return}}
 const RC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 async function createRoom(){const code=Array.from({length:4},()=>RC[Math.floor(Math.random()*RC.length)]).join('');
- try{await FB.db.collection('rooms').doc(code).set({host:FB.uid,hname:oName(),guest:null,gname:'',lv:ON.lv,n:10,seed:code+Date.now(),st:'wait',sc:{},ix:{},ts:Date.now()});watchRoom(code)}catch(e){toast('สร้างห้องไม่ได้: '+e.message)}}
+ try{await FB.db.collection('rooms').doc(code).set({host:FB.uid,hname:oName(),guest:null,gname:'',lang:PT.lang||LANG||'zh',lv:PT.lv||'4',n:10,seed:code+Date.now(),st:'wait',sc:{},ix:{},ts:Date.now()});watchRoom(code)}catch(e){toast('สร้างห้องไม่ได้: '+e.message)}}
 async function joinRoom(code){ON.err='';if(code.length<4){ON.err='รหัสห้องไม่ครบ';onRender();return}const ref=FB.db.collection('rooms').doc(code);
  try{await FB.db.runTransaction(async tr=>{const d=await tr.get(ref);if(!d.exists)throw new Error('ไม่พบห้องนี้');const r=d.data();if(r.host===FB.uid||r.guest===FB.uid)return;if(r.guest)throw new Error('ห้องเต็มแล้ว');tr.update(ref,{guest:FB.uid,gname:oName(),st:'go',ts:Date.now()})});watchRoom(code)}
  catch(e){ON.err=e.message||'เข้าห้องไม่ได้';onRender()}}
 function watchRoom(code){if(ON.rUnsub)ON.rUnsub();ON.code=code;ON.rUnsub=FB.db.collection('rooms').doc(code).onSnapshot(d=>{if(!d.exists){toast('ห้องถูกปิดแล้ว');onLeave();onRender();return}const r=d.data();const was=ON.room;ON.room=r;
-  if(r.st==='go'&&(!ON.game||ON.game.seed!==r.seed))startGame(r);else if(ON.game)drawGame();else if(ON.tab==='duel')drawRoom()})}
+  if(r.st==='go'&&(!ON.game||ON.game.seed!==r.seed)){if(ON.pend!==r.seed){ON.pend=r.seed;getBank(r.lang||'zh').then(bk=>{ON.pend=null;startGame(r,bk)})}}else if(ON.game)drawGame();else if(ON.tab==='duel')drawRoom()})}
 function onLeave(del){if(ON.rUnsub)ON.rUnsub();ON.rUnsub=null;if(ON.lbUnsub){ON.lbUnsub();ON.lbUnsub=null}if(del&&ON.room&&ON.room.host===FB.uid&&ON.code){FB.db.collection('rooms').doc(ON.code).delete().catch(()=>{})}ON.room=null;ON.game=null;ON.code=null}
-function drawRoom(){const b=$('#onbody'),r=ON.room;if(!b||!r)return;b.innerHTML=`<div class="card" style="text-align:center"><p class="lbl">รหัสห้อง · HSK ${esc(r.lv)} · 10 ข้อ</p><div class="oncode">${esc(ON.code)}</div><p>ส่งรหัสนี้ให้เพื่อน แล้วรอเพื่อนเข้าห้อง…</p><div class="spin"></div><button class="btn" id="onleave" style="margin-top:12px">ยกเลิก</button></div>`}
+function drawRoom(){const b=$('#onbody'),r=ON.room;if(!b||!r)return;b.innerHTML=`<div class="card" style="text-align:center"><p class="lbl">รหัสห้อง · ${esc((LANGS.find(x=>x[0]===(r.lang||'zh'))||['','',''])[1])} ${esc(r.lv)} · 10 ข้อ</p><div class="oncode">${esc(ON.code)}</div><p>ส่งรหัสนี้ให้เพื่อน แล้วรอเพื่อนเข้าห้อง…</p><div class="spin"></div><button class="btn" id="onleave" style="margin-top:12px">ยกเลิก</button></div>`}
 function mkQs(r){const rng=mkRng(r.seed),pool=(BYLV[r.lv]||W).slice(),qs=[];const pick=()=>pool[Math.floor(rng()*pool.length)];const used=new Set();
  while(qs.length<r.n&&used.size<pool.length){const w=pick();if(used.has(w.id))continue;used.add(w.id);const ty=qs.length%2;const opts=[w];let guard=0;
   while(opts.length<4&&guard++<200){const x=pick();if(!opts.some(o=>o.id===x.id||o.th===x.th||o.h===x.h))opts.push(x)}
   for(let i=opts.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
   qs.push({ty,w,opts,ans:opts.findIndex(o=>o.id===w.id)})}return qs}
-function startGame(r){ON.game={seed:r.seed,qs:mkQs(r),i:0,score:0,t0:0,locked:false,pick:-1,cd:3,done:false,rewarded:false};drawGame();
+function startGame(r,bk){ON.game={seed:r.seed,lang:r.lang||'zh',qs:partyQs(bk,String(r.lv),r.n,r.seed,r.lang||'zh'),i:0,score:0,t0:0,locked:false,pick:-1,cd:3,done:false,rewarded:false};drawGame();
  const tick=()=>{if(!ON.game||ON.game.seed!==r.seed)return;ON.game.cd--;if(ON.game.cd>0){drawGame();setTimeout(tick,1000)}else{ON.game.t0=Date.now();drawGame()}};setTimeout(tick,1000)}
 function oppId(){const r=ON.room;return r.host===FB.uid?r.guest:r.host}
 function drawGame(){const b=$('#onbody'),G=ON.game,r=ON.room;if(!b||!G||!r)return;const me=FB.uid,op=oppId(),myN=r.host===me?r.hname:r.gname,opN=r.host===me?r.gname:r.hname;
  const oSc=(r.sc||{})[op]|0,oIx=(r.ix||{})[op]|0,n=G.qs.length;if(ON.tab==='duel')raceSet([{id:me,name:myN,score:G.score},{id:op,name:opN,score:oSc}],n*150,G.i<n&&G.cd<=0);
  const head=`<div class="duelhd"><div class="dp me"><b>${esc(myN||'คุณ')}</b><span>${G.score}</span><small>${Math.min(G.i,n)}/${n}</small></div><div class="dvs">VS</div><div class="dp"><b>${esc(opN||'เพื่อน')}</b><span>${oSc}</span><small>${Math.min(oIx,n)}/${n}</small></div></div>`;
  if(G.cd>0){b.innerHTML=head+`<div class="card" style="text-align:center"><p>เริ่มใน</p><div class="oncode">${G.cd}</div></div>`;return}
- if(G.i>=n){const opDone=oIx>=n;let res='';if(opDone){res=G.score>oSc?'🏆 คุณชนะ!':G.score<oSc?'😅 เพื่อนชนะ':'🤝 เสมอ';if(!G.rewarded){G.rewarded=true;addXP(G.score>oSc?30:G.score===oSc?20:12,'duel');sfx(G.score>=oSc?'win':'ok')}}
+ if(G.i>=n){const opDone=oIx>=n;let res='';if(opDone){res=G.score>oSc?'🏆 คุณชนะ!':G.score<oSc?'😅 เพื่อนชนะ':'🤝 เสมอ';if(!G.rewarded){G.rewarded=true;gameXP(G.score>oSc?30:G.score===oSc?20:12);sfx(G.score>=oSc?'win':'ok')}}
   b.innerHTML=head+`<div class="card" style="text-align:center"><h2>${opDone?res:'รอเพื่อนตอบให้ครบ…'}</h2>${opDone?`<p class="lbl">ได้ XP ${G.score>oSc?30:G.score===oSc?20:12}</p>`:'<div class="spin"></div>'}<div class="row" style="justify-content:center;margin-top:10px">${opDone&&r.host===me?'<button class="btn pri" id="onrematch">🔁 ดวลอีกรอบ</button>':''}${opDone&&r.host!==me?'<p class="lbl">รอเจ้าของห้องกดดวลอีกรอบ</p>':''}<button class="btn" id="onleave">ออกจากห้อง</button></div></div>`;return}
- const q=G.qs[G.i],w=q.w;
- b.innerHTML=head+`<div class="card"><p class="lbl">ข้อ ${G.i+1}/${n} · ${q.ty?'เลือกคำจีนที่ตรงกับความหมาย':'เลือกความหมาย'}</p>
-  <div style="text-align:center;margin:10px 0 14px">${q.ty?`<div style="font-size:26px">${esc(w.th)}</div>`:`<div class="hz" style="font-size:52px">${esc(w.h)}</div><div class="lbl">${esc(w.p)}</div>`}</div>
-  <div class="duelopts">${q.opts.map((o,k)=>`<button class="btn dopt ${G.locked?(k===q.ans?'ok':k===G.pick?'bad':''):''}" data-oa="${k}" ${G.locked?'disabled':''}>${q.ty?`<span class="hz" style="font-size:24px">${esc(o.h)}</span>`:esc(o.th)}</button>`).join('')}</div></div>`}
+ const q=G.qs[G.i];
+ b.innerHTML=head+`<div class="card"><p class="lbl">ข้อ ${G.i+1}/${n}</p>${ptPrompt(q,G.lang)}
+  <div class="ptopts">${q.opts.map((o,k)=>`<button class="ptopt ${G.locked?(k===q.ans?'ok':k===G.pick?'pick':'dim'):''}" data-oa="${k}" style="--c:${PCOL[k]}" ${G.locked?'disabled':''}><span class="pts">${PSHP[k]}</span>${optTxt(q,o,G.lang)}</button>`).join('')}</div></div>`}
 function answer(k){const G=ON.game;if(!G||G.locked||G.cd>0)return;const q=G.qs[G.i];G.locked=true;G.pick=k;const ok=k===q.ans;
  if(ok){const sec=(Date.now()-G.t0)/1000;G.score+=100+Math.max(0,Math.round(50-sec*5));sfx('ok')}else sfx('bad');drawGame();
  setTimeout(()=>{G.i++;G.locked=false;G.pick=-1;G.t0=Date.now();FB.db.collection('rooms').doc(ON.code).update({['sc.'+FB.uid]:G.score,['ix.'+FB.uid]:G.i}).catch(()=>{});drawGame()},900)}
@@ -3190,6 +3191,8 @@ async function ptAnswer(k){const g=PT.g;if(!g||g.st!=='q'||PT.my[g.qi]!=null)ret
 function ptRank(lim){const me=FB.uid;return PT.players.slice(0,lim||50).map((p,i)=>`<div class="lbrow ${p.id===me?'me':''}"><span class="lbn">${['🥇','🥈','🥉'][i]||i+1}</span><span class="lbname">${esc(p.name||'?')}${p.id===me?' (คุณ)':''}</span><span class="lbx"><b>${(p.score|0).toLocaleString()}</b></span>${p.streak>=2?`<span class="lbl">🔥 ถูกติดกัน ${p.streak}</span>`:'<span></span>'}</div>`).join('')}
 function ptPrompt(q,lang){const w=q.w;if(q.ty===1)return`<div class="ptq">${esc(w.th)}</div><p class="lbl">เลือก${lang==='zh'?'คำจีน':'คำศัพท์'}ที่ตรงกับความหมาย</p>`;if(q.ty===2)return`<div class="ptq hz">${esc(w.t)}</div><p class="lbl">เลือกพินอินที่ถูกต้อง</p>`;return`<div class="ptq ${lang==='zh'?'hz':''}">${esc(w.t)}</div>${lang==='zh'&&w.p?'':''}<p class="lbl">เลือกความหมาย</p>`}
 const optTxt=(q,o,lang)=>q.ty===1?`<span class="${lang==='zh'?'hz':''}" style="font-size:22px">${esc(o.t)}</span>`:q.ty===2?esc(o.p):esc(o.th);
+function ptLangLv(){const lang=PT.lang||LANG||'zh',lvs=PLV[lang]||PLV.zh;if(!PT.lv||(!lvs.includes(PT.lv)&&PT.lv!=='mix'))PT.lv=lvs[Math.min(3,lvs.length-1)];
+ return`<label class="lbl">ภาษา</label><div class="chips" style="flex-wrap:wrap;margin:4px 0 8px">${LANGS.map(([c,f,n])=>`<button class="chip" data-plang="${c}" aria-pressed="${lang===c}">${f} ${esc(n)}</button>`).join('')}</div><label class="lbl">ระดับ</label><div class="chips" style="flex-wrap:wrap;margin:4px 0 8px">${lvs.map(k=>`<button class="chip" data-plv="${k}" aria-pressed="${PT.lv===k}">${lang==='zh'?'HSK '+k:k}</button>`).join('')}<button class="chip" data-plv="mix" aria-pressed="${PT.lv==='mix'}">🎲 รวมทุกระดับ</button></div>`}
 function ptDraw(){const b=$('#onbody');if(!b)return;const g=PT.g,me=FB.uid;if(ON.tab==='party'){if(g&&g.st!=='lobby'&&PT.players.length)raceSet(PT.players.map(p=>({id:p.id,name:p.name,score:p.score|0})),g.n*1100,g.st==='q');else raceSet(null)}
  if(!PT.code||!g){const lang=PT.lang||LANG||'zh';const lvs=PLV[lang]||PLV.zh;if(!PT.lv||!lvs.includes(PT.lv)&&PT.lv!=='mix')PT.lv=lvs[Math.min(3,lvs.length-1)];
   b.innerHTML=`<div class="card"><h3 style="margin-top:0">🎮 สร้างห้องควิซปาร์ตี้</h3><p class="lbl">เล่นได้หลายคนพร้อมกัน · ทุกคนเห็นคำถามเดียวกัน · ตอบถูกและเร็วได้คะแนนมาก · ถูกติดกัน 3 ข้อขึ้นไปได้โบนัส</p>
@@ -3203,7 +3206,7 @@ function ptDraw(){const b=$('#onbody');if(!b)return;const g=PT.g,me=FB.uid;if(ON
    <h3>ผู้เล่น ${PT.players.length} คน</h3><div class="ptplayers">${PT.players.map(p=>`<span class="ptpl">${esc(p.name||'?')}${p.id===g.host?' 👑':''}</span>`).join('')}</div>
    <div class="row" style="justify-content:center;gap:8px;margin-top:14px">${host?`<button class="btn pri" id="ptstart" ${PT.qs?'':'disabled'}>▶ เริ่มเกม</button>`:'<p class="lbl">รอเจ้าของห้องกดเริ่ม…</p>'}<button class="btn" id="ptleave">ออก</button></div></div>`;return}
  if(!PT.qs){b.innerHTML='<div class="card"><div class="spin"></div></div>';return}
- if(g.st==='end'){const rank=PT.players.findIndex(p=>p.id===me);if(!PT.rewarded&&rank>=0){PT.rewarded=true;const xp=[50,35,25][rank]||15;addXP(xp,'party');sfx(rank===0?'win':'ok')}
+ if(g.st==='end'){const rank=PT.players.findIndex(p=>p.id===me);if(!PT.rewarded&&rank>=0){PT.rewarded=true;const xp=[50,35,25][rank]||15;gameXP(xp);sfx(rank===0?'win':'ok')}
   const top=PT.players.slice(0,3);b.innerHTML=`<div class="card" style="text-align:center"><h2 style="margin-top:0">🏁 จบเกม</h2><div class="podium">${[1,0,2].map(i=>top[i]?`<div class="pod p${i+1}"><b>${esc(top[i].name)}</b><span>${(top[i].score|0).toLocaleString()}</span><div class="podb">${i+1}</div></div>`:'<div></div>').join('')}</div>
    ${rank>=0?`<p>คุณได้อันดับ <b>${rank+1}</b> จาก ${PT.players.length} คน · +${[50,35,25][rank]||15} XP</p>`:''}<div style="text-align:left">${ptRank()}</div>
    <div class="row" style="justify-content:center;gap:8px;margin-top:10px">${host?'<button class="btn pri" id="ptagain">🔁 เล่นอีกรอบ (ห้องเดิม)</button>':''}<button class="btn" id="ptleave">ออกจากห้อง</button></div></div>`;return}
@@ -3217,6 +3220,16 @@ function ptDraw(){const b=$('#onbody');if(!b)return;const g=PT.g,me=FB.uid;if(ON
   ${mine?'<p style="text-align:center" class="lbl">ส่งคำตอบแล้ว · รอเพื่อน…</p>':''}</div>`;
  const bar=$('#pttbar');if(bar){bar.style.transition='none';requestAnimationFrame(()=>{bar.style.transition=`width ${left}ms linear`;bar.style.width='0%'})}}
 /* ---- friends & presence ---- */
+const NOTI={list:[],unsub:null};
+function badgeSet(){const n=NOTI.list.length;document.querySelectorAll('[data-badge]').forEach(b=>{b.hidden=!n;b.textContent=n>9?'9+':String(n)})}
+function notiWatch(){if(NOTI.unsub||!FB||!FB.uid)return;NOTI.unsub=FB.db.collection('inbox').doc(FB.uid).collection('req').onSnapshot(q=>{NOTI.list=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.ts-a.ts);
+ const mine=frList();NOTI.list.filter(r=>mine.includes(r.id)&&r.seen).forEach(r=>FB.db.collection('inbox').doc(FB.uid).collection('req').doc(r.id).delete().catch(()=>{}));
+ badgeSet();if(NOTI.list.some(r=>!r.toasted)){const r=NOTI.list[0];toast(`👥 ${r.name||'มีคน'} เพิ่มคุณเป็นเพื่อน`);NOTI.list.forEach(x=>x.toasted=true)}if(ON.tab==='friends'&&$('#arenaov'))frDraw()},()=>{})}
+setInterval(badgeSet,4000);
+setTimeout(()=>{if(!IN_CLAUDE&&S.online)fbInit().then(notiWatch).catch(()=>{})},4000);
+async function reqDone(uid,addBack){try{if(addBack){const l=frList();if(!l.includes(uid)){l.push(uid);frSave(l)}await FB.db.collection('inbox').doc(uid).collection('req').doc(FB.uid).set({name:oName(),code:FR.code||null,ts:Date.now()}).catch(()=>{});frWatch()}
+ await FB.db.collection('inbox').doc(FB.uid).collection('req').doc(uid).delete()}catch(e){toast(e.message)}}
+
 const FR={codeLoaded:false,code:null,unsubs:[],data:{},err:''};
 const frList=()=>{try{return JSON.parse(localStorage.getItem('hskth.friends')||'[]')}catch(e){return[]}};
 const frSave=l=>{try{localStorage.setItem('hskth.friends',JSON.stringify(l))}catch(e){}};
@@ -3225,20 +3238,22 @@ async function myCode(){if(FR.code)return FR.code;const p=await FB.db.collection
 let presLast=0;
 async function presence(force,away){if(!S.online||!oName()||IN_CLAUDE||!FB)return;if(!force&&Date.now()-presLast<55000)return;presLast=Date.now();
  const page={home:'หน้าแรก',words:'คำศัพท์',cards:'แฟลชการ์ด',talk:'ฝึกพูด',more:'ฝึกเพิ่มเติม',write:'ฝึกเขียน',read:'อ่าน',intern:'ศัพท์ฝึกงาน',exam:'ศูนย์สอบ',online:'แข่งกับเพื่อน',quiz:'แบบทดสอบ'}[(location.hash||'#home').slice(1).split('/')[0]]||'เรียนอยู่';
- const m=Object.values(S.srs||{}).filter(c=>c.i>=21).length;const L=LANGS.find(x=>x[0]===(LANG||'zh'));
- try{await FB.db.collection('pub').doc(FB.uid).set({name:oName(),code:FR.code||null,ls:Date.now(),away:!!away,page,lang:L?L[1]+' '+L[2]:'',dxp:S.xpDay[dkey()]||0,wxp:monXP(),xp:S.xp|0,m,st:streak(),lvl:lvlOf(S.xp)},{merge:true})}catch(e){}}
+ const C=curSt(),m=Object.values(C.srs).filter(c=>c.i>=21).length;const L=LANGS.find(x=>x[0]===(LANG||'zh'));
+ try{await FB.db.collection('pub').doc(FB.uid).set({name:oName(),code:FR.code||null,ls:Date.now(),away:!!away,page:$('#arenaov')?'ศูนย์เกม':page,lang:L?L[1]+' '+L[2]:'',dxp:C.xpDay[dkey()]||0,wxp:monXP(),xp:C.xp,m,st:stStreak(C.log),lvl:lvlOf(C.xp)},{merge:true})}catch(e){}}
 setInterval(()=>presence(false),60000);setTimeout(()=>{if(S.online&&!IN_CLAUDE)fbInit().then(()=>presence(true)).catch(()=>{})},7000);
 document.addEventListener('visibilitychange',()=>{if(FB)presence(true,document.hidden)});addEventListener('hashchange',()=>{if(FB)setTimeout(()=>presence(true),300)});
 function frWatch(){FR.unsubs.forEach(u=>u());FR.unsubs=frList().map(uid=>FB.db.collection('pub').doc(uid).onSnapshot(d=>{FR.data[uid]=d.exists?d.data():null;if(ON.tab==='friends')frDraw();frMiniUpdate()}))}
 function ago(t){const s=(Date.now()-t)/1000;if(s<90)return'เมื่อสักครู่';if(s<3600)return Math.round(s/60)+' นาทีที่แล้ว';if(s<86400)return Math.round(s/3600)+' ชม.ที่แล้ว';return Math.round(s/86400)+' วันที่แล้ว'}
 async function frAdd(code){FR.err='';code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){FR.err='รหัสเพื่อนมี 6 ตัว';frDraw();return}
- try{const d=await FB.db.collection('codes').doc(code).get();if(!d.exists)throw new Error('ไม่พบรหัสนี้');const uid=d.data().uid;if(uid===FB.uid)throw new Error('นี่คือรหัสของคุณเอง');const l=frList();if(!l.includes(uid)){l.push(uid);frSave(l)}frWatch();toast('เพิ่มเพื่อนแล้ว')}catch(e){FR.err=e.message;frDraw()}}
+ try{const d=await FB.db.collection('codes').doc(code).get();if(!d.exists)throw new Error('ไม่พบรหัสนี้');const uid=d.data().uid;if(uid===FB.uid)throw new Error('นี่คือรหัสของคุณเอง');const l=frList();if(!l.includes(uid)){l.push(uid);frSave(l)}frWatch();await FB.db.collection('inbox').doc(uid).collection('req').doc(FB.uid).set({name:oName(),code:FR.code||null,ts:Date.now()}).catch(()=>{});NOTI.list=NOTI.list.filter(r=>r.id!==uid);badgeSet();toast('เพิ่มเพื่อนแล้ว · เพื่อนจะได้รับการแจ้งเตือน')}catch(e){FR.err=e.message;frDraw()}}
 function frDraw(){const b=$('#onbody');if(!b)return;const l=frList();
  const cards=l.map(uid=>{const p=FR.data[uid];if(p===undefined)return`<div class="frc"><div class="spin" style="width:20px;height:20px"></div></div>`;if(!p)return`<div class="frc"><b>ผู้ใช้ไม่พบ</b><button class="btn" data-frdel="${uid}">ลบ</button></div>`;
   const on=!p.away&&Date.now()-p.ls<150000;return`<div class="frc"><div class="frtop"><span class="frdot ${on?'on':''}"></span><b>${esc(p.name||'?')}</b><span class="lbl">${on?'ออนไลน์ · '+esc(p.page||''):'ออฟไลน์ · '+ago(p.ls||0)}</span></div>
    <div class="frstats"><span>${esc(p.lang||'')}</span><span>เลเวล <b>${p.lvl|0}</b></span><span>วันนี้ <b>${(p.dxp|0).toLocaleString()}</b> XP</span><span>สัปดาห์นี้ <b>${(p.wxp|0).toLocaleString()}</b> XP</span><span>จำได้ <b>${(p.m|0).toLocaleString()}</b> คำ</span><span>🔥 ${p.st|0} วัน</span></div>
    <button class="btn frdel" data-frdel="${uid}" aria-label="ลบเพื่อน">ลบ</button></div>`}).join('');
- b.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div><p class="lbl" style="margin:0">รหัสเพื่อนของคุณ</p><div class="oncode" style="font-size:36px;letter-spacing:6px" id="frmy">${esc(FR.code||'……')}</div></div><button class="btn" id="frcopy">📋 คัดลอก</button></div>
+ const reqs=NOTI.list.filter(r=>!l.includes(r.id));const reqHTML=reqs.length?`<div class="card reqcard"><h3 style="margin-top:0">🔔 คำขอเป็นเพื่อนใหม่ ${reqs.length}</h3>${reqs.map(r=>`<div class="reqrow"><span><b>${esc(r.name||'?')}</b> เพิ่มคุณเป็นเพื่อน · ${ago(r.ts||0)}</span><span class="row" style="gap:6px"><button class="btn pri" data-reqadd="${r.id}">＋ เพิ่มกลับ</button><button class="btn" data-reqx="${r.id}">✕</button></span></div>`).join('')}</div>`:'';
+ NOTI.list.filter(r=>l.includes(r.id)).forEach(r=>FB.db.collection('inbox').doc(FB.uid).collection('req').doc(r.id).delete().catch(()=>{}));
+ b.innerHTML=reqHTML+`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div><p class="lbl" style="margin:0">รหัสเพื่อนของคุณ</p><div class="oncode" style="font-size:36px;letter-spacing:6px" id="frmy">${esc(FR.code||'……')}</div></div><button class="btn" id="frcopy">📋 คัดลอก</button></div>
   <div class="row" style="flex-wrap:nowrap;gap:6px;margin-top:8px"><input type="text" id="frcode" maxlength="6" placeholder="ใส่รหัสเพื่อน 6 ตัว" style="flex:1;text-transform:uppercase;letter-spacing:3px"><button class="btn pri" id="fradd">＋ เพิ่มเพื่อน</button></div>${FR.err?`<p class="fb no" style="margin-top:8px">${esc(FR.err)}</p>`:''}</div>
   <h3 style="margin:14px 0 8px">เพื่อน ${l.length} คน</h3>${cards||'<p class="lbl">ยังไม่มีเพื่อน · ส่งรหัสของคุณให้เพื่อน หรือใส่รหัสเพื่อนด้านบน</p>'}`;
  if(!FR.code)myCode().then(()=>{const m=$('#frmy');if(m)m.textContent=FR.code}).catch(e=>{FR.err=e.message})}
@@ -3249,9 +3264,13 @@ function frMiniHTML(){const l=frList();if(IN_CLAUDE)return'<p class="frm-empty">
 function frMiniUpdate(){document.querySelectorAll('.frmini').forEach(el=>el.innerHTML=frMiniHTML())}
 setInterval(frMiniUpdate,30000);
 setTimeout(()=>{frMiniUpdate();if(!IN_CLAUDE&&frList().length)fbInit().then(()=>{if(!FR.unsubs.length)frWatch()}).catch(()=>{})},2500);
-document.addEventListener('click',e=>{const g=e.target.closest('[data-lpgo]');if(!g)return;ON.tab=g.dataset.lpgo;if($('#langpk')){ssSet('hskth.entered');closePicker()}if(location.hash==='#online')online();else location.hash='online'});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-lpgo]');if(!g)return;e.preventDefault();arenaOpen(g.dataset.lpgo)});
 (()=>{const nav=$('nav.tabs');if(!nav)return;const d=document.createElement('div');d.className='sbfr';d.innerHTML='<div class="lp-frh"><b>👥 เพื่อน</b><button class="lp-frall" data-lpgo="friends">›</button></div><div class="frmini"></div>';nav.appendChild(d)})();
 
+
+function arenaOpen(tab){if(tab)ON.tab=tab;let ov=$('#arenaov');if(!ov){ov=document.createElement('div');ov.id='arenaov';ov.className='arenaov';ov.innerHTML='<div id="arenaV" class="wrap"></div>';document.body.appendChild(ov)}document.documentElement.classList.add('arena-open');online();if(FB)presence(true)}
+function arenaClose(){const ov=$('#arenaov');if(ov){raceSet(null);ov.remove()}document.documentElement.classList.remove('arena-open');if(FB)presence(true)}
+document.addEventListener('click',e=>{if(e.target.closest('#arclose')){arenaClose();return}if(e.target.closest('#arTg,[data-arena]')){e.preventDefault();arenaOpen()}});
 /* ---- race track animation ---- */
 const CARS=['🏎️','🚗','🚙','🚕','🛻','🚓','🏍️','🚌','🚑','🚒'];
 const carOf=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))|0;return CARS[Math.abs(h)%CARS.length]};
@@ -3259,7 +3278,7 @@ function raceSet(rows,maxPts,run){const w=$('#racewrap');if(!w)return;if(!rows||
  let tr=w.querySelector('.race');if(!tr){w.innerHTML='<div class="race"><div class="rflag">🏁</div></div>';tr=w.querySelector('.race')}
  tr.classList.toggle('run',!!run);const sorted=rows.slice().sort((a,b)=>b.score-a.score).slice(0,8),lead=sorted[0]&&sorted[0].score>0?sorted[0].id:null;const keep=new Set();
  sorted.forEach((r,i)=>{keep.add(r.id);let ln=tr.querySelector(`[data-ln="${CSS.escape(r.id)}"]`);
-  if(!ln){ln=document.createElement('div');ln.className='lane';ln.dataset.ln=r.id;ln.innerHTML=`<div class="rc" style="left:2%"><span class="rtag"></span><span class="remo">${carOf(r.id)}</span></div>`;tr.appendChild(ln)}
+  if(!ln){const used=new Set([...tr.querySelectorAll('.remo')].map(x=>x.textContent));let c=carOf(r.id),k=CARS.indexOf(c);while(used.has(c)&&used.size<CARS.length){k=(k+1)%CARS.length;c=CARS[k]}ln=document.createElement('div');ln.className='lane';ln.dataset.ln=r.id;ln.innerHTML=`<div class="rc" style="left:2%"><span class="rtag"></span><span class="remo">${c}</span></div>`;tr.appendChild(ln)}
   ln.style.order=i;ln.classList.toggle('me',r.id===FB.uid);const rc=ln.querySelector('.rc'),pct=2+86*Math.min(1,Math.max(0,r.score)/Math.max(1,maxPts));
   const old=parseFloat(rc.style.left)||2;if(Math.abs(pct-old)>.3){rc.classList.remove('boost');void rc.offsetWidth;rc.classList.add('boost')}rc.style.left=pct+'%';
   ln.querySelector('.rtag').innerHTML=`${r.id===lead?'👑 ':''}${esc(r.name||'?')}${r.id===FB.uid?' (คุณ)':''} · ${(r.score|0).toLocaleString()}`});
@@ -3322,7 +3341,7 @@ const inWriteArea=t=>t&&t.closest&&t.closest('#paper,#wbox canvas,#wbox svg,#wbo
 document.addEventListener('selectionchange',()=>{if(!document.documentElement.classList.contains('writing'))return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;const sel=window.getSelection();if(sel&&sel.rangeCount&&!sel.isCollapsed)sel.removeAllRanges()});
 document.addEventListener('contextmenu',e=>{if(document.documentElement.classList.contains('writing')&&!(e.target.closest&&e.target.closest('input,textarea')))e.preventDefault()},{capture:true});
 /* ================= ROUTER ================= */
-const R={home,words,cards,practice,quiz,intern,write,read,talk,more,grammar,confuse,chengyu,radical,mock,badges,taiwan,admin,exam,songs:songsPage,online,account};
+const R={home,words,cards,practice,quiz,intern,write,read,talk,more,grammar,confuse,chengyu,radical,mock,badges,taiwan,admin,exam,songs:songsPage,online:()=>{arenaOpen();history.replaceState(null,'','#home');home()},account};
 const NAVMAP={practice:'more',quiz:'more',grammar:'more',confuse:'more',chengyu:'more',radical:'more',mock:'more',badges:'more',taiwan:'more',exam:'more',songs:'more',online:'online',account:'more'};
 function route(){
  if(LANG&&LANG!=='zh'){langRoute();return}

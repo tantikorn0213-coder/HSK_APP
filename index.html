@@ -200,6 +200,23 @@ mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <style>
 /* write */
+@media(max-width:560px){header .brand{display:none}header .top{gap:8px}header .sctg{min-width:40px;margin-left:4px!important}header #langTg{margin-left:auto!important}}
+@media(min-width:700px){
+ html body nav.tabs{position:fixed;top:0;left:0;bottom:0;right:auto;width:196px;margin:0;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;padding:14px 8px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-right:1px solid var(--line);border-top:0;overflow-y:auto;z-index:25}
+ html body nav.tabs::before{content:'词';display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--red);color:#fff;font-size:22px;margin:0 0 12px 8px;flex:none}
+ html body nav.tabs a{flex:none;flex-direction:row;font-size:15px;padding:10px 12px;justify-content:flex-start;gap:10px;white-space:nowrap}
+ html body nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+ html body{padding-left:196px;padding-bottom:0}
+ html body header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+ html body.hasyt{padding-bottom:0}
+ header .top .seal{display:none}
+ nav.tabs #ytbg{position:static;width:auto;margin-top:auto;box-shadow:none;border-radius:12px;flex:none}
+ nav.tabs #ytbg .ytbgbox{width:100%;height:auto;aspect-ratio:16/9}
+ nav.tabs #ytbg.mini .ytbgbox{width:100%;height:auto}
+ nav.tabs #ytbg .ytcred{font-size:11px;padding:4px 6px}
+ html body nav.tabs #ytbg a{display:inline;padding:0;min-height:0;font-size:11px;color:var(--teal);background:none;gap:0}
+ .kara,#gzbar{left:208px}
+}
 body.hasyt{padding-bottom:250px}
 .updgo{margin-top:22px;min-height:56px;padding:0 34px;font-size:19px;font-weight:700;border-radius:16px;background:#ffd27a;color:#5a1210;border:0;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .lp-acc{margin:4px 0 6px}.lp-accb{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.92);color:#7a1a14;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}.lp-accb.in{background:rgba(255,255,255,.16);color:inherit}
@@ -443,7 +460,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-26';
+const APP_VER='2026.12.13-27';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -2638,7 +2655,7 @@ let YTP=null,YTAPI=false,YTGEST=false;
 function ytApi(cb){if(window.YT&&YT.Player)return cb();const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(prev)try{prev()}catch(_){}cb()};if(!YTAPI){YTAPI=true;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}}
 function ytLoad(c){const p=c&&ytParse(c.u);if(!YTP||!p)return;try{if(p.id)YTP.loadVideoById(p.id);else YTP.loadPlaylist({list:p.list,listType:'playlist'})}catch(_){}}
 function ytBgUI(){let d=$('#ytbg');const c=ytCur();if(!c)return null;
- if(!d){d=document.createElement('div');d.id='ytbg';d.className='ytbg';d.innerHTML=`<div class="ytbgbar"><b id="ytbgt"></b><button class="btn" id="ytbgn" aria-label="เพลงถัดไป">⏭</button><button class="btn" id="ytbgm" aria-label="ย่อ/ขยาย">▾</button></div><div class="ytbgbox"><div id="ytbgp"></div></div><div class="ytcred" id="ytbgc"></div>`;document.body.appendChild(d)}
+ if(!d){d=document.createElement('div');d.id='ytbg';d.className='ytbg';const side=matchMedia('(min-width:700px)').matches&&$('nav.tabs');d.innerHTML=`<div class="ytbgbar"><b id="ytbgt"></b><button class="btn" id="ytbgn" aria-label="เพลงถัดไป">⏭</button><button class="btn" id="ytbgm" aria-label="ย่อ/ขยาย">▾</button></div><div class="ytbgbox"><div id="ytbgp"></div></div><div class="ytcred" id="ytbgc"></div>`;(side||document.body).appendChild(d)}
  $('#ytbgt').textContent='🎵 '+(c.n||'YouTube');$('#ytbgc').innerHTML=`เครดิต: เพลงและคลิปเป็นของช่องเจ้าของบน YouTube · <a href="${esc(ytWatch(c.u))}" target="_blank" rel="noopener">เปิดต้นฉบับ ↗</a>`;d.hidden=false;document.body.classList.add('hasyt');return d}
 function ytBgStart(i){if(i!=null){UI.ytI=i;uiSave()}MUS.on=true;if(IN_CLAUDE){muHint();return}const c=ytCur();if(!c)return;ytBgUI();
  if(YTP){if(i!=null)ytLoad(c);else{try{YTP.playVideo();if(YTGEST)YTP.unMute()}catch(_){}}return}

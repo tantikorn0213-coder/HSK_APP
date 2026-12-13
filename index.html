@@ -97,6 +97,7 @@ main.wrap{padding-top:22px;padding-bottom:48px}
    <a href="#online" class="soc" data-arena><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15 11h.01M18 13.5h.01"/></svg>ศูนย์เกม</a>
    <a href="#messages" class="soc" data-chopen style="position:relative"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H8l-5 4z"/><path d="M7 9h10M7 13h6"/></svg>ข้อความ<i class="nbadge inl" data-chbadge hidden></i></a>
    <a href="#community" class="soc" data-comm><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg>ชุมชน</a>
+   <a href="#map" class="soc" data-mapopen><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>แผนที่จีน</a>
   </nav>
  </div>
 </header>
@@ -205,6 +206,21 @@ mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <style>
 /* write */
+.mapov{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.mphd{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.mphd>b{font-size:18px}
+.mpsr{flex:1;display:flex;gap:6px;min-width:240px}.mpsr input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
+.mpbody{flex:1;display:grid;grid-template-columns:1fr 360px;min-height:0;position:relative}
+.mpmap{position:relative;min-height:0;background:#dfe7ee}.mpload{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#555;padding:20px}
+.mptools{position:absolute;left:12px;bottom:24px;z-index:500;display:flex;flex-direction:column;gap:8px}.mpt{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.mpside{overflow:auto;border-left:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.mptabs{display:flex;gap:6px;flex-wrap:wrap}.mplist,.mpres{display:flex;flex-direction:column;gap:6px}
+.mpit{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.mpit b{font-size:16px}.mpit small{color:var(--mute,#888);font-size:12px;line-height:1.35}
+.mpcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 6px 18px rgba(0,0,0,.08)}.mpnm{font-size:22px}.mpsub{font-size:12px;margin:2px 0}
+.mpnav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.mpnav .btn{text-align:center;text-decoration:none;font-size:13px}
+.mpico span{display:block;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);font-size:13px;text-align:center;line-height:24px}
+@media(max-width:760px){.mpbody{grid-template-columns:1fr;grid-template-rows:55% 45%}.mpside{border-left:0;border-top:1px solid var(--line)}.mptools{bottom:auto;top:calc(55% - 108px)}}
+:root .lp-play{grid-template-columns:repeat(6,1fr)}.lp-quiz.q6{background:linear-gradient(135deg,#d4145a,#fbb03b)}
+@media(max-width:900px){:root .lp-play{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){:root .lp-play{grid-template-columns:1fr 1fr}}
 #intro{position:fixed;inset:0;z-index:400;background:#000;overflow:hidden;font-family:inherit;color:#fff;cursor:pointer}
 #intro.wait .inshk *,#intro.wait .inflash{animation-play-state:paused!important}#intro.wait .inskip{display:none}
 #intro .intap{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(60% 60% at 50% 50%,#1a1f3a,#000)}
@@ -636,7 +652,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-47';
+const APP_VER='2026.12.13-48';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -2587,7 +2603,7 @@ function langPicker(first){
     <span class="lp-ring" style="--p:${pct}"><b>${pct}%</b></span>
     <span class="lp-meta">แม่น ${st.m.toLocaleString()} · กำลังเรียน ${st.l.toLocaleString()} · ${st.xp.toLocaleString()} XP</span></button>`}).join('')}</div>
   <h3 class="lp-sec">🌐 เล่นกับเพื่อน & ชุมชน</h3>
-  <div class="lp-play"><button class="lp-quiz" data-lpgo="party" style="position:relative"><i class="nbadge" data-badge hidden></i><span class="lqi">${ic('game',26)}</span><b>ควิซปาร์ตี้</b><small>แข่งตอบเร็วกับเพื่อน · ใส่เลขห้อง</small></button><button class="lp-quiz q2" data-lpgo="duel"><span class="lqi">${ic('sword',26)}</span><b>ดวล 1v1</b><small>ส่งรหัสให้เพื่อน</small></button><button class="lp-quiz q3" data-lpgo="lb"><span class="lqi">${ic('trophy',26)}</span><b>อันดับสัปดาห์</b><small>ใครเรียนเยอะสุด</small></button><button class="lp-quiz q4" data-comm><span class="lqi">${ic('comm',26)}</span><b>ชุมชน</b><small>สตอรี่ · ถามตอบ · รูปติดคำ</small></button><button class="lp-quiz q5" data-chopen style="position:relative"><i class="nbadge" data-chbadge hidden></i><span class="lqi">${ic('msg',26)}</span><b>ข้อความ</b><small>แชท · โทร · วิดีโอ</small></button></div>
+  <div class="lp-play"><button class="lp-quiz" data-lpgo="party" style="position:relative"><i class="nbadge" data-badge hidden></i><span class="lqi">${ic('game',26)}</span><b>ควิซปาร์ตี้</b><small>แข่งตอบเร็วกับเพื่อน · ใส่เลขห้อง</small></button><button class="lp-quiz q2" data-lpgo="duel"><span class="lqi">${ic('sword',26)}</span><b>ดวล 1v1</b><small>ส่งรหัสให้เพื่อน</small></button><button class="lp-quiz q3" data-lpgo="lb"><span class="lqi">${ic('trophy',26)}</span><b>อันดับสัปดาห์</b><small>ใครเรียนเยอะสุด</small></button><button class="lp-quiz q4" data-comm><span class="lqi">${ic('comm',26)}</span><b>ชุมชน</b><small>สตอรี่ · ถามตอบ · รูปติดคำ</small></button><button class="lp-quiz q5" data-chopen style="position:relative"><i class="nbadge" data-chbadge hidden></i><span class="lqi">${ic('msg',26)}</span><b>ข้อความ</b><small>แชท · โทร · วิดีโอ</small></button><button class="lp-quiz q6" data-mapopen><span class="lqi" style="font-size:24px">🗺️</span><b>แผนที่จีน</b><small>ค้นหา · นำทาง · ถามทาง</small></button></div>
   <div class="lp-credit"><img src="creator.jpg" alt="ภาพผู้สร้างแอป" loading="lazy"><div class="lp-cr-txt"><span>สร้างโดย · Created by</span><b>TANTIKORN TANTIPIMONPHAN</b><small>Electrical-Mechanical-Manufacturing Engineering · Kasetsart University</small></div></div>
   ${first?'':'<button class="lp-close" id="langx">ปิด ✕</button>'}
  </div>`;
@@ -3787,6 +3803,69 @@ function introPlay(){if(document.getElementById('intro')||ssGet('hskth.intro'))r
  const start=()=>{if(go)return;go=true;try{introSfx()}catch(_){}d.classList.remove('wait');tm=setTimeout(done,10000);duck=setInterval(()=>{try{YTP&&YTP.setVolume(8)}catch(_){}},250)};
  d.addEventListener('click',e=>{if(!go){start();return}if(e.target.closest('.inskip')||performance.now()-st>1200)done()});const st=performance.now();
  const a=ac();if(a&&a.state==='running')start()}
+/* ================= CHINA MAP ================= */
+const MP={m:null,lay:'osm',tl:null,mk:null,me:null,favL:null,sel:null,fav:[]};
+try{MP.fav=JSON.parse(localStorage.getItem('hskth.mapfav')||'[]')}catch(e){}
+const MPLACES=[['北京','Běijīng','ปักกิ่ง',39.9042,116.4074],['天安门','Tiān’ānmén','เทียนอันเหมิน',39.9087,116.3975],['故宫','Gùgōng','พระราชวังต้องห้าม',39.9163,116.3972],['长城·八达岭','Chángchéng','กำแพงเมืองจีน',40.3588,116.0200],['上海','Shànghǎi','เซี่ยงไฮ้',31.2304,121.4737],['外滩','Wàitān','เดอะบันด์',31.2400,121.4900],['广州','Guǎngzhōu','กวางโจว',23.1291,113.2644],['深圳','Shēnzhèn','เซินเจิ้น',22.5431,114.0579],['成都','Chéngdū','เฉิงตู',30.5728,104.0668],['西安','Xī’ān','ซีอาน',34.3416,108.9398],['兵马俑','Bīngmǎyǒng','กองทัพทหารดินเผา',34.3853,109.2786],['杭州','Hángzhōu','หางโจว',30.2741,120.1551],['西湖','Xīhú','ทะเลสาบซีหู',30.2460,120.1487],['南京','Nánjīng','หนานจิง',32.0603,118.7969],['武汉','Wǔhàn','อู่ฮั่น',30.5928,114.3055],['重庆','Chóngqìng','ฉงชิ่ง',29.5630,106.5516],['首都机场','Shǒudū jīchǎng','สนามบินปักกิ่ง',40.0799,116.6031],['浦东机场','Pǔdōng jīchǎng','สนามบินผู่ตง',31.1443,121.8083],['昆明','Kūnmíng','คุนหมิง',25.0389,102.7183],['哈尔滨','Hā’ěrbīn','ฮาร์บิน',45.8038,126.5349]];
+const MPHR=[['请问，……怎么走？','Qǐngwèn, …… zěnme zǒu?','ขอโทษครับ ไป…ยังไง'],['离这儿远吗？','Lí zhèr yuǎn ma?','ไกลจากที่นี่ไหม'],['地铁站在哪儿？','Dìtiě zhàn zài nǎr?','สถานีรถไฟใต้ดินอยู่ไหน'],['往左拐 / 往右拐','Wǎng zuǒ guǎi / wǎng yòu guǎi','เลี้ยวซ้าย / เลี้ยวขวา'],['一直走','Yìzhí zǒu','ตรงไปเรื่อยๆ'],['师傅，去这个地方。','Shīfu, qù zhège dìfang.','พี่คนขับ ไปที่นี่ครับ'],['在这儿停一下。','Zài zhèr tíng yíxià.','จอดตรงนี้ครับ'],['我迷路了。','Wǒ mílù le.','ฉันหลงทาง'],['附近有厕所吗？','Fùjìn yǒu cèsuǒ ma?','แถวนี้มีห้องน้ำไหม'],['走路要多长时间？','Zǒulù yào duō cháng shíjiān?','เดินไปใช้เวลานานแค่ไหน']];
+function gcj(lat,lng){const a=6378245,ee=.00669342162296594323,out=(lng<72.004||lng>137.8347||lat<.8293||lat>55.8271);if(out)return[lat,lng];
+ const tl=(x,y)=>{let r=-100+2*x+3*y+.2*y*y+.1*x*y+.2*Math.sqrt(Math.abs(x));r+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;r+=(20*Math.sin(y*Math.PI)+40*Math.sin(y/3*Math.PI))*2/3;r+=(160*Math.sin(y/12*Math.PI)+320*Math.sin(y*Math.PI/30))*2/3;return r};
+ const tg=(x,y)=>{let r=300+x+2*y+.1*x*x+.1*x*y+.1*Math.sqrt(Math.abs(x));r+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;r+=(20*Math.sin(x*Math.PI)+40*Math.sin(x/3*Math.PI))*2/3;r+=(150*Math.sin(x/12*Math.PI)+300*Math.sin(x/30*Math.PI))*2/3;return r};
+ let dl=tl(lng-105,lat-35),dg=tg(lng-105,lat-35);const rl=lat/180*Math.PI;let m=Math.sin(rl);m=1-ee*m*m;const sm=Math.sqrt(m);dl=dl*180/((a*(1-ee))/(m*sm)*Math.PI);dg=dg*180/(a/sm*Math.cos(rl)*Math.PI);return[lat+dl,lng+dg]}
+const mpPos=(lat,lng)=>MP.lay==='amap'?gcj(lat,lng):[lat,lng];
+function mpLoad(){return new Promise((ok,no)=>{if(window.L)return ok();const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
+ const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=()=>ok();s.onerror=no;document.head.appendChild(s)})}
+function mapOpen(){let d=$('#mapov');if(d){d.hidden=false;setTimeout(()=>MP.m&&MP.m.invalidateSize(),60);return}
+ d=document.createElement('div');d.id='mapov';d.className='mapov';
+ d.innerHTML=`<div class="mphd"><button class="btn mpx" data-mpx aria-label="ปิด">✕</button><b>🗺️ แผนที่จีน</b><form class="mpsr" data-mpsr><input id="mpq" placeholder="ค้นหาสถานที่ เช่น 故宫 / Shanghai Tower / 清华大学" autocomplete="off"><button class="btn primary">ค้นหา</button></form></div>
+ <div class="mpbody"><div id="mpmap" class="mpmap"><div class="mpload">กำลังโหลดแผนที่…</div></div>
+  <div class="mptools"><button class="mpt" data-mpme title="ตำแหน่งของฉัน">📍</button><button class="mpt" data-mplay title="สลับแผนที่">🗂️</button></div>
+  <div class="mpside"><div id="mpres" class="mpres" hidden></div><div id="mpcard" class="mpcard" hidden></div>
+   <div class="mptabs"><button class="chip" data-mptab="city" aria-pressed="true">เมือง / ที่เที่ยว</button><button class="chip" data-mptab="fav" aria-pressed="false">⭐ ที่บันทึก</button><button class="chip" data-mptab="phr" aria-pressed="false">🗣️ ประโยคถามทาง</button></div><div id="mplist" class="mplist"></div></div></div>`;
+ document.body.appendChild(d);mpTab('city');
+ if(IN_CLAUDE){$('#mpmap').innerHTML='<div class="mpload">แผนที่ใช้ได้ในแอปเวอร์ชันเว็บ (GitHub) เท่านั้น<br>ใน Claude ยังกดนำทางและดูรายชื่อสถานที่ได้</div>';return}
+ mpLoad().then(()=>{$('#mpmap').innerHTML='';MP.m=L.map('mpmap',{zoomControl:true,attributionControl:true,worldCopyJump:true}).setView([35,105],4);mpLayer(localStorage.getItem('hskth.maplay')||'osm');
+  MP.m.on('click',e=>{const ll=MP.lay==='amap'?ungcj(e.latlng.lat,e.latlng.lng):[e.latlng.lat,e.latlng.lng];mpPick({lat:ll[0],lng:ll[1],name:'จุดที่เลือก',sub:'กำลังหาชื่อสถานที่…'},false);mpRev(ll[0],ll[1])});mpFavDraw()}).catch(()=>{$('#mpmap').innerHTML='<div class="mpload">โหลดแผนที่ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่</div>'})}
+function ungcj(lat,lng){const g=gcj(lat,lng);return[lat*2-g[0],lng*2-g[1]]}
+function mpLayer(k){MP.lay=k;try{localStorage.setItem('hskth.maplay',k)}catch(e){}if(MP.tl)MP.m.removeLayer(MP.tl);
+ MP.tl=k==='amap'?L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',{subdomains:'1234',maxZoom:18,attribution:'© 高德地图 AutoNavi'})
+  :L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{subdomains:'abc',maxZoom:19,attribution:'© OpenStreetMap contributors'});MP.tl.addTo(MP.m);
+ if(MP.sel)mpPick(MP.sel,false,true);if(MP.meLL)mpMeDraw();mpFavDraw();toast(k==='amap'?'แผนที่ 高德 (เหมาะกับใช้ในจีน)':'แผนที่ OpenStreetMap')}
+function mpIcon(c,t){return L.divIcon({className:'mpico',html:`<span style="--c:${c}">${t||''}</span>`,iconSize:[30,30],iconAnchor:[15,30]})}
+function mpFavDraw(){if(!MP.m)return;if(MP.favL)MP.m.removeLayer(MP.favL);MP.favL=L.layerGroup(MP.fav.map(f=>L.marker(mpPos(f.lat,f.lng),{icon:mpIcon('#f5b301','⭐')}).on('click',()=>mpPick(f)))).addTo(MP.m)}
+function mpPick(p,fly=true,keep){MP.sel=p;if(MP.m){const ll=mpPos(p.lat,p.lng);if(MP.mk)MP.m.removeLayer(MP.mk);MP.mk=L.marker(ll,{icon:mpIcon('var(--red)','')}).addTo(MP.m);if(fly&&!keep)MP.m.flyTo(ll,p.z||15,{duration:1.2})}
+ const isF=MP.fav.some(f=>Math.abs(f.lat-p.lat)<1e-5&&Math.abs(f.lng-p.lng)<1e-5);const c=$('#mpcard');c.hidden=false;$('#mpres').hidden=true;
+ const nm=encodeURIComponent(p.zh||p.name);
+ c.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px"><div><b class="mpnm ${p.zh?'hz':''}">${esc(p.zh||p.name)}</b>${p.py?`<div class="lbl">${esc(p.py)} · ${esc(p.th||'')}</div>`:''}<div class="lbl mpsub">${esc(p.sub||'')}</div><div class="lbl" style="font-size:11px">${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</div></div>
+  <div class="row" style="gap:6px">${p.zh?`<button class="btn" data-mpsay="${esc(p.zh)}" title="ฟังเสียง">🔊</button>`:''}<button class="btn" data-mpfav aria-pressed="${isF}">${isF?'★':'☆'}</button></div></div>
+  <div class="mpnav"><a class="btn" target="_blank" rel="noopener" href="https://uri.amap.com/marker?position=${p.lng},${p.lat}&name=${nm}&coordinate=wgs84&callnative=1">🟦 高德 Amap</a><a class="btn" target="_blank" rel="noopener" href="https://maps.apple.com/?ll=${p.lat},${p.lng}&q=${nm}">🍎 Apple Maps</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}">🌐 Google Maps</a><a class="btn" target="_blank" rel="noopener" href="https://uri.amap.com/navigation?to=${p.lng},${p.lat},${nm}&mode=bus&coordinate=wgs84&callnative=1">🚇 นำทาง (高德)</a></div>
+  <button class="btn" data-mpcopy style="width:100%;margin-top:6px">📋 คัดลอกชื่อให้คนขับ / DiDi</button>`}
+async function mpSearch(q){q=q.trim();if(!q)return;const r=$('#mpres');r.hidden=false;$('#mpcard').hidden=true;r.innerHTML='<p class="lbl">กำลังค้นหา…</p>';
+ try{const u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=10&accept-language=zh-CN,th,en&countrycodes=cn,hk,mo,tw&q='+encodeURIComponent(q);const j=await (await fetch(u)).json();
+  if(!j.length){r.innerHTML='<p class="lbl">ไม่พบ ลองพิมพ์เป็นภาษาจีนหรืออังกฤษ</p>';return}
+  r.innerHTML=j.map((x,i)=>`<button class="mpit" data-mpres="${i}"><b>${esc(x.name||x.display_name.split(',')[0])}</b><small>${esc(x.display_name)}</small></button>`).join('');MP.res=j}catch(e){r.innerHTML='<p class="lbl">ค้นหาไม่ได้ (ออฟไลน์?)</p>'}}
+async function mpRev(lat,lng){try{const j=await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18&accept-language=zh-CN,en`)).json();if(MP.sel&&MP.sel.lat===lat){MP.sel.name=j.name||(j.display_name||'').split(',')[0]||'จุดที่เลือก';MP.sel.sub=j.display_name||'';mpPick(MP.sel,false,true)}}catch(e){}}
+function mpMeDraw(){if(MP.me)MP.m.removeLayer(MP.me);MP.me=L.circleMarker(mpPos(...MP.meLL),{radius:9,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1}).addTo(MP.m)}
+function mpTab(t){document.querySelectorAll("#mapov [data-mptab]").forEach(b=>b.setAttribute('aria-pressed',b.dataset.mptab===t));const l=$('#mplist');
+ if(t==='city')l.innerHTML=MPLACES.map((p,i)=>`<button class="mpit" data-mpcity="${i}"><b class="hz">${p[0]}</b><small>${p[1]} · ${p[2]}</small></button>`).join('');
+ else if(t==='fav')l.innerHTML=MP.fav.length?MP.fav.map((p,i)=>`<button class="mpit" data-mpfi="${i}"><b class="${p.zh?'hz':''}">⭐ ${esc(p.zh||p.name)}</b><small>${esc(p.sub||p.th||'')}</small></button>`).join(''):'<p class="lbl">ยังไม่มี กด ☆ ที่การ์ดสถานที่เพื่อบันทึก เช่น ที่พัก บริษัทที่ฝึกงาน</p>';
+ else l.innerHTML=MPHR.map(p=>`<button class="mpit" data-mpsay="${esc(p[0].replace('……',''))}"><b class="hz">${p[0]}</b><small>${p[1]} · ${p[2]}</small></button>`).join('')}
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('[data-mapopen]')){e.preventDefault();mapOpen();return}if(!t.closest('#mapov'))return;
+ if(t.closest('[data-mpx]')){$('#mapov').hidden=true;return}
+ const b=t.closest('[data-mptab]');if(b)return mpTab(b.dataset.mptab);
+ const c=t.closest('[data-mpcity]');if(c){const p=MPLACES[+c.dataset.mpcity];return mpPick({zh:p[0],py:p[1],th:p[2],lat:p[3],lng:p[4],name:p[0],z:p[0].length<=3&&!/机场|故宫|天安门|外滩|西湖/.test(p[0])?11:15})}
+ const r=t.closest('[data-mpres]');if(r){const x=MP.res[+r.dataset.mpres];return mpPick({name:x.name||x.display_name.split(',')[0],sub:x.display_name,lat:+x.lat,lng:+x.lon})}
+ const fi=t.closest('[data-mpfi]');if(fi)return mpPick(MP.fav[+fi.dataset.mpfi]);
+ const sy=t.closest('[data-mpsay]');if(sy){try{say(sy.dataset.mpsay)}catch(_){}return}
+ if(t.closest('[data-mpfav]')&&MP.sel){const p=MP.sel,i=MP.fav.findIndex(f=>Math.abs(f.lat-p.lat)<1e-5&&Math.abs(f.lng-p.lng)<1e-5);if(i>=0)MP.fav.splice(i,1);else MP.fav.unshift({name:p.name,zh:p.zh,py:p.py,th:p.th,sub:p.sub,lat:p.lat,lng:p.lng});
+  try{localStorage.setItem('hskth.mapfav',JSON.stringify(MP.fav))}catch(_){}mpPick(p,false,true);mpFavDraw();toast(i>=0?'ลบออกแล้ว':'บันทึกแล้ว ⭐');return}
+ if(t.closest('[data-mpcopy]')&&MP.sel){const s=(MP.sel.zh||MP.sel.name)+(MP.sel.sub?'\n'+MP.sel.sub:'');(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast('คัดลอกแล้ว'),()=>toast(s));return}
+ if(t.closest('[data-mplay]')&&MP.m)return mpLayer(MP.lay==='amap'?'osm':'amap');
+ if(t.closest('[data-mpme]')){if(!navigator.geolocation)return toast('เครื่องนี้หาตำแหน่งไม่ได้');toast('กำลังหาตำแหน่ง…');navigator.geolocation.getCurrentPosition(g=>{MP.meLL=[g.coords.latitude,g.coords.longitude];if(MP.m){mpMeDraw();MP.m.flyTo(mpPos(...MP.meLL),16)}},()=>toast('ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง'),{enableHighAccuracy:true,timeout:12000});return}
+});
+addEventListener('resize',()=>{if(MP.m)setTimeout(()=>MP.m.invalidateSize(),100)});
+document.addEventListener('submit',e=>{if(e.target.matches('[data-mpsr]')){e.preventDefault();mpSearch($('#mpq').value)}});
 /* ---- settings panel ---- */
 function openUI(){let d=$('#uipanel');if(d){d.remove();return}d=document.createElement('div');d.id='uipanel';d.className='uip';sfx('open');
  d.innerHTML=`<div class="uip-box" role="dialog" aria-label="ตั้งค่าธีมและเสียง"><div class="row" style="justify-content:space-between"><h3 style="margin:0">⚙️ ตั้งค่า</h3><button class="btn" id="uix">✕</button></div>

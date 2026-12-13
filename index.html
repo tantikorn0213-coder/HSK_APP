@@ -200,6 +200,11 @@ mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <style>
 /* write */
+.updfs{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#b3261e 0,#5a1210 45%,#1a0b0a 100%);color:#fff;padding:24px;transition:opacity .5s}
+.updfs.out{opacity:0}.updin{width:min(460px,100%);text-align:center}.updseal{width:84px;height:84px;margin:0 auto 18px;border-radius:22px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:46px;font-family:serif;animation:updP 1.8s ease-in-out infinite}
+@keyframes updP{50%{transform:scale(1.07)}}.updfs h2{font-size:28px;margin:0 0 6px}.updver{opacity:.85;margin:0 0 6px}.updnote{opacity:.8;font-size:14px;margin:0 0 18px}
+.updbarw{height:16px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:18px}.updfill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ffd27a,#ff9f6b,#ffd27a);background-size:200% 100%;animation:updS 1.2s linear infinite;transition:width .25s}
+@keyframes updS{to{background-position:-200% 0}}.updrow{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;opacity:.9}.updsmall{font-size:12px;opacity:.65;margin-top:18px}
 .ytbg{position:fixed;left:12px;bottom:84px;z-index:66;width:240px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.22);overflow:hidden}
 .ytbgbar{display:flex;align-items:center;gap:4px;padding:4px 6px}.ytbgbar b{flex:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ytbgbar .btn{min-height:30px;padding:0 8px}
 .ytbgbox{position:relative;width:240px;height:135px;background:#000}.ytbgbox iframe,#ytbgp{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -430,7 +435,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-20';
+const APP_VER='2026.12.13-21';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -2318,12 +2323,27 @@ async function checkUpdate(manual){
 }
 function showUpdBar(on){let b=$('#updbar');if(!on){if(b)b.remove();return}if(b)return;b=document.createElement('div');b.id='updbar';b.className='updbar';
  b.innerHTML=`<span><b>มีเวอร์ชันใหม่</b> ${esc(UPD.notes)}</span><button class="btn pri" id="updGo">อัปเดตเลย</button><button class="btn" id="updX" aria-label="ปิด">×</button>`;document.body.appendChild(b)}
+const UPD_FILES=['index.html','data.json','read.json','mywords.json','conv.json','tw.json','sbank.json','wx.json','songs.json','creator.jpg','comp.json','lang/en.json','lang/de.json','lang/vi.json','charpy.json','extra.json','hanzi-writer.min.js',...Array.from({length:64},(_,i)=>`hw/${i}.json`)];
+function updScreen(){let d=$('#updfs');if(d)return d;d=document.createElement('div');d.id='updfs';d.className='updfs';
+ d.innerHTML=`<div class="updin"><div class="updseal">词</div><h2>กำลังอัปเดตแอป</h2><p class="updver">${esc(APP_VER)} → <b>${esc(UPD.latest||'ล่าสุด')}</b></p>${UPD.notes?`<p class="updnote">${esc(UPD.notes)}</p>`:''}
+ <div class="updbarw"><div class="updfill" id="updfill"></div></div><div class="updrow"><span id="updstep">กำลังเตรียม…</span><b id="updpct">0%</b></div><p class="updsmall">ความคืบหน้าการเรียนบันทึกไว้แล้ว ไม่หาย · อย่าเพิ่งปิดแอป</p></div>`;
+ document.body.appendChild(d);document.body.style.overflow='hidden';return d}
+function updSet(p,t){const f=$('#updfill'),c=$('#updpct'),st=$('#updstep');p=Math.max(0,Math.min(100,p));if(f)f.style.width=p+'%';if(c)c.textContent=Math.round(p)+'%';if(t&&st)st.textContent=t}
 async function doUpdate(){
- toast('กำลังอัปเดต…');try{save()}catch(e){}
+ if(window.__updating)return;window.__updating=true;try{save()}catch(e){}try{stopMusic()}catch(e){}
+ updScreen();updSet(2,'บันทึกความคืบหน้า…');await new Promise(r=>setTimeout(r,250));
+ updSet(5,'ล้างไฟล์เวอร์ชันเก่า…');
  try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
  try{if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}}catch(e){}
+ updSet(10,'กำลังดาวน์โหลดเวอร์ชันใหม่…');
+ const q=UPD_FILES.slice(),n=q.length;let done=0,bytes=0;
+ const one=async f=>{try{const r=await fetch(f+'?v='+encodeURIComponent(UPD.latest||Date.now()),{cache:'reload'});if(r.ok){const bl=await r.blob();bytes+=bl.size}}catch(e){}done++;updSet(10+85*done/n,`กำลังดาวน์โหลด ${done}/${n} ไฟล์ · ${(bytes/1048576).toFixed(1)} MB`)};
+ await Promise.all(Array.from({length:5},async()=>{while(q.length)await one(q.shift())}));
+ updSet(100,'เสร็จแล้ว! กำลังเปิดแอปใหม่…');try{sessionStorage.setItem('hskth.updated',UPD.latest||'')}catch(e){}
+ await new Promise(r=>setTimeout(r,600));
  const u=new URL(location.href);u.searchParams.set('v',UPD.latest||Date.now());location.replace(u.toString());
 }
+try{const v=sessionStorage.getItem('hskth.updated');if(v!==null){sessionStorage.removeItem('hskth.updated');setTimeout(()=>{const d=document.createElement('div');d.className='updfs updok';d.innerHTML=`<div class="updin"><div class="updseal">✓</div><h2>อัปเดตเรียบร้อย</h2><p class="updver">เวอร์ชัน <b>${esc(APP_VER)}</b></p></div>`;document.body.appendChild(d);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),500)},1400)},50)}}catch(e){}
 document.addEventListener('click',e=>{if(e.target.closest('#updGo')||e.target.closest('#updNow'))doUpdate();else if(e.target.closest('#updX'))showUpdBar(false);else if(e.target.closest('#updChk'))checkUpdate(true)});
 setTimeout(()=>checkUpdate(false),4000);setInterval(()=>checkUpdate(false),10*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});

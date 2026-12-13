@@ -200,6 +200,17 @@ mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <style>
 /* write */
+.lp-play{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px}
+.lp-quiz{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;border-radius:18px;border:0;color:#fff;cursor:pointer;background:linear-gradient(135deg,#7b2ff7,#e1306c);box-shadow:0 10px 26px rgba(0,0,0,.3);min-height:96px}
+.lp-quiz span{font-size:28px}.lp-quiz b{font-size:18px}.lp-quiz small{opacity:.85;font-size:12px}.lp-quiz.q2{background:linear-gradient(135deg,#ff6a00,#ee0979)}.lp-quiz.q3{background:linear-gradient(135deg,#1d976c,#2b5876)}
+.lp-fr{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:12px;margin:12px 0}
+.lp-frh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.lp-frall{border:0;background:none;color:inherit;opacity:.8;cursor:pointer;font-size:14px;min-height:32px}
+.frm{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:inherit;text-align:left;padding:6px 4px;border-radius:10px;cursor:pointer;flex-wrap:wrap}.frm:hover{background:rgba(127,127,127,.12)}
+.frm-n{font-weight:600}.frm-s{width:100%;padding-left:18px;font-size:12px;opacity:.7}.frm-empty{font-size:13px;opacity:.7;margin:4px 0}
+.sbfr{display:none}
+@media(min-width:1000px){.langpk2 .lp-fr{position:fixed;left:18px;top:90px;width:230px;max-height:calc(100vh - 120px);overflow:auto;margin:0;z-index:2}.langpk2 .lp-wrap{padding-left:270px;max-width:1240px}}
+@media(min-width:700px){html body nav.tabs .sbfr{display:block;border-top:1px solid var(--line);margin-top:10px;padding:10px 4px 6px;flex:none}html body nav.tabs .sbfr .lp-frall{color:var(--ink);min-height:28px}html body nav.tabs .sbfr .frm{color:var(--ink);padding:5px 4px}html body nav.tabs .sbfr .frm-s{color:var(--mute)}}
+@media(max-width:560px){.lp-play{grid-template-columns:1fr}.lp-quiz{min-height:70px}}
 .ptq{font-size:44px;text-align:center;margin:14px 0 4px;line-height:1.2}.ptq:not(.hz){font-size:28px}
 .ptopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ptopt{min-height:84px;border:0;border-radius:14px;background:var(--c);color:#fff;font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px;padding:10px 14px;text-align:left;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .ptopt .pts{font-size:22px;opacity:.85}.ptopt.dim{opacity:.35}.ptopt.pick{outline:4px solid var(--ink)}.ptopt.ok{outline:4px solid #fff;box-shadow:0 0 0 4px #2e7d32}
@@ -470,7 +481,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-29';
+const APP_VER='2026.12.13-30';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -661,7 +672,7 @@ function home(){
     <div class="row"><select id="profSel">${['',...profList()].map(n=>`<option value="${esc(n)}" ${n===PROF?'selected':''}>${n?esc(n):'ฉัน (โปรไฟล์หลัก)'}</option>`).join('')}</select><button class="btn" id="profAdd">+ เพิ่มโปรไฟล์</button>${PROF?'<button class="btn" id="profDel" style="color:var(--red)">ลบโปรไฟล์นี้</button>':''}</div>
     <div class="row" id="profNew" hidden style="margin-top:8px"><input type="text" id="profName" maxlength="20" placeholder="ชื่อเพื่อน"><button class="btn pri" id="profOk">สร้างแล้วสลับไป</button></div>
    </div>
-   <div class="row" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);justify-content:space-between"><span><b>เวอร์ชัน</b> <span class="lbl">${APP_VER}</span></span><span class="row"><button class="btn" id="updChk">ตรวจหาอัปเดต</button><button class="btn pri" id="updNow">อัปเดตทันที</button></span></div>
+   <div class="row" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);justify-content:space-between"><span><b>เวอร์ชัน</b> <span class="lbl">${APP_VER}</span></span><span class="lbl">อัปเดตอัตโนมัติ</span></div>
    <details style="margin-top:10px"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer">สำรอง / กู้คืนความคืบหน้า</summary>
     <p class="lbl">ความคืบหน้าเก็บในเบราว์เซอร์นี้เท่านั้น คัดลอกโค้ดเก็บไว้ แล้ววางในเครื่องอื่นเพื่อย้ายข้อมูล</p>
     <div class="row"><button class="btn" id="bkCopy">คัดลอกโค้ดสำรอง</button><button class="btn" id="bkLoad">กู้คืนจากโค้ด</button></div>
@@ -2356,8 +2367,7 @@ async function checkUpdate(manual){
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();UPD.latest=j.v;UPD.notes=j.notes||'';
   const has=!!j.v&&j.v!==APP_VER;showUpdBar(has);if(manual)toast(has?'มีเวอร์ชันใหม่ '+j.v:'เป็นเวอร์ชันล่าสุดแล้ว ('+APP_VER+')');return has}catch(e){if(manual)toast('ตรวจอัปเดตไม่ได้ (ออฟไลน์?)');return false}
 }
-function showUpdBar(on){let b=$('#updbar');if(!on){if(b)b.remove();return}let tried='';try{tried=sessionStorage.getItem('hskth.updtry')||''}catch(e){}if(tried===String(UPD.latest)){if(!b){b=document.createElement('div');b.id='updbar';b.className='updbar';b.innerHTML=`<span><b>มีเวอร์ชันใหม่</b> ${esc(UPD.notes)}</span><button class="btn pri" id="updGo">อัปเดตเลย</button><button class="btn" id="updX" aria-label="ปิด">×</button>`;document.body.appendChild(b)}return}if(!window.__updating&&!$('#updforce')){const f=document.createElement('div');f.id='updforce';f.className='updfs';f.innerHTML=`<div class="updin"><div class="updseal">词</div><h2>มีอัปเดตใหม่</h2><p class="updver">${esc(APP_VER)} → <b>${esc(UPD.latest||'')}</b></p>${UPD.notes?`<p class="updnote">${esc(UPD.notes)}</p>`:''}<button class="btn updgo" id="updNow">⬇️ อัปเดตเลย</button><p class="updsmall">ต้องอัปเดตก่อนใช้งานต่อ · ความคืบหน้าการเรียนไม่หาย</p></div>`;document.body.appendChild(f);document.body.style.overflow='hidden'}return;if(b)return;b=document.createElement('div');b.id='updbar';b.className='updbar';
- b.innerHTML=`<span><b>มีเวอร์ชันใหม่</b> ${esc(UPD.notes)}</span><button class="btn pri" id="updGo">อัปเดตเลย</button><button class="btn" id="updX" aria-label="ปิด">×</button>`;document.body.appendChild(b)}
+function showUpdBar(on){if(!on)return;let tried='';try{tried=sessionStorage.getItem('hskth.updtry')||''}catch(e){}if(tried===String(UPD.latest)||window.__updating)return;doUpdate()}
 const UPD_FILES=['index.html','data.json','read.json','mywords.json','conv.json','tw.json','sbank.json','wx.json','songs.json','creator.jpg','comp.json','lang/en.json','lang/de.json','lang/vi.json','charpy.json','extra.json','hanzi-writer.min.js',...Array.from({length:64},(_,i)=>`hw/${i}.json`)];
 function updScreen(){let d=$('#updfs');if(d)return d;d=document.createElement('div');d.id='updfs';d.className='updfs';
  d.innerHTML=`<div class="updin"><div class="updseal">词</div><h2>กำลังอัปเดตแอป</h2><p class="updver">${esc(APP_VER)} → <b>${esc(UPD.latest||'ล่าสุด')}</b></p>${UPD.notes?`<p class="updnote">${esc(UPD.notes)}</p>`:''}
@@ -2398,6 +2408,8 @@ function langPicker(first){
   <div class="lp-top"><span class="lp-seal">言</span><span class="lp-greet">${greet}${S.name?' '+esc(S.name):''} 👋</span></div>
   <h1 class="lp-title">เลือกเส้นทาง<br><span>ภาษาของคุณ</span></h1>
   <div id="lpacc" class="lp-acc"></div>
+  <div class="lp-play"><button class="lp-quiz" data-lpgo="party"><span>🎮</span><b>ควิซปาร์ตี้</b><small>แข่งตอบเร็วกับเพื่อน · ใส่เลขห้อง</small></button><button class="lp-quiz q2" data-lpgo="duel"><span>⚔️</span><b>ดวล 1v1</b><small>ส่งรหัสให้เพื่อน</small></button><button class="lp-quiz q3" data-lpgo="lb"><span>🏆</span><b>อันดับสัปดาห์</b><small>ใครเรียนเยอะสุด</small></button></div>
+  <aside class="lp-fr"><div class="lp-frh"><b>👥 เพื่อน</b><button class="lp-frall" data-lpgo="friends">จัดการ ›</button></div><div class="frmini"></div></aside>
   <button class="lp-mu" id="lpmu" type="button">🔊 <b>เพลงเปิดอยู่</b> · แตะเพื่อปิด</button>
   <p class="lp-sub">4 ภาษา · 8,800+ คำ · แฟลชการ์ด · ตีบอส · ศูนย์สอบ · ความคืบหน้าแยกแต่ละภาษา</p>
   ${L&&!first?`<button class="lp-cta" data-lang="${cur}"><span class="lf">${L[1]}</span><span><small>เรียนต่อ</small><b>${esc(L[2])}</b></span><span class="lp-arrow">→</span></button>`:''}
@@ -2409,7 +2421,7 @@ function langPicker(first){
   <div class="lp-credit"><img src="creator.jpg" alt="ภาพผู้สร้างแอป" loading="lazy"><div class="lp-cr-txt"><span>สร้างโดย · Created by</span><b>TANTIKORN TANTIPIMONPHAN</b><small>Electrical-Mechanical-Manufacturing Engineering · Kasetsart University</small></div></div>
   ${first?'':'<button class="lp-close" id="langx">ปิด ✕</button>'}
  </div>`;
- document.body.appendChild(d);document.body.style.overflow='hidden';muSync();lpAccRender();
+ document.body.appendChild(d);document.body.style.overflow='hidden';muSync();lpAccRender();frMiniUpdate();
 }
 const ssGet=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},ssSet=k=>{try{sessionStorage.setItem(k,'1')}catch(e){}};
 function closePicker(){const d=$('#langpk');if(d)d.remove();document.body.style.overflow=''}
@@ -3198,7 +3210,7 @@ async function presence(force,away){if(!S.online||!oName()||IN_CLAUDE||!FB)retur
  try{await FB.db.collection('pub').doc(FB.uid).set({name:oName(),code:FR.code||null,ls:Date.now(),away:!!away,page,lang:L?L[1]+' '+L[2]:'',dxp:S.xpDay[dkey()]||0,wxp:monXP(),xp:S.xp|0,m,st:streak(),lvl:lvlOf(S.xp)},{merge:true})}catch(e){}}
 setInterval(()=>presence(false),60000);setTimeout(()=>{if(S.online&&!IN_CLAUDE)fbInit().then(()=>presence(true)).catch(()=>{})},7000);
 document.addEventListener('visibilitychange',()=>{if(FB)presence(true,document.hidden)});addEventListener('hashchange',()=>{if(FB)setTimeout(()=>presence(true),300)});
-function frWatch(){FR.unsubs.forEach(u=>u());FR.unsubs=frList().map(uid=>FB.db.collection('pub').doc(uid).onSnapshot(d=>{FR.data[uid]=d.exists?d.data():null;if(ON.tab==='friends')frDraw()}))}
+function frWatch(){FR.unsubs.forEach(u=>u());FR.unsubs=frList().map(uid=>FB.db.collection('pub').doc(uid).onSnapshot(d=>{FR.data[uid]=d.exists?d.data():null;if(ON.tab==='friends')frDraw();frMiniUpdate()}))}
 function ago(t){const s=(Date.now()-t)/1000;if(s<90)return'เมื่อสักครู่';if(s<3600)return Math.round(s/60)+' นาทีที่แล้ว';if(s<86400)return Math.round(s/3600)+' ชม.ที่แล้ว';return Math.round(s/86400)+' วันที่แล้ว'}
 async function frAdd(code){FR.err='';code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){FR.err='รหัสเพื่อนมี 6 ตัว';frDraw();return}
  try{const d=await FB.db.collection('codes').doc(code).get();if(!d.exists)throw new Error('ไม่พบรหัสนี้');const uid=d.data().uid;if(uid===FB.uid)throw new Error('นี่คือรหัสของคุณเอง');const l=frList();if(!l.includes(uid)){l.push(uid);frSave(l)}frWatch();toast('เพิ่มเพื่อนแล้ว')}catch(e){FR.err=e.message;frDraw()}}
@@ -3212,6 +3224,14 @@ function frDraw(){const b=$('#onbody');if(!b)return;const l=frList();
   <h3 style="margin:14px 0 8px">เพื่อน ${l.length} คน</h3>${cards||'<p class="lbl">ยังไม่มีเพื่อน · ส่งรหัสของคุณให้เพื่อน หรือใส่รหัสเพื่อนด้านบน</p>'}`;
  if(!FR.code)myCode().then(()=>{const m=$('#frmy');if(m)m.textContent=FR.code}).catch(e=>{FR.err=e.message})}
 
+
+function frMiniHTML(){const l=frList();if(IN_CLAUDE)return'<p class="frm-empty">ใช้ได้ในแอปจากลิงก์ GitHub</p>';if(!l.length)return'<p class="frm-empty">ยังไม่มีเพื่อน · แตะ "จัดการ" เพื่อเพิ่มด้วยรหัส</p>';
+ return l.map(uid=>{const p=FR.data[uid];if(!p)return'';const on=!p.away&&Date.now()-p.ls<150000;return`<button class="frm" data-lpgo="friends"><span class="frdot ${on?'on':''}"></span><span class="frm-n">${esc(p.name||'?')}</span><span class="frm-s">${on?esc(p.page||'ออนไลน์'):ago(p.ls||0)} · วันนี้ ${(p.dxp|0)} XP</span></button>`}).join('')||'<p class="frm-empty">กำลังโหลด…</p>'}
+function frMiniUpdate(){document.querySelectorAll('.frmini').forEach(el=>el.innerHTML=frMiniHTML())}
+setInterval(frMiniUpdate,30000);
+setTimeout(()=>{frMiniUpdate();if(!IN_CLAUDE&&frList().length)fbInit().then(()=>{if(!FR.unsubs.length)frWatch()}).catch(()=>{})},2500);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-lpgo]');if(!g)return;ON.tab=g.dataset.lpgo;if($('#langpk')){ssSet('hskth.entered');closePicker()}if(location.hash==='#online')online();else location.hash='online'});
+(()=>{const nav=$('nav.tabs');if(!nav)return;const d=document.createElement('div');d.className='sbfr';d.innerHTML='<div class="lp-frh"><b>👥 เพื่อน</b><button class="lp-frall" data-lpgo="friends">›</button></div><div class="frmini"></div>';nav.appendChild(d)})();
 /* ---- settings panel ---- */
 function openUI(){let d=$('#uipanel');if(d){d.remove();return}d=document.createElement('div');d.id='uipanel';d.className='uip';sfx('open');
  d.innerHTML=`<div class="uip-box" role="dialog" aria-label="ตั้งค่าธีมและเสียง"><div class="row" style="justify-content:space-between"><h3 style="margin:0">⚙️ ตั้งค่า</h3><button class="btn" id="uix">✕</button></div>

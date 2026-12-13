@@ -82,7 +82,7 @@ main.wrap{padding-top:22px;padding-bottom:48px}
  <div class="wrap top">
   <div class="seal hz" aria-hidden="true">词</div>
   <div class="brand"><b>ศัพท์จีน HSK 1–6</b><span>เตรียมตัวฝึกงานที่จีน</span></div>
-  <button id="langTg" class="sctg" aria-label="เปลี่ยนภาษาที่เรียน" title="เปลี่ยนภาษา">🌐</button><button id="spTg" class="sctg" aria-label="เครื่องเล่น Spotify" title="Spotify" style="margin-left:6px" hidden>🟢</button><button id="muTg" class="sctg" aria-label="ปิดเพลง" title="ปิดเพลง" style="margin-left:6px">🔊</button><button id="uiTg" class="sctg" aria-label="ตั้งค่าธีมและเสียง" title="ธีม เสียง เพลง" style="margin-left:6px">⚙️</button><button id="scTg" class="sctg hz" data-noconv aria-label="สลับตัวย่อ/ตัวเต็ม" style="margin-left:6px">简</button>
+  <button id="langTg" class="sctg" aria-label="เปลี่ยนภาษาที่เรียน" title="เปลี่ยนภาษา">🌐</button><button id="spTg" class="sctg" aria-label="เครื่องเล่น Spotify" title="Spotify" style="margin-left:6px" hidden>🟢</button><button id="accTg" class="sctg" aria-label="บัญชี" title="บัญชี" style="margin-left:6px">👤</button><button id="muTg" class="sctg" aria-label="ปิดเพลง" title="ปิดเพลง" style="margin-left:6px">🔊</button><button id="uiTg" class="sctg" aria-label="ตั้งค่าธีมและเสียง" title="ธีม เสียง เพลง" style="margin-left:6px">⚙️</button><button id="scTg" class="sctg hz" data-noconv aria-label="สลับตัวย่อ/ตัวเต็ม" style="margin-left:6px">简</button>
   <nav class="tabs" aria-label="เมนูหลัก">
    <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>หน้าแรก</a>
    <a href="#words"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>คำศัพท์</a>
@@ -200,6 +200,7 @@ mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <style>
 /* write */
+.lp-acc{margin:4px 0 6px}.lp-accb{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.92);color:#7a1a14;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}.lp-accb.in{background:rgba(255,255,255,.16);color:inherit}
 .lbrow{display:grid;grid-template-columns:40px 1fr auto;gap:2px 8px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line)}.lbrow .lbl{grid-column:2/4}.lbrow.me{background:rgba(200,40,40,.08);border-radius:10px}.lbn{font-size:20px;text-align:center;grid-row:1/3}.lbname{font-weight:600}
 .oncode{font-size:56px;font-weight:800;letter-spacing:10px;margin:6px 0;color:var(--red)}
 .spin{width:34px;height:34px;margin:8px auto;border:4px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:spn 1s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
@@ -440,7 +441,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-23';
+const APP_VER='2026.12.13-24';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -2367,6 +2368,7 @@ function langPicker(first){
  <div class="lp-wrap">
   <div class="lp-top"><span class="lp-seal">言</span><span class="lp-greet">${greet}${S.name?' '+esc(S.name):''} 👋</span></div>
   <h1 class="lp-title">เลือกเส้นทาง<br><span>ภาษาของคุณ</span></h1>
+  <div id="lpacc" class="lp-acc"></div>
   <button class="lp-mu" id="lpmu" type="button">🔊 <b>เพลงเปิดอยู่</b> · แตะเพื่อปิด</button>
   <p class="lp-sub">4 ภาษา · 8,800+ คำ · แฟลชการ์ด · ตีบอส · ศูนย์สอบ · ความคืบหน้าแยกแต่ละภาษา</p>
   ${L&&!first?`<button class="lp-cta" data-lang="${cur}"><span class="lf">${L[1]}</span><span><small>เรียนต่อ</small><b>${esc(L[2])}</b></span><span class="lp-arrow">→</span></button>`:''}
@@ -2378,7 +2380,7 @@ function langPicker(first){
   <div class="lp-credit"><img src="creator.jpg" alt="ภาพผู้สร้างแอป" loading="lazy"><div class="lp-cr-txt"><span>สร้างโดย · Created by</span><b>TANTIKORN TANTIPIMONPHAN</b><small>Electrical-Mechanical-Manufacturing Engineering · Kasetsart University</small></div></div>
   ${first?'':'<button class="lp-close" id="langx">ปิด ✕</button>'}
  </div>`;
- document.body.appendChild(d);document.body.style.overflow='hidden';muSync();
+ document.body.appendChild(d);document.body.style.overflow='hidden';muSync();lpAccRender();
 }
 const ssGet=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},ssSet=k=>{try{sessionStorage.setItem(k,'1')}catch(e){}};
 function closePicker(){const d=$('#langpk');if(d)d.remove();document.body.style.overflow=''}
@@ -3056,6 +3058,14 @@ async function accClick(e){const t=e.target,g=t.closest('[data-go]');if(g){locat
    if(FB&&isReal(firebase.auth().currentUser)){ACC.sent={};await cloudPush(true)}toast('นำเข้าแล้ว กำลังเปิดใหม่…');setTimeout(()=>location.reload(),700)}catch(err){toast('นำเข้าไม่ได้: '+(err.message||err))}return}}
 document.addEventListener('change',async e=>{if(e.target.id!=='acfile')return;const f=e.target.files[0];if(!f)return;const t=await f.text();const i=$('#acin');if(i)i.value=t.trim();toast('อ่านไฟล์แล้ว กด "นำเข้า"')});
 
+
+function lpAccRender(){const el=$('#lpacc');if(!el)return;if(IN_CLAUDE){el.innerHTML=`<button class="lp-accb" data-lpacc>👤 บัญชี / ย้ายข้อมูลไปแอป GitHub</button>`;return}
+ el.innerHTML=`<button class="lp-accb" data-lpacc>👤 กำลังตรวจบัญชี…</button>`;
+ fbInit().then(()=>{const u=firebase.auth().currentUser,b=el.querySelector('[data-lpacc]');if(!b)return;
+  b.innerHTML=isReal(u)?`✅ เข้าสู่ระบบแล้ว · <b>${esc(u.email||u.displayName||'บัญชี')}</b>`:`👤 <b>เข้าสู่ระบบ / สมัคร</b> · เก็บความคืบหน้าในบัญชี ใช้ได้ทุกเครื่อง`;b.classList.toggle('in',isReal(u));
+  const h=$('#accTg');if(h)h.textContent=isReal(u)?'✅':'👤'}).catch(()=>{const b=el.querySelector('[data-lpacc]');if(b)b.innerHTML='👤 เข้าสู่ระบบ (ต้องต่อเน็ต)'})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-lpacc]')){ssSet('hskth.entered');closePicker();location.hash='account';return}if(e.target.closest('#accTg'))location.hash='account'});
+setTimeout(()=>{if(IN_CLAUDE)return;fbInit().then(()=>{const h=$('#accTg');if(h)h.textContent=isReal(firebase.auth().currentUser)?'✅':'👤'}).catch(()=>{})},2500);
 /* ---- settings panel ---- */
 function openUI(){let d=$('#uipanel');if(d){d.remove();return}d=document.createElement('div');d.id='uipanel';d.className='uip';sfx('open');
  d.innerHTML=`<div class="uip-box" role="dialog" aria-label="ตั้งค่าธีมและเสียง"><div class="row" style="justify-content:space-between"><h3 style="margin:0">⚙️ ตั้งค่า</h3><button class="btn" id="uix">✕</button></div>

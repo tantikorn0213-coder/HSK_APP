@@ -279,6 +279,10 @@ mark{background:none;color:var(--red);text-decoration:underline}
 .accb{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}.accb[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}#pacc{width:40px;height:36px;border:0;background:none}
 @media(max-width:560px){.pst2{grid-template-columns:1fr 1fr}.phtop{flex-direction:column;align-items:flex-start}}
 .c3map{position:absolute;inset:0}.mt3h .btn{background:#fff;color:#111}.mt3d .mt3hint{background:rgba(0,0,0,.45);color:#fff;width:max-content;max-width:90%;margin:0 auto;padding:4px 12px;border-radius:999px;pointer-events:none}.mt3d .mpload{pointer-events:none}.mt3d.night .c3map{filter:brightness(.75) saturate(1.2)}.mt3d .maplibregl-ctrl-attrib{font-size:10px}
+.wrep{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px}.wrc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;color:var(--ink)}
+.wrh{display:flex;align-items:center;gap:8px}.wrs{font-size:20px;padding:2px 10px;border-radius:10px}.wrs.ok{background:#e3f6e8;color:#1b7a3a}.wrs.in{background:#fff4d6;color:#8a6100}.wrs.no{background:#fde4e1;color:#b3261e}
+.wrcv{display:block;margin:8px auto;border-radius:10px;border:1px solid var(--line);width:150px;height:150px}.wrg{font-size:13px;margin:4px 0;padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.wri{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5}.wri .sv2{color:#c62828}.wri .sv1{color:#9a6a00}.wri .sv0{opacity:.75}.wrok{margin:6px 0 0;color:#1b7a3a;font-size:13px}
 #intro{position:fixed;inset:0;z-index:400;background:#000;overflow:hidden;font-family:inherit;color:#fff;cursor:pointer}
 #intro.wait .inshk *,#intro.wait .inflash{animation-play-state:paused!important}#intro.wait .inskip{display:none}
 #intro .intap{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(60% 60% at 50% 50%,#1a1f3a,#000)}
@@ -710,7 +714,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-51';
+const APP_VER='2026.12.13-52';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -1462,14 +1466,6 @@ async function scoreChar(ch,pad){
  const diff=Math.abs(pad.strokes.length-d.strokes.length),pen=Math.max(.6,1-.06*diff);
  return {s:Math.round(Math.min(100,F*108)*pen),n:d.strokes.length,u:pad.strokes.length};
 }
-async function checkFree(){
- if(!WD.pads.some(p=>p.strokes.length)){toast('เขียนก่อนแล้วค่อยกดตรวจ');return}
- const rs=await Promise.all(WD.chars.map((ch,i)=>scoreChar(ch,WD.pads[i])));
- const avg=Math.round(rs.reduce((a,b)=>a+b.s,0)/rs.length);logWrite(avg,'free');recordResult(avg>=60);
- $('#wfb').innerHTML=`<div class="fb ${avg>=80?'ok':avg>=60?'in':'no'}"><b style="font-size:20px">ความเหมือนกับตัวต้นแบบ ${avg}/100</b>
- <div class="row" style="margin-top:6px">${WD.chars.map((ch,i)=>`<span class="wchip"><span class="hz" style="font-size:22px">${esc(ch)}</span> ${rs[i].s}${rs[i].u!==rs[i].n?` <span class="lbl">ขีด ${rs[i].u}/${rs[i].n}</span>`:''}</span>`).join('')}</div>
- <div class="lbl" style="margin-top:6px">คะแนนคำนวณจากรูปทรงเทียบเส้นกลางของตัวต้นแบบและจำนวนขีด (ไม่ได้ตรวจลำดับขีด)${sampleFn?' · กด "ให้ AI ตรวจลายมือ" เพื่อรับคำแนะนำละเอียด':''}</div></div>`;
-}
 function writingImage(){
  const s=WD.size,n=WD.chars.length,pad=12,c=document.createElement('canvas');c.width=n*(s+pad)+pad;c.height=s+pad*2;const x=c.getContext('2d');
  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.lineCap=x.lineJoin='round';x.strokeStyle='#111';
@@ -1498,6 +1494,82 @@ async function aiCheck(){
  }finally{const b=$('#wai');if(b){b.disabled=false;b.textContent='ให้ AI ตรวจลายมือ'}}
 }
 
+/* ===== detailed handwriting check: stroke-by-stroke + Google handwriting recognition ===== */
+const W_N=14,W_S=128;
+function rsmp(st,n){n=n||W_N;if(st.length<2)return Array(n).fill(st[0]||[0,0]);const L=[0];for(let i=1;i<st.length;i++)L.push(L[i-1]+Math.hypot(st[i][0]-st[i-1][0],st[i][1]-st[i-1][1]));const T=L[L.length-1]||1,o=[];let j=0;
+ for(let k=0;k<n;k++){const t=T*k/(n-1);while(j<L.length-2&&L[j+1]<t)j++;const a=st[j],b=st[j+1],u=(t-L[j])/Math.max(1e-6,L[j+1]-L[j]);o.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u])}return o}
+const sLen=st=>{let s=0;for(let i=1;i<st.length;i++)s+=Math.hypot(st[i][0]-st[i-1][0],st[i][1]-st[i-1][1]);return s};
+const sCen=st=>{let x=0,y=0;st.forEach(p=>{x+=p[0];y+=p[1]});return[x/st.length,y/st.length]};
+const mDist=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=Math.hypot(a[i][0]-b[i][0],a[i][1]-b[i][1]);return s/a.length};
+function sType(st){const a=st[0],b=st[st.length-1],dx=b[0]-a[0],dy=b[1]-a[1],L=sLen(st),ch=Math.hypot(dx,dy);
+ if(L<W_S*.13)return['点','จุด'];if(ch<L*.8)return['折','ขีดหักมุม'];const an=Math.atan2(dy,dx)*180/Math.PI;
+ if(an>-25&&an<25)return['横','ขีดนอน'];if(an>=65&&an<=115)return['竖','ขีดตั้ง'];if(an>115&&an<=180)return['撇','ขีดตวัดซ้าย'];if(an>25&&an<65)return['捺','ขีดตวัดขวา'];if(an<=-25&&an>-90)return['提','ขีดเชิดขึ้น'];return['撇','ขีดตวัดซ้าย']}
+function dirTxt(st){const a=st[0],b=st[st.length-1],dx=b[0]-a[0],dy=b[1]-a[1];const h=Math.abs(dx)>W_S*.08?(dx>0?'ซ้ายไปขวา':'ขวาไปซ้าย'):'',v=Math.abs(dy)>W_S*.08?(dy>0?'บนลงล่าง':'ล่างขึ้นบน'):'';return h&&v?`${v} เฉียง${dx>0?'ไปทางขวา':'ไปทางซ้าย'}`:(h||v||'ตามแนวขีด')}
+function hwGoogle(strokes,w,h){const ink=strokes.map(st=>[st.map(p=>Math.round(p[0])),st.map(p=>Math.round(p[1])),st.map((_,i)=>i*16)]);
+ const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),3500);
+ return fetch('https://inputtools.google.com/request?ime=handwriting&app=mobilesearch&cs=1&oe=UTF-8',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({options:'enable_pre_space',requests:[{writing_guide:{writing_area_width:w,writing_area_height:h},ink,language:'zh_CN',max_num_results:8}]})}).then(r=>r.json()).then(j=>{clearTimeout(tm);return j&&j[0]==='SUCCESS'?(j[1][0][1]||[]):null}).catch(()=>null)}
+async function wAnalyze(ch,pad,opt){opt=opt||{};const m=await hwChunk(ch),d=m[ch];if(!d||!pad.strokes.length)return{s:0,issues:[{sev:2,t:pad.strokes.length?'ไม่มีข้อมูลตัวต้นแบบของตัวนี้':'ยังไม่ได้เขียนช่องนี้'}],n:d?d.strokes.length:0,u:pad.strokes.length};
+ let raw;if(opt.paper){const b0=bboxOf(pad.strokes),sz=Math.max(b0[2]-b0[0],b0[3]-b0[1],1),k0=W_S*.8/sz,ox=(W_S-(b0[2]-b0[0])*k0)/2,oy=(W_S-(b0[3]-b0[1])*k0)/2;raw=pad.strokes.filter(s=>s.length).map(st=>st.map(p=>[(p[0]-b0[0])*k0+ox,(p[1]-b0[1])*k0+oy]))}else{const sc=W_S/WD.size;raw=pad.strokes.filter(s=>s.length).map(st=>st.map(p=>[p[0]*sc,p[1]*sc]))}
+ const ref=d.medians.map(md=>md.map(([x,y])=>[x*W_S/1024,(900-y)*W_S/1024]));const rb=bboxOf(ref),ub=bboxOf(raw);
+ const sx=(rb[2]-rb[0])/Math.max(1,ub[2]-ub[0]),sy=(rb[3]-rb[1])/Math.max(1,ub[3]-ub[1]);const kx=Math.min(Math.max(sx,sy*.6),sy*1.6),ky=Math.min(Math.max(sy,sx*.6),sx*1.6);
+ const tf=p=>[rb[0]+(p[0]-ub[0])*kx,rb[1]+(p[1]-ub[1])*ky];const user=raw.map(st=>st.map(tf));
+ const U=user.map(s=>rsmp(s)),R=ref.map(s=>rsmp(s));const issues=[],bad=new Set(),num=i=>`ขีดที่ ${i+1}`;
+ // overall layout (raw, inside box)
+ const bw=(ub[2]-ub[0])/W_S,bh=(ub[3]-ub[1])/W_S,cx=(ub[0]+ub[2])/2/W_S,cy=(ub[1]+ub[3])/2/W_S,rw=(rb[2]-rb[0]),rh=(rb[3]-rb[1]);
+ if(!opt.paper&&Math.max(bw,bh)<.45)issues.push({sev:1,t:'เขียนเล็กไป ลองเขียนให้เต็มช่องประมาณ 70–85% จะฝึกสัดส่วนได้ดีกว่า'});
+ if(!opt.paper&&(Math.abs(cx-.5)>.15||Math.abs(cy-.5)>.15))issues.push({sev:0,t:`ตัวอักษรเยื้อง${cy-.5>.15?'ลงล่าง':cy-.5<-.15?'ขึ้นบน':''}${cx-.5>.15?'ไปทางขวา':cx-.5<-.15?'ไปทางซ้าย':''} ลองวางให้อยู่กลางช่อง`});
+ const ar=(bw/Math.max(.01,bh))/(rw/Math.max(1,rh));if(ar<.75)issues.push({sev:1,t:'ตัวผอมสูงเกินไป ตัวต้นแบบกว้างกว่านี้ ลองขยายขีดนอนให้ยาวขึ้น'});else if(ar>1.33)issues.push({sev:1,t:'ตัวแบนกว้างเกินไป ลองเขียนให้สูงขึ้น ขีดตั้งยาวขึ้น'});
+ // stroke matching
+ const nU=U.length,nR=R.length,cost=[];for(let i=0;i<nU;i++){cost[i]=[];for(let j=0;j<nR;j++){const f=mDist(U[i],R[j]),b=mDist(U[i],R[j].slice().reverse());cost[i][j]={c:Math.min(f,b*1.15),rev:b*1.15<f*.8&&b<W_S*.2}}}
+ const pairs=[];for(let i=0;i<nU;i++)for(let j=0;j<nR;j++)pairs.push([cost[i][j].c,i,j]);pairs.sort((a,b)=>a[0]-b[0]);const mu={},mr={};
+ for(const [c,i,j] of pairs){if(mu[i]!=null||mr[j]!=null||c>W_S*.3)continue;mu[i]=j;mr[j]=i}
+ if(nU<nR)issues.push({sev:2,t:`ขีดขาดไป ${nR-nU} ขีด (ต้นแบบมี ${nR} ขีด คุณเขียน ${nU} ขีด)`});else if(nU>nR)issues.push({sev:2,t:`ขีดเกินมา ${nU-nR} ขีด (ต้นแบบมี ${nR} ขีด) อาจเขียนขีดเดียวแยกเป็น 2 ขีด`});
+ {const miss=[];for(let j=0;j<nR;j++)if(mr[j]==null)miss.push(j);if(miss.length>3)issues.push({sev:2,t:`ขีดที่ยังไม่ตรง/ยังไม่ได้เขียน: ${miss.map(j=>`#${j+1} ${sType(ref[j])[0]}`).join(' ')} — กด "ดูวิธีเขียนที่ถูก" แล้วเขียนตามทีละขีด`});else miss.forEach(j=>{const [zh,th]=sType(ref[j]);issues.push({sev:2,t:`ไม่พบ ${th} (${zh}) ที่ควรเป็นขีดที่ ${j+1} ของตัวต้นแบบ`,ref:j})})}
+ for(let i=0;i<nU;i++)if(mu[i]==null){bad.add(i);issues.push({sev:2,t:`${num(i)} ไม่ตรงกับขีดไหนในตัวต้นแบบ`})}
+ // order
+ const ord=[];for(let i=0;i<nU;i++)if(mu[i]!=null)ord.push([i,mu[i]]);let wrong=[];for(let k=0;k<ord.length;k++){const exp=ord.map(o=>o[1]).sort((a,b)=>a-b)[k];if(ord[k][1]!==exp)wrong.push(ord[k])}
+ if(wrong.length){issues.push({sev:2,t:`ลำดับขีดผิด: ${wrong.slice(0,4).map(([i,j])=>`ขีดที่คุณเขียนเป็นอันดับ ${i+1} (${sType(ref[j])[1]}) ควรเป็นอันดับ ${j+1}`).join(' · ')}`});wrong.forEach(([i])=>bad.add(i))}
+ // per stroke
+ for(let i=0;i<nU;i++){const j=mu[i];if(j==null)continue;const [zh,th]=sType(ref[j]),tag=`${num(i)} ${th} (${zh})`,us=user[i],rs=ref[j];const tips=[];
+  if(cost[i][j].rev&&sLen(rs)>W_S*.12){tips.push(`เขียนกลับทิศ ควรลากจาก${dirTxt(rs)}`);bad.add(i)}
+  const lr=sLen(us)/Math.max(1,sLen(rs));if(lr<.68&&sLen(rs)>W_S*.15)tips.push(`สั้นไปประมาณ ${Math.round((1-lr)*100)}%`);else if(lr>1.45)tips.push(`ยาวเกินไปประมาณ ${Math.round((lr-1)*100)}%`);
+  const uc=sCen(us),rc=sCen(rs),ddx=uc[0]-rc[0],ddy=uc[1]-rc[1];if(Math.hypot(ddx,ddy)>W_S*.11)tips.push(`ตำแหน่งเยื้อง ควรอยู่${Math.abs(ddy)>Math.abs(ddx)?(ddy>0?'สูงขึ้น':'ต่ำลง'):(ddx>0?'ไปทางซ้าย':'ไปทางขวา')}อีกหน่อย`);
+  if(zh!=='折'&&zh!=='点'){const a1=Math.atan2(us[us.length-1][1]-us[0][1],us[us.length-1][0]-us[0][0]),a2=Math.atan2(rs[rs.length-1][1]-rs[0][1],rs[rs.length-1][0]-rs[0][0]);let da=Math.abs(a1-a2)*180/Math.PI;if(cost[i][j].rev)da=Math.abs(180-da);if(da>180)da=360-da;
+   if(da>24&&da<156)tips.push(`มุมเอียงต่างจากต้นแบบประมาณ ${Math.round(da)}°${zh==='横'?' ขีดนอนควรเกือบตรง เชิดขึ้นเล็กน้อย':zh==='竖'?' ขีดตั้งควรตั้งตรง':''}`)}
+  if(zh==='折'&&sLen(us)>0){const c=sLen(us),chd=Math.hypot(us[us.length-1][0]-us[0][0],us[us.length-1][1]-us[0][1]);if(chd>c*.92)tips.push('ควรมีมุมหัก ลากแล้วหักเปลี่ยนทิศในขีดเดียว ไม่ต้องยกปากกา')}
+  if(tips.length){issues.push({sev:tips.some(t=>/กลับทิศ/.test(t))?2:1,t:`${tag}: ${tips.join(' · ')}`,u:i});if(tips.length>1||/กลับทิศ/.test(tips[0]))bad.add(i)}}
+ // shape score (old)
+ const base=opt.paper?(opt.base|0):(await scoreChar(ch,pad)).s;const pen=issues.reduce((a,x)=>a+(x.sev===2?7:x.sev===1?3:1),0);const s=Math.max(0,Math.min(100,Math.round(base-pen*.6)));
+ return{s,base,issues,bad,user,ref,n:nR,u:nU,mu}}
+function wDrawCmp(cv,A){const g=cv.getContext('2d'),S=cv.width,k=S/W_S;g.clearRect(0,0,S,S);g.fillStyle='#fffdf8';g.fillRect(0,0,S,S);g.strokeStyle='#f0d4cf';g.setLineDash([4,4]);g.beginPath();g.moveTo(S/2,0);g.lineTo(S/2,S);g.moveTo(0,S/2);g.lineTo(S,S/2);g.stroke();g.setLineDash([]);
+ g.lineCap=g.lineJoin='round';g.strokeStyle='rgba(60,90,200,.18)';g.lineWidth=11;A.ref.forEach(st=>{g.beginPath();st.forEach((p,i)=>i?g.lineTo(p[0]*k,p[1]*k):g.moveTo(p[0]*k,p[1]*k));g.stroke()});
+ A.user.forEach((st,i)=>{g.strokeStyle=A.bad.has(i)?'#e53935':'#222';g.lineWidth=3.2;g.beginPath();st.forEach((p,q)=>q?g.lineTo(p[0]*k,p[1]*k):g.moveTo(p[0]*k,p[1]*k));g.stroke();
+  const p=st[0];g.fillStyle=A.bad.has(i)?'#e53935':'#1e6ad6';g.beginPath();g.arc(p[0]*k,p[1]*k,7,0,7);g.fill();g.fillStyle='#fff';g.font='bold 9px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,p[0]*k,p[1]*k+.5)})}
+function wApplyG(rs,gs,chars){
+ rs.forEach((A,i)=>{const g=gs[i],ch=(chars||WD.chars)[i];A.g=g;if(!g)return;const k=g.indexOf(ch);
+  if(k===0){A.s=Math.min(100,A.s+6);A.gread=`✅ AI อ่านลายมือออกเป็น <span class="hz">${esc(ch)}</span> ถูกต้อง`}
+  else if(k>0&&k<4){A.s=Math.max(0,A.s-5);A.gread=`⚠️ AI อ่านเป็น <span class="hz">${esc(g[0])}</span> ก่อน แล้วจึงเดาว่าเป็น <span class="hz">${esc(ch)}</span> แปลว่ายังคล้าย ${g.slice(0,k).map(x=>`<span class="hz">${esc(x)}</span>`).join(' ')} อยู่`;A.issues.unshift({sev:1,t:`ลายมือยังคล้ายตัว ${g.slice(0,k).join(' ')} ลองดูจุดที่ต่างกันให้ชัดขึ้น`})}
+  else{A.s=Math.max(0,Math.min(A.s,55));A.gread=`❌ AI อ่านลายมือนี้เป็น <span class="hz">${esc(g[0]||'?')}</span> ไม่ใช่ <span class="hz">${esc(ch)}</span>`;A.issues.unshift({sev:2,t:`คนอ่านอาจเข้าใจผิดเป็นตัว ${g.slice(0,3).join(' / ')}`})}});
+}
+function wRepHTML(rs,chars){chars=chars||WD.chars;return `<div class="wrep">${rs.map((A,i)=>`<div class="wrc"><div class="wrh"><span class="hz" style="font-size:26px">${esc(chars[i])}</span><b class="wrs ${A.s>=80?'ok':A.s>=60?'in':'no'}">${A.s}</b><span class="lbl">ขีด ${A.u}/${A.n}</span></div>
+   <canvas class="wrcv" width="150" height="150" data-wrc="${i}"></canvas>
+   ${A.gread?`<div class="wrg">${A.gread}</div>`:''}
+   ${A.issues.length?`<ul class="wri">${A.issues.sort((a,b)=>b.sev-a.sev).slice(0,8).map(x=>`<li class="sv${x.sev}">${esc(x.t)}</li>`).join('')}</ul>`:'<p class="wrok">✨ ทุกขีดตรงตำแหน่ง ทิศทาง และลำดับ</p>'}</div>`).join('')}</div>`}
+function wRepDraw(rs){rs.forEach((A,i)=>{const c=document.querySelector(`[data-wrc="${i}"]`);if(c&&A.user)wDrawCmp(c,A)})}
+async function checkFree(){
+ if(!WD.pads.some(p=>p.strokes.length)){toast('เขียนก่อนแล้วค่อยกดตรวจ');return}
+ $('#wfb').innerHTML='<div class="fb in">🔎 กำลังตรวจทีละขีด…</div>';
+ const [rs,gs]=await Promise.all([Promise.all(WD.chars.map((ch,i)=>wAnalyze(ch,WD.pads[i]))),Promise.all(WD.pads.map(p=>p.strokes.length?hwGoogle(p.strokes,WD.size,WD.size):null))]);
+ wApplyG(rs,gs);
+ const avg=Math.round(rs.reduce((a,b)=>a+b.s,0)/rs.length);logWrite(avg,'free');recordResult(avg>=60);const gOK=gs.some(Boolean);
+ const praise=avg>=90?'เยี่ยมมาก！写得很漂亮！':avg>=75?'ดีแล้ว เก็บรายละเอียดอีกนิด':avg>=60?'พอใช้ ดูคำแนะนำด้านล่างแล้วลองใหม่':'ยังต่างจากต้นแบบมาก ลองดูวิธีเขียนทีละขีดก่อน';
+ $('#wfb').innerHTML=`<div class="fb ${avg>=80?'ok':avg>=60?'in':'no'}"><b style="font-size:20px">คะแนนลายมือ ${avg}/100</b> <span>${praise}</span>
+  ${wRepHTML(rs)}
+  <div class="lbl" style="margin-top:8px">ภาพ: สีฟ้าจาง = ตัวต้นแบบ · เส้นดำ = ที่คุณเขียน · <b style="color:#e53935">สีแดง</b> = ขีดที่มีปัญหา · ตัวเลข = ลำดับที่คุณเขียน${gOK?' · ตรวจการอ่านด้วย Google Handwriting':' · (ตอนนี้ใช้ Google อ่านลายมือไม่ได้ ตรวจแบบในเครื่องอย่างเดียว)'}</div>
+  <div class="row" style="margin-top:8px;gap:6px"><button class="btn" id="wanim">▶️ ดูวิธีเขียนที่ถูก</button>${sampleFn?'<button class="btn" id="wai2">🤖 ให้ AI วิจารณ์เพิ่ม</button>':''}</div></div>`;
+ wRepDraw(rs)}
+document.addEventListener('click',e=>{if(e.target.id==='wanim')showAnim();if(e.target.id==='wai2')aiCheck()});
 /* ---- blank paper mode ---- */
 function palmBlock(e){const m=S.wset.palm||'auto';
  if(e.pointerType==='pen'){if(!S.wset.penSeen){S.wset.penSeen=true;save();toast('ตรวจพบปากกา: ต่อจากนี้จะไม่รับการแตะด้วยมือ/นิ้วบนกระดาษ')}return false}
@@ -1584,7 +1656,9 @@ async function checkPaper(useAI){
  const pad=WD.paper;if(!pad||!pad.strokes.length){toast('เขียนก่อนแล้วค่อยกดตรวจ');return}
  const n=WD.chars.length,groups=segmentPaper(pad.strokes,n);
  const loc=await Promise.all(WD.chars.map((ch,i)=>scoreStrokes(ch,groups[i])));
- let items=WD.chars.map((ch,i)=>({ch,score:loc[i].s,ok:loc[i].s>=60,img:thumb(groups[i],36)}));
+ const [dets,gp]=await Promise.all([Promise.all(WD.chars.map((ch,i)=>groups[i]&&groups[i].length?wAnalyze(ch,{strokes:groups[i]},{paper:true,base:loc[i].s}):Promise.resolve({s:0,issues:[{sev:2,t:'ไม่พบลายมือของตัวนี้'}],n:0,u:0}))),Promise.all(WD.chars.map((ch,i)=>groups[i]&&groups[i].length?hwGoogle(groups[i],pad.W,pad.H):null))]);
+ wApplyG(dets,gp);WD.pdets=dets;
+ let items=WD.chars.map((ch,i)=>({ch,score:dets[i].s,ok:dets[i].s>=60&&!(gp[i]&&gp[i][0]!==ch&&gp[i].indexOf(ch)<0),seen:gp[i]?gp[i][0]:'',img:thumb(groups[i],36)}));
  let res={items,score:Math.round(loc.reduce((a,b)=>a+b.s,0)/n)};
  if(sampleFn&&useAI){
   const btn=$('#pcheck');btn.disabled=true;btn.textContent='AI กำลังอ่านลายมือ…';
@@ -1603,7 +1677,7 @@ async function checkPaper(useAI){
  }
  logWrite(res.score,'paper');recordResult(res.items.every(i=>i.ok));
  recordChars(WD.chars,res.items.map(i=>i.ok),loc.map(l=>l.u<l.n?'miss':l.u>l.n?'extra':'shape'));try{galSave(WD.cur.text,pad,res.score)}catch(e){}renderWPanels();
- revealPaper(res);afterReveal(res.items.filter(i=>!i.ok).map(i=>i.ch));
+ revealPaper(res);try{const f=$('#wfb .fb');if(f&&WD.pdets){f.insertAdjacentHTML('beforeend',`<h4 style="margin:12px 0 0">🔎 วิเคราะห์ทีละขีด</h4>${wRepHTML(WD.pdets)}<div class="lbl" style="margin-top:6px">สีฟ้าจาง = ตัวต้นแบบ · <b style="color:#e53935">สีแดง</b> = ขีดที่มีปัญหา · ตัวเลข = ลำดับที่คุณเขียน</div>`);wRepDraw(WD.pdets)}}catch(e){}afterReveal(res.items.filter(i=>!i.ok).map(i=>i.ch));
 }
 
 /* ---- my words, wrong list, daily mission ---- */

@@ -82,7 +82,7 @@ main.wrap{padding-top:22px;padding-bottom:48px}
  <div class="wrap top">
   <div class="seal hz" aria-hidden="true">词</div>
   <div class="brand"><b>ศัพท์จีน HSK 1–6</b><span>เตรียมตัวฝึกงานที่จีน</span></div>
-  <button id="langTg" class="sctg" aria-label="เปลี่ยนภาษาที่เรียน" title="เปลี่ยนภาษา">🌐</button><button id="spTg" class="sctg" aria-label="เครื่องเล่น Spotify" title="Spotify" style="margin-left:6px" hidden>🟢</button><button id="cmTg" class="sctg" data-comm aria-label="ชุมชน" title="ชุมชน" style="margin-left:6px">💬</button><button id="arTg" class="sctg" aria-label="ศูนย์เกม" title="ศูนย์เกม" style="margin-left:6px;position:relative">🎮<i class="nbadge" data-badge hidden></i></button><button id="accTg" class="sctg" aria-label="บัญชี" title="บัญชี" style="margin-left:6px">👤</button><button id="muTg" class="sctg" aria-label="ปิดเพลง" title="ปิดเพลง" style="margin-left:6px">🔊</button><button id="uiTg" class="sctg" aria-label="ตั้งค่าธีมและเสียง" title="ธีม เสียง เพลง" style="margin-left:6px">⚙️</button><button id="scTg" class="sctg hz" data-noconv aria-label="สลับตัวย่อ/ตัวเต็ม" style="margin-left:6px">简</button>
+  <button id="langTg" class="sctg" aria-label="เปลี่ยนภาษาที่เรียน" title="เปลี่ยนภาษา">🌐</button><button id="spTg" class="sctg" aria-label="เครื่องเล่น Spotify" title="Spotify" style="margin-left:6px" hidden>🟢</button><button id="chTg" class="sctg" data-chopen aria-label="ข้อความ" title="ข้อความ" style="margin-left:6px;position:relative">✉️<i class="nbadge" data-chbadge hidden></i></button><button id="cmTg" class="sctg" data-comm aria-label="ชุมชน" title="ชุมชน" style="margin-left:6px">💬</button><button id="arTg" class="sctg" aria-label="ศูนย์เกม" title="ศูนย์เกม" style="margin-left:6px;position:relative">🎮<i class="nbadge" data-badge hidden></i></button><button id="accTg" class="sctg" aria-label="บัญชี" title="บัญชี" style="margin-left:6px">👤</button><button id="muTg" class="sctg" aria-label="ปิดเพลง" title="ปิดเพลง" style="margin-left:6px">🔊</button><button id="uiTg" class="sctg" aria-label="ตั้งค่าธีมและเสียง" title="ธีม เสียง เพลง" style="margin-left:6px">⚙️</button><button id="scTg" class="sctg hz" data-noconv aria-label="สลับตัวย่อ/ตัวเต็ม" style="margin-left:6px">简</button>
   <nav class="tabs" aria-label="เมนูหลัก">
    <span class="navsec learn">เรียน</span>
    <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>หน้าแรก</a>
@@ -95,6 +95,7 @@ main.wrap{padding-top:22px;padding-bottom:48px}
    <a href="#read"><svg viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg>อ่าน</a>
    <span class="navsec soc">เพื่อน & ชุมชน</span>
    <a href="#online" class="soc" data-arena><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15 11h.01M18 13.5h.01"/></svg>ศูนย์เกม</a>
+   <a href="#messages" class="soc" data-chopen style="position:relative"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H8l-5 4z"/><path d="M7 9h10M7 13h6"/></svg>ข้อความ<i class="nbadge inl" data-chbadge hidden></i></a>
    <a href="#community" class="soc" data-comm><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg>ชุมชน</a>
   </nav>
  </div>
@@ -204,6 +205,35 @@ mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <style>
 /* write */
+.lp-play{grid-template-columns:repeat(5,1fr)}.lp-quiz.q5{background:linear-gradient(135deg,#11998e,#38ef7d)}
+header #chTg{display:inline-grid}@media(min-width:700px){header #chTg{display:none}}
+.strow{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.stc{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:var(--ink);cursor:pointer;width:74px;position:relative}.stc span:last-child{font-size:12px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stc .ring{padding:3px;border-radius:50%;background:conic-gradient(#f9a825,#e53935,#8e24aa,#f9a825)}.stc.seen .ring{background:var(--line)}.stc.add i{position:absolute;top:44px;left:48px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;display:grid;place-items:center;border:2px solid var(--bg)}
+.stov{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}.stov.dark{background:#000}
+.stbox{background:var(--card);border-radius:20px;padding:14px;width:min(440px,100%)}.stcanvas{position:relative;aspect-ratio:9/14;max-height:56vh;border-radius:16px;display:grid;place-items:center;overflow:hidden;margin:0 auto}
+.stcanvas textarea{width:86%;background:transparent;border:0;color:#fff;font-size:24px;font-weight:700;text-align:center;resize:none;text-shadow:0 2px 8px rgba(0,0,0,.5);min-height:120px}.stcanvas textarea::placeholder{color:rgba(255,255,255,.75)}
+.stplay{position:relative;width:min(460px,100vw);height:min(100vh,820px);background:#111;display:grid;place-items:center;overflow:hidden;border-radius:14px}.stplay img{max-width:100%;max-height:100%;object-fit:contain}
+.stbars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:3}.stbars i{flex:1;height:3px;background:rgba(255,255,255,.35);border-radius:3px;overflow:hidden}.stbars b{display:block;height:100%;background:#fff}
+.sthd{position:absolute;top:20px;left:10px;right:10px;display:flex;align-items:center;gap:8px;color:#fff;z-index:4}.sthd .btn{background:rgba(0,0,0,.35);color:#fff;border:0}
+.sttxt{position:absolute;left:8%;right:8%;top:40%;color:#fff;font-size:26px;font-weight:700;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.6);white-space:pre-wrap}.sttxt.on{top:auto;bottom:120px;font-size:20px;background:rgba(0,0,0,.4);padding:8px 12px;border-radius:12px}
+.stnav{position:absolute;top:70px;bottom:0;width:40%;background:none;border:0;z-index:2;cursor:pointer}.stnav.l{left:0}.stnav.r{right:0}
+.chatov{padding:0}.chwrap{display:grid;grid-template-columns:300px 1fr;height:100vh;height:100dvh;max-width:1200px;margin:0 auto;background:var(--card);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.chside{border-right:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column}.chsh{display:flex;justify-content:space-between;align-items:center;padding:14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.chrow{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);padding:10px 14px;text-align:left;cursor:pointer}.chrow.on,.chrow:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}.chav{position:relative}.chav .frdot{position:absolute;right:0;bottom:2px;border:2px solid var(--card);width:12px;height:12px}
+.chrt{flex:1;min-width:0;display:flex;flex-direction:column}.chrt small{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chmain{display:flex;flex-direction:column;min-height:0;height:100vh;height:100dvh}.chempty{margin:auto;color:var(--mute)}.chhd{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}.chback{display:none}
+.chmsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}.chm{max-width:76%;align-self:flex-start;display:flex;flex-direction:column}.chm.me{align-self:flex-end;align-items:flex-end}
+.chb{background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:16px 16px 16px 4px;white-space:pre-wrap;word-break:break-word}.chm.me .chb{background:var(--red);color:#fff;border-color:var(--red);border-radius:16px 16px 4px 16px}.chm small{font-size:11px;color:var(--mute);margin:2px 4px}
+.chday{align-self:center;font-size:12px;color:var(--mute);margin:8px 0}.chin{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.chin input{flex:1}
+@media(max-width:760px){.chwrap{grid-template-columns:1fr}.chatov .chmain{display:none}.chatov.inroom .chmain{display:flex}.chatov.inroom .chside{display:none}.chback{display:inline-flex}}
+.callring{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:200;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 40px rgba(0,0,0,.3);animation:ptpop .3s;width:min(460px,94vw)}.callring>div{flex:1}
+.callyes{background:#2e7d32;color:#fff;border:0}.callno{background:#c62828;color:#fff;border:0}
+.callov{position:fixed;inset:0;z-index:190;background:#0d0d12;color:#fff;display:grid;place-items:center}.callov #cvr{width:100%;height:100%;object-fit:contain;background:#000}.callov.novid #cvr{opacity:0}.cvavatar{position:absolute;display:none}.callov.novid .cvavatar{display:block}
+.callov #cvl{position:absolute;right:16px;top:70px;width:min(28vw,200px);border-radius:14px;border:2px solid rgba(255,255,255,.4);background:#222;transform:scaleX(-1)}
+.cvtop{position:absolute;top:0;left:0;right:0;display:flex;gap:10px;align-items:center;padding:16px;background:linear-gradient(#000a,transparent)}.cvtop span{opacity:.8;flex:1}.cvtop .btn{background:rgba(255,255,255,.15);color:#fff;border:0}
+.cvbar{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:14px}.cvb{min-width:62px;height:62px;border-radius:99px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:24px;cursor:pointer;padding:0 16px}.cvb.off{background:#fff;color:#000}.cvb.end{background:#e53935;transform:rotate(135deg)}
+.callov.mini{inset:auto 16px 90px auto;width:220px;height:300px;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}.callov.mini .cvb{min-width:40px;height:40px;font-size:16px;padding:0 8px}.callov.mini .cvbar{gap:6px;bottom:10px}.callov.mini #cvl{width:70px;top:50px;right:8px}
+@media(max-width:700px){.lp-play{grid-template-columns:1fr 1fr}}
 .lbname{display:flex;align-items:center;gap:10px}.lbav .pav{border-width:1px}.lbrow .lbl{padding-left:48px}
 .lp-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}.lp-tools .lp-acc,.lp-tools .lp-mu{margin:0}
 .lp-sec{margin:26px 0 4px;font-size:20px;color:#fff;opacity:.95}.lp-sec+.lp-sub{margin-top:0}
@@ -534,7 +564,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-37';
+const APP_VER='2026.12.13-38';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -2472,7 +2502,7 @@ function langPicker(first){
     <span class="lp-ring" style="--p:${pct}"><b>${pct}%</b></span>
     <span class="lp-meta">แม่น ${st.m.toLocaleString()} · กำลังเรียน ${st.l.toLocaleString()} · ${st.xp.toLocaleString()} XP</span></button>`}).join('')}</div>
   <h3 class="lp-sec">🌐 เล่นกับเพื่อน & ชุมชน</h3>
-  <div class="lp-play"><button class="lp-quiz" data-lpgo="party" style="position:relative"><i class="nbadge" data-badge hidden></i><span>🎮</span><b>ควิซปาร์ตี้</b><small>แข่งตอบเร็วกับเพื่อน · ใส่เลขห้อง</small></button><button class="lp-quiz q2" data-lpgo="duel"><span>⚔️</span><b>ดวล 1v1</b><small>ส่งรหัสให้เพื่อน</small></button><button class="lp-quiz q3" data-lpgo="lb"><span>🏆</span><b>อันดับสัปดาห์</b><small>ใครเรียนเยอะสุด</small></button><button class="lp-quiz q4" data-comm><span>💬</span><b>ชุมชน</b><small>ถามตอบ · รูปติดคำ</small></button></div>
+  <div class="lp-play"><button class="lp-quiz" data-lpgo="party" style="position:relative"><i class="nbadge" data-badge hidden></i><span>🎮</span><b>ควิซปาร์ตี้</b><small>แข่งตอบเร็วกับเพื่อน · ใส่เลขห้อง</small></button><button class="lp-quiz q2" data-lpgo="duel"><span>⚔️</span><b>ดวล 1v1</b><small>ส่งรหัสให้เพื่อน</small></button><button class="lp-quiz q3" data-lpgo="lb"><span>🏆</span><b>อันดับสัปดาห์</b><small>ใครเรียนเยอะสุด</small></button><button class="lp-quiz q4" data-comm><span>💬</span><b>ชุมชน</b><small>สตอรี่ · ถามตอบ · รูปติดคำ</small></button><button class="lp-quiz q5" data-chopen style="position:relative"><i class="nbadge" data-chbadge hidden></i><span>📨</span><b>ข้อความ</b><small>แชท · โทร · วิดีโอ</small></button></div>
   <div class="lp-credit"><img src="creator.jpg" alt="ภาพผู้สร้างแอป" loading="lazy"><div class="lp-cr-txt"><span>สร้างโดย · Created by</span><b>TANTIKORN TANTIPIMONPHAN</b><small>Electrical-Mechanical-Manufacturing Engineering · Kasetsart University</small></div></div>
   ${first?'':'<button class="lp-close" id="langx">ปิด ✕</button>'}
  </div>`;
@@ -3036,7 +3066,7 @@ function onRender(){const b=$('#onbody');if(!b)return;raceSet(null);if(ON.lbUnsu
   <div class="card" style="margin-top:12px"><h3 style="margin-top:0">เข้าห้องเพื่อน</h3><div class="row" style="flex-wrap:nowrap;gap:6px"><input type="text" id="oncode" maxlength="5" placeholder="รหัสห้อง" style="flex:1;text-transform:uppercase;font-size:20px;letter-spacing:4px"><button class="btn pri" id="onjoin">เข้าร่วม</button></div>${ON.err?`<p class="fb no" style="margin-top:8px">${esc(ON.err)}</p>`:''}</div>`}
 async function onClick(e){const t=e.target,g=t.closest('[data-go]');if(g){onLeave();location.hash=g.dataset.go;return}if(await profClick(t))return;
  if(t.id==='onretry'){online();return}
- if(t.id==='onsave'){const v=$('#onname').value.trim().slice(0,20);if(!v){toast('ใส่ชื่อก่อน');return}S.oname=v;S.online=1;save();lbPush(true);presence(true);profPush();notiWatch();toast('บันทึกแล้ว');online();return}
+ if(t.id==='onsave'){const v=$('#onname').value.trim().slice(0,20);if(!v){toast('ใส่ชื่อก่อน');return}S.oname=v;S.online=1;save();lbPush(true);presence(true);profPush();notiWatch();chWatch();callWatch();stWatch();toast('บันทึกแล้ว');online();return}
  const ot=t.closest('[data-ot]');if(ot){ON.tab=ot.dataset.ot;online();return}
  const lv=t.closest('[data-olv]');if(lv){ON.lv=lv.dataset.olv;onRender();return}
  if(t.id==='oncreate'){if(!oName()){toast('ตั้งชื่อด้านบนก่อน');return}createRoom();return}
@@ -3291,7 +3321,7 @@ function frDraw(){const b=$('#onbody');if(!b)return;const l=frList();
  const cards=l.map(uid=>{const p=FR.data[uid];if(p===undefined)return`<div class="frc"><div class="spin" style="width:20px;height:20px"></div></div>`;if(!p)return`<div class="frc"><b>ผู้ใช้ไม่พบ</b><button class="btn" data-frdel="${uid}">ลบ</button></div>`;
   const on=!p.away&&Date.now()-p.ls<150000;return`<div class="frc"><div class="frtop" data-pv="${uid}" style="cursor:pointer">${avHTML(p,40)}<span class="frdot ${on?'on':''}"></span><b>${esc(p.name||'?')}</b><span class="lbl">${on?'ออนไลน์ · '+esc(p.page||''):'ออฟไลน์ · '+ago(p.ls||0)}</span></div>
    <div class="frstats"><span>${esc(p.lang||'')}</span><span>เลเวล <b>${p.lvl|0}</b></span><span>วันนี้ <b>${(p.dxp|0).toLocaleString()}</b> XP</span><span>สัปดาห์นี้ <b>${(p.wxp|0).toLocaleString()}</b> XP</span><span>จำได้ <b>${(p.m|0).toLocaleString()}</b> คำ</span><span>🔥 ${p.st|0} วัน</span></div>
-   <div class="row" style="gap:6px;margin-top:8px"><button class="btn" data-pv="${uid}">🪪 ดูโปรไฟล์</button></div><button class="btn frdel" data-frdel="${uid}" aria-label="ลบเพื่อน">ลบ</button></div>`}).join('');
+   <div class="row" style="gap:6px;margin-top:8px"><button class="btn pri" data-chat="${uid}">💬 แชท / โทร</button><button class="btn" data-pv="${uid}">🪪 ดูโปรไฟล์</button></div><button class="btn frdel" data-frdel="${uid}" aria-label="ลบเพื่อน">ลบ</button></div>`}).join('');
  const reqs=NOTI.list.filter(r=>!l.includes(r.id));const reqHTML=reqs.length?`<div class="card reqcard"><h3 style="margin-top:0">🔔 คำขอเป็นเพื่อนใหม่ ${reqs.length}</h3>${reqs.map(r=>`<div class="reqrow"><span><b>${esc(r.name||'?')}</b> เพิ่มคุณเป็นเพื่อน · ${ago(r.ts||0)}</span><span class="row" style="gap:6px"><button class="btn pri" data-reqadd="${r.id}">＋ เพิ่มกลับ</button><button class="btn" data-reqx="${r.id}">✕</button></span></div>`).join('')}</div>`:'';
  NOTI.list.filter(r=>l.includes(r.id)).forEach(r=>FB.db.collection('inbox').doc(FB.uid).collection('req').doc(r.id).delete().catch(()=>{}));
  b.innerHTML=reqHTML+`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div><p class="lbl" style="margin:0">รหัสเพื่อนของคุณ</p><div class="oncode" style="font-size:36px;letter-spacing:6px" id="frmy">${esc(FR.code||'……')}</div></div><button class="btn" id="frcopy">📋 คัดลอก</button></div>
@@ -3301,7 +3331,7 @@ function frDraw(){const b=$('#onbody');if(!b)return;const l=frList();
 
 
 function frMiniHTML(){const l=frList();if(IN_CLAUDE)return'<p class="frm-empty">ใช้ได้ในแอปจากลิงก์ GitHub</p>';if(!l.length)return'<p class="frm-empty">ยังไม่มีเพื่อน · แตะ "จัดการ" เพื่อเพิ่มด้วยรหัส</p>';
- return l.map(uid=>{const p=FR.data[uid];if(!p)return'';const on=!p.away&&Date.now()-p.ls<150000;return`<button class="frm" data-pvo="${uid}">${avHTML(p,26)}<span class="frdot ${on?'on':''}"></span><span class="frm-n">${esc(p.name||'?')}</span><span class="frm-s">${on?esc(p.page||'ออนไลน์'):ago(p.ls||0)} · วันนี้ ${(p.dxp|0)} XP</span></button>`}).join('')||'<p class="frm-empty">กำลังโหลด…</p>'}
+ return l.map(uid=>{const p=FR.data[uid];if(!p)return'';const on=!p.away&&Date.now()-p.ls<150000;return`<button class="frm" data-chat="${uid}">${avHTML(p,26)}<span class="frdot ${on?'on':''}"></span><span class="frm-n">${esc(p.name||'?')}</span><span class="frm-s">${on?esc(p.page||'ออนไลน์'):ago(p.ls||0)} · วันนี้ ${(p.dxp|0)} XP</span></button>`}).join('')||'<p class="frm-empty">กำลังโหลด…</p>'}
 function frMiniUpdate(){document.querySelectorAll('.frmini').forEach(el=>el.innerHTML=frMiniHTML())}
 setInterval(frMiniUpdate,30000);
 setTimeout(()=>{frMiniUpdate();if(!IN_CLAUDE&&frList().length)fbInit().then(()=>{if(!FR.unsubs.length)frWatch()}).catch(()=>{})},2500);
@@ -3326,7 +3356,7 @@ function profCard(p,uid,me){if(!p)return'<div class="card"><p>ไม่พบโ
   ${p.bio?`<p class="pbio">${esc(p.bio)}</p>`:''}${p.fav?`<p class="pfav">คำโปรด <span class="hz">${esc(p.fav)}</span></p>`:''}
   <div class="pstats"><div><b>${p.lvl|0}</b><span>เลเวล</span></div><div><b>${(p.xp|0).toLocaleString()}</b><span>XP</span></div><div><b>🔥${p.st|0}</b><span>วันต่อเนื่อง</span></div><div><b>${(p.wxp|0).toLocaleString()}</b><span>XP สัปดาห์นี้</span></div></div>
   ${Object.keys(L).length?`<h4 style="margin:14px 0 6px">ภาษาที่เรียน</h4><div class="plangs">${LANGS.filter(([c])=>L[c]).map(([c,f,n])=>{const x=L[c];return`<div class="plang"><span>${f} ${esc(n)}</span><b>${(x.m|0).toLocaleString()}</b><small>คำที่จำได้ · เรียนแล้ว ${(x.l|0).toLocaleString()}</small></div>`}).join('')}</div>`:''}
-  ${me?'<button class="btn pri" data-ot="profile" style="margin-top:12px">✏️ แต่งโปรไฟล์</button>':`<div class="row" style="gap:8px;margin-top:12px"><button class="btn" data-ot="friends">‹ กลับไปรายชื่อเพื่อน</button></div>`}</div></div>`}
+  ${me?'<button class="btn pri" data-ot="profile" style="margin-top:12px">✏️ แต่งโปรไฟล์</button>':`<div class="row" style="gap:8px;margin-top:12px"><button class="btn pri" data-chat="${uid}">💬 แชท / โทร</button><button class="btn" data-ot="friends">‹ กลับไปรายชื่อเพื่อน</button></div>`}</div></div>`}
 async function profView(uid){ON.tab='pview';ON.pv=uid;const b=$('#onbody');if(!b)return;raceSet(null);b.innerHTML='<div class="card"><div class="spin"></div></div>';document.querySelectorAll('.artab').forEach(t=>t.setAttribute('aria-pressed','false'));
  try{const d=await FB.db.collection('pub').doc(uid).get();b.innerHTML=profCard(d.exists?d.data():null,uid,uid===FB.uid)}catch(e){b.innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`}}
 function profEdit(){const b=$('#onbody');if(!b)return;const p=myProf();
@@ -3352,7 +3382,7 @@ document.addEventListener('input',e=>{if(['pname','pbio','pfav'].includes(e.targ
 /* ================= COMMUNITY: posts, photo + word tag, likes, comments ================= */
 const CM={tab:'new',unsub:null,posts:[],liked:{},open:null,cUnsub:null,comments:[],seen:{},draft:{photo:'',tag:null},compose:false,hidden:(()=>{try{return JSON.parse(localStorage.getItem('hskth.hide')||'[]')}catch(e){return[]}})()};
 function cmOpen(){let ov=$('#commov');if(!ov){ov=document.createElement('div');ov.id='commov';ov.className='arenaov';ov.innerHTML='<div id="commV" class="wrap"></div>';document.body.appendChild(ov)}document.documentElement.classList.add('arena-open');cmRender();
- if(IN_CLAUDE)return;fbInit().then(()=>{cmWatch();cmRender()}).catch(e=>{const b=$('#cmfeed');if(b)b.innerHTML=`<div class="card"><p>เชื่อมต่อไม่ได้: ${esc(e.message||e)}</p></div>`})}
+ if(IN_CLAUDE)return;fbInit().then(()=>{cmWatch();stWatch();chWatch();callWatch();cmRender()}).catch(e=>{const b=$('#cmfeed');if(b)b.innerHTML=`<div class="card"><p>เชื่อมต่อไม่ได้: ${esc(e.message||e)}</p></div>`})}
 function cmClose(){if(CM.unsub){CM.unsub();CM.unsub=null}if(CM.cUnsub){CM.cUnsub();CM.cUnsub=null}CM.open=null;const ov=$('#commov');if(ov)ov.remove();if(!$('#arenaov'))document.documentElement.classList.remove('arena-open')}
 function cmWatch(){if(CM.unsub)CM.unsub();let q=FB.db.collection('posts');q=CM.tab==='top'?q.orderBy('likes','desc').limit(40):q.orderBy('ts','desc').limit(CM.tab==='friends'?120:40);
  CM.unsub=q.onSnapshot(s=>{CM.posts=s.docs.map(d=>({id:d.id,...d.data()}));cmFeed();cmStories();cmLikes()},e=>{const b=$('#cmfeed');if(b)b.innerHTML=`<div class="card"><p>โหลดโพสต์ไม่ได้: ${esc(e.message)}</p><p class="lbl">ตรวจว่าอัปเดตกฎ Firebase ชุดล่าสุดแล้ว</p></div>`})}
@@ -3372,10 +3402,11 @@ function cmRender(){const V=$('#commV');if(!V)return;const p=myProf();
  if(CM.open){cmDetail();return}
  V.innerHTML=`<div class="arhero"><div><div class="artitle">💬 ชุมชน</div><div class="arsub">ถามคำถาม แชร์รูปติดคำศัพท์ หาเพื่อนเรียนด้วยกัน</div></div><button class="btn" id="cmclose">✕ ปิด</button></div>
   ${oName()?'':`<div class="card" style="border-color:var(--red)"><p style="margin:0">ตั้งชื่อในโปรไฟล์ก่อนโพสต์ · <button class="linkbtn" data-arena-prof>ไปตั้งชื่อ ›</button></p></div>`}
+  <div class="strow" id="strow"></div>
   <div class="cmbox"><span>${avHTML(p,52)}</span>${CM.compose?cmComposer():`<button class="cmask" data-cmnew="text">คุณสงสัยเรื่องอะไรอยู่?</button>`}</div>
   <div class="stories" id="cmstories"></div>
   <div class="chips" style="margin:12px 0">${[['new','ทั้งหมด'],['top','❤️ ชอบที่สุด'],['photo','📷 รูปติดคำ'],['friends','👥 เพื่อน']].map(([k,n])=>`<button class="chip" data-cmtab="${k}" aria-pressed="${CM.tab===k}">${n}</button>`).join('')}</div>
-  <div id="cmfeed"><div class="card"><div class="spin"></div></div></div>`;cmStories();if(CM.posts.length)cmFeed()}
+  <div id="cmfeed"><div class="card"><div class="spin"></div></div></div>`;cmStories();stRow();if(CM.posts.length)cmFeed()}
 function cmComposer(){const d=CM.draft,t=d.tag||{};return`<div class="cmcomp"><textarea id="cmtext" maxlength="1000" placeholder="พิมพ์คำถาม แชร์เคล็ดลับ หรือหาเพื่อนเรียน…">${esc(d.text||'')}</textarea>
  ${d.photo?`<div class="pphoto small"><img src="${d.photo}" alt="">${tagHTML(d.tag)}<button class="btn cmrm" id="cmrmph">✕</button></div>`:''}
  <details ${d.photo||t.w?'open':''}><summary class="lbl">🏷️ ติดคำศัพท์ (ไม่ใส่ก็ได้)</summary><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><input id="cmtw" maxlength="12" placeholder="คำ เช่น 杯子" value="${esc(t.w||'')}" style="flex:1;min-width:90px"><input id="cmtp" maxlength="30" placeholder="พินอิน/คำอ่าน" value="${esc(t.p||'')}" style="flex:1;min-width:90px"><input id="cmtt" maxlength="40" placeholder="ความหมาย" value="${esc(t.th||'')}" style="flex:1;min-width:90px"><button class="btn" id="cmauto">✨ เติมจากพจนานุกรม</button></div></details>
@@ -3417,6 +3448,129 @@ document.addEventListener('click',async e=>{const t=e.target;if(t.closest('[data
   else{if(pm.dataset.c!=='1'){pm.dataset.c='1';pm.textContent='🙈 ซ่อน?';setTimeout(()=>{pm.dataset.c='';pm.textContent='⋯'},3000);return}CM.hidden.push(id);try{localStorage.setItem('hskth.hide',JSON.stringify(CM.hidden))}catch(_){}toast('ซ่อนโพสต์นี้แล้ว');if(CM.open){CM.open=null;cmRender()}else cmFeed()}return}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cmcin'){e.preventDefault();cmComment()}});
 document.addEventListener('change',async e=>{if(e.target.id!=='cmphoto')return;const f=e.target.files[0];if(!f)return;cmReadDraft();try{CM.draft.photo=await resizePhoto(f,900);cmRender()}catch(_){toast('อ่านรูปไม่ได้')}});
+
+/* ================= STORIES (24h) ================= */
+const ST={list:[],unsub:null,view:null};
+function stWatch(){if(ST.unsub||!FB)return;ST.unsub=FB.db.collection('stories').orderBy('ts','desc').limit(80).onSnapshot(q=>{const lim=Date.now()-864e5;ST.list=q.docs.map(d=>({id:d.id,...d.data()})).filter(s=>s.ts>lim);stRow()},()=>{})}
+function stGroups(){const g={};for(const s of ST.list.slice().reverse()){(g[s.uid]=g[s.uid]||{uid:s.uid,name:s.name,av:s.av,img:s.img,items:[]}).items.push(s)}const me=FB&&FB.uid,seen=stSeen();
+ return Object.values(g).sort((a,b)=>(a.uid===me?-1:b.uid===me?1:0)||((a.items.every(x=>seen[x.id])?1:0)-(b.items.every(x=>seen[x.id])?1:0))||(b.items.at(-1).ts-a.items.at(-1).ts))}
+const stSeen=()=>{try{return JSON.parse(localStorage.getItem('hskth.stseen')||'{}')}catch(e){return{}}};
+function stRow(){const el=$('#strow');if(!el)return;const me=FB&&FB.uid,seen=stSeen(),G=stGroups();const mine=G.find(g=>g.uid===me);
+ el.innerHTML=`<button class="stc add" data-stnew>${avHTML(myProf(),62)}<i>＋</i><span>${mine?'เพิ่มสตอรี่':'สตอรี่ของฉัน'}</span></button>`+G.map(g=>`<button class="stc ${g.items.every(x=>seen[x.id])?'seen':''}" data-stview="${g.uid}"><span class="ring">${avHTML(g,62)}</span><span>${esc(g.uid===me?'ของฉัน':g.name||'?')}</span></button>`).join('')}
+function stCompose(){let d=$('#stcomp');if(d)d.remove();d=document.createElement('div');d.id='stcomp';d.className='stov';ST.draft={photo:'',bg:BNS[0][0]};
+ d.innerHTML=`<div class="stbox"><div class="stcanvas" id="stcv" style="background:${bnCss(ST.draft.bg)}"><textarea id="sttext" maxlength="160" placeholder="พิมพ์อะไรสักอย่าง… หรือเลือกรูป"></textarea><div id="sttagv"></div></div>
+  <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px"><label class="btn" style="cursor:pointer">📷 รูป<input type="file" id="stphoto" accept="image/*" hidden></label>${BNS.map(([k,c])=>`<button class="bnb" data-stbg="${k}" style="background:${c};width:34px" aria-label="${k}"></button>`).join('')}</div>
+  <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><input id="sttw" maxlength="12" placeholder="🏷️ ติดคำ เช่น 咖啡" style="flex:1;min-width:110px"><input id="sttp" maxlength="30" placeholder="คำอ่าน" style="flex:1;min-width:90px"><input id="sttt" maxlength="40" placeholder="ความหมาย" style="flex:1;min-width:90px"></div>
+  <div class="row" style="gap:6px;margin-top:10px;justify-content:flex-end"><button class="btn" data-stclose>ยกเลิก</button><button class="btn pri" id="stpost">แชร์สตอรี่ (24 ชม.)</button></div></div>`;document.body.appendChild(d)}
+function stTag(){const w=($('#sttw')||{}).value||'';return w.trim()?{w:w.trim(),p:($('#sttp').value||'').trim(),th:($('#sttt').value||'').trim()}:null}
+async function stPost(){const text=($('#sttext').value||'').trim(),tag=stTag();if(!text&&!ST.draft.photo){toast('ใส่ข้อความหรือรูปก่อน');return}if(!oName()){toast('ตั้งชื่อในโปรไฟล์ก่อน');return}const p=myProf();
+ try{$('#stpost').disabled=true;await FB.db.collection('stories').add({uid:FB.uid,name:oName(),av:p.av,img:p.img||'',text:text.slice(0,160),photo:ST.draft.photo||'',bg:ST.draft.bg,tag,ts:Date.now()});$('#stcomp').remove();toast('แชร์สตอรี่แล้ว');gameXP(3)}catch(e){toast(e.message);$('#stpost').disabled=false}}
+function stOpen(uid){const G=stGroups(),gi=G.findIndex(g=>g.uid===uid);if(gi<0)return;ST.view={G,gi,i:0,t0:0,timer:null};stShow()}
+function stShow(){const V=ST.view;if(!V)return;const g=V.G[V.gi],s=g.items[V.i];if(!s){stNext();return}const seen=stSeen();seen[s.id]=1;try{localStorage.setItem('hskth.stseen',JSON.stringify(seen))}catch(e){}
+ let d=$('#stview');if(!d){d=document.createElement('div');d.id='stview';d.className='stov dark';document.body.appendChild(d)}
+ d.innerHTML=`<div class="stplay" style="${s.photo?'':'background:'+bnCss(s.bg)}"><div class="stbars">${g.items.map((x,k)=>`<i><b style="width:${k<V.i?100:0}%" ${k===V.i?'id="stcur"':''}></b></i>`).join('')}</div>
+  <div class="sthd"><span data-pvo="${g.uid}">${avHTML(g,36)}</span><b>${esc(g.name||'?')}</b><span class="lbl" style="color:#fff;opacity:.8">${ago(s.ts)}</span><span style="flex:1"></span>${g.uid===FB.uid?`<button class="btn" data-stdel="${s.id}">🗑</button>`:`<button class="btn" data-chat="${g.uid}">💬</button>`}<button class="btn" data-stclose>✕</button></div>
+  ${s.photo?`<img src="${esc(s.photo)}" alt="">`:''}${s.text?`<div class="sttxt ${s.photo?'on':''}">${esc(s.text)}</div>`:''}${tagHTML(s.tag)}
+  <button class="stnav l" data-stprev aria-label="ก่อนหน้า"></button><button class="stnav r" data-stnext aria-label="ถัดไป"></button></div>`;
+ clearTimeout(V.timer);requestAnimationFrame(()=>{const c=$('#stcur');if(c){c.style.transition='width 5s linear';c.style.width='100%'}});V.timer=setTimeout(stNext,5000);stRow()}
+function stNext(){const V=ST.view;if(!V)return;V.i++;if(V.i>=V.G[V.gi].items.length){V.gi++;V.i=0;if(V.gi>=V.G.length){stClose();return}}stShow()}
+function stPrev(){const V=ST.view;if(!V)return;if(V.i>0)V.i--;else if(V.gi>0){V.gi--;V.i=0}stShow()}
+function stClose(){if(ST.view)clearTimeout(ST.view.timer);ST.view=null;const d=$('#stview');if(d)d.remove()}
+document.addEventListener('click',async e=>{const t=e.target;
+ if(t.closest('[data-stnew]')){if(!FB){toast('ต้องต่อเน็ต');return}stCompose();return}
+ const sv=t.closest('[data-stview]');if(sv){stOpen(sv.dataset.stview);return}
+ if(t.closest('[data-stclose]')){const c=$('#stcomp');if(c&&t.closest('#stcomp'))c.remove();else stClose();return}
+ if(t.closest('[data-stnext]')){stNext();return}if(t.closest('[data-stprev]')){stPrev();return}
+ const bg=t.closest('[data-stbg]');if(bg){ST.draft.bg=bg.dataset.stbg;const cv=$('#stcv');if(cv&&!ST.draft.photo)cv.style.background=bnCss(ST.draft.bg);return}
+ if(t.id==='stpost'){stPost();return}
+ const del=t.closest('[data-stdel]');if(del){try{await FB.db.collection('stories').doc(del.dataset.stdel).delete();toast('ลบสตอรี่แล้ว');stClose()}catch(err){toast(err.message)}return}});
+document.addEventListener('change',async e=>{if(e.target.id!=='stphoto')return;const f=e.target.files[0];if(!f)return;try{ST.draft.photo=await resizePhoto(f,1080);const cv=$('#stcv');cv.style.background=`#000 url('${ST.draft.photo}') center/contain no-repeat`}catch(_){toast('อ่านรูปไม่ได้')}});
+document.addEventListener('input',e=>{if(/^stt[wpt]$/.test(e.target.id)){const v=$('#sttagv');if(v)v.innerHTML=tagHTML(stTag())}});
+
+/* ================= CHAT (DM) + VOICE / VIDEO / SCREEN (WebRTC) ================= */
+const CH={list:[],unsub:null,open:null,mUnsub:null,msgs:[],read:(()=>{try{return JSON.parse(localStorage.getItem('hskth.chread')||'{}')}catch(e){return{}}})()};
+const cidOf=(a,b)=>[a,b].sort().join('_');
+function chWatch(){if(CH.unsub||!FB||!FB.uid)return;CH.unsub=FB.db.collection('chats').where('members','array-contains',FB.uid).onSnapshot(q=>{CH.list=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((b.last||{}).ts||0)-((a.last||{}).ts||0));
+ const fresh=CH.list.find(c=>c.last&&c.last.from!==FB.uid&&c.last.ts>(CH.read[c.id]||0)&&!c._toasted&&(!CH.open||CH.open!==c.id));if(fresh&&fresh.last.ts>Date.now()-60000){toast(`💬 ${(fresh.names||{})[fresh.last.from]||'เพื่อน'}: ${String(fresh.last.text).slice(0,40)}`);sfx('open')}
+ chBadge();if($('#chatov'))chList()},()=>{})}
+const chUnread=()=>CH.list.filter(c=>c.last&&c.last.from!==FB.uid&&c.last.ts>(CH.read[c.id]||0)).length;
+function chBadge(){const n=FB?chUnread():0;document.querySelectorAll('[data-chbadge]').forEach(b=>{b.hidden=!n;b.textContent=n>9?'9+':String(n)})}
+function chMarkRead(cid){CH.read[cid]=Date.now();try{localStorage.setItem('hskth.chread',JSON.stringify(CH.read))}catch(e){}chBadge()}
+async function chatOpen(uid){if(IN_CLAUDE){toast('แชทใช้ได้ในแอปจากลิงก์ GitHub');return}let ov=$('#chatov');if(!ov){ov=document.createElement('div');ov.id='chatov';ov.className='arenaov chatov';ov.innerHTML=`<div class="chwrap"><aside class="chside"><div class="chsh"><b>💬 ข้อความ</b><button class="btn" data-chclose>✕</button></div><div id="chlist"></div></aside><section class="chmain" id="chmain"><div class="chempty">เลือกเพื่อนทางซ้ายเพื่อเริ่มคุย</div></section></div>`;document.body.appendChild(ov)}
+ document.documentElement.classList.add('arena-open');try{await fbInit();chWatch();if(!FR.unsubs.length&&frList().length)frWatch()}catch(e){toast('เชื่อมต่อไม่ได้');return}chList();if(uid)chSelect(uid)}
+function chClose(){if(CH.mUnsub){CH.mUnsub();CH.mUnsub=null}CH.open=null;const o=$('#chatov');if(o)o.remove();if(!$('#arenaov')&&!$('#commov'))document.documentElement.classList.remove('arena-open')}
+function chPeer(uid){return FR.data[uid]||null}
+function chList(){const el=$('#chlist');if(!el)return;const me=FB.uid,ids=new Set(frList());CH.list.forEach(c=>c.members.forEach(m=>m!==me&&ids.add(m)));
+ const rows=[...ids].map(uid=>{const c=CH.list.find(x=>x.id===cidOf(me,uid)),p=chPeer(uid)||{name:(c&&c.names&&c.names[uid])||'เพื่อน'},on=p.ls&&!p.away&&Date.now()-p.ls<150000,un=c&&c.last&&c.last.from!==me&&c.last.ts>(CH.read[c.id]||0);
+  return{uid,c,html:`<button class="chrow ${CH.open===cidOf(me,uid)?'on':''}" data-chsel="${uid}"><span class="chav">${avHTML(p,42)}<i class="frdot ${on?'on':''}"></i></span><span class="chrt"><b>${esc(p.name||'?')}</b><small>${c&&c.last?esc((c.last.from===me?'คุณ: ':'')+String(c.last.text).slice(0,36)):on?'ออนไลน์':'แตะเพื่อเริ่มคุย'}</small></span>${un?'<i class="nbadge inl">•</i>':''}</button>`,t:(c&&c.last&&c.last.ts)||0}}).sort((a,b)=>b.t-a.t);
+ el.innerHTML=rows.map(r=>r.html).join('')||'<p class="lbl" style="padding:12px">ยังไม่มีเพื่อน · เพิ่มเพื่อนในศูนย์เกม › เพื่อน</p>'}
+function chSelect(uid){const me=FB.uid,cid=cidOf(me,uid);CH.open=cid;CH.peer=uid;CH.msgs=[];if(CH.mUnsub)CH.mUnsub();chMain();chList();$('#chatov').classList.add('inroom');
+ CH.mUnsub=FB.db.collection('chats').doc(cid).collection('msgs').orderBy('ts','asc').limitToLast?FB.db.collection('chats').doc(cid).collection('msgs').orderBy('ts','asc').limitToLast(150).onSnapshot(chMsgs,()=>{}):FB.db.collection('chats').doc(cid).collection('msgs').orderBy('ts','asc').onSnapshot(chMsgs,()=>{});chMarkRead(cid)}
+function chMsgs(q){CH.msgs=q.docs.map(d=>({id:d.id,...d.data()}));chMsgList();chMarkRead(CH.open)}
+function chMain(){const el=$('#chmain'),p=chPeer(CH.peer)||{name:'เพื่อน'};const scr=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);
+ el.innerHTML=`<div class="chhd"><button class="btn chback" data-chback>‹</button><span data-pvo="${CH.peer}" style="cursor:pointer">${avHTML(p,38)}</span><b style="flex:1">${esc(p.name||'?')}</b><button class="btn" data-call="audio" title="โทรเสียง">📞</button><button class="btn" data-call="video" title="วิดีโอคอล">🎥</button><button class="btn" data-chclose title="ปิด">✕</button></div>
+  <div class="chmsgs" id="chmsgs"><div class="spin"></div></div><div class="chin"><input id="chtext" maxlength="1000" placeholder="พิมพ์ข้อความถึง ${esc(p.name||'เพื่อน')}…" autocomplete="off"><button class="btn pri" id="chsend">ส่ง</button></div>`}
+function chMsgList(){const el=$('#chmsgs');if(!el)return;const me=FB.uid;let lastDay='';el.innerHTML=CH.msgs.map(m=>{const d=new Date(m.ts),day=d.toLocaleDateString('th-TH');const sep=day!==lastDay?`<div class="chday">${day}</div>`:'';lastDay=day;
+  return sep+`<div class="chm ${m.from===me?'me':''}"><div class="chb">${m.call?`📞 ${esc(m.text)}`:esc(m.text)}</div><small>${d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}</small></div>`}).join('')||'<p class="lbl" style="text-align:center;margin-top:30px">ทักทายกันเลย 👋</p>';el.scrollTop=el.scrollHeight}
+async function chSend(text,call){text=String(text||'').trim();if(!text||!CH.open)return;const me=FB.uid,cid=CH.open,ts=Date.now();const names={[me]:oName()};const pp=chPeer(CH.peer);if(pp&&pp.name)names[CH.peer]=pp.name;
+ try{await FB.db.collection('chats').doc(cid).set({members:cid.split('_'),names,last:{text:text.slice(0,200),from:me,ts}},{merge:true});await FB.db.collection('chats').doc(cid).collection('msgs').add({from:me,text:text.slice(0,1000),ts,...(call?{call:1}:{})})}catch(e){toast('ส่งไม่ได้: '+e.message)}}
+document.addEventListener('click',e=>{const t=e.target;const c=t.closest('[data-chat]');if(c){e.preventDefault();stClose();chatOpen(c.dataset.chat);return}if(t.closest('[data-chopen]')){e.preventDefault();chatOpen();return}
+ if(!t.closest('#chatov'))return;if(t.closest('[data-chclose]')){chClose();return}if(t.closest('[data-chback]')){$('#chatov').classList.remove('inroom');return}
+ const s=t.closest('[data-chsel]');if(s){chSelect(s.dataset.chsel);return}if(t.id==='chsend'){const i=$('#chtext');chSend(i.value);i.value='';i.focus();return}
+ const cl=t.closest('[data-call]');if(cl){callStart(CH.peer,cl.dataset.call);return}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='chtext'&&!e.isComposing){e.preventDefault();chSend(e.target.value);e.target.value=''}});
+/* ---- WebRTC calls (signalling through Firestore) ---- */
+const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
+const CL={pc:null,cid:null,sid:null,peer:null,local:null,cam:null,screen:null,unsubs:[],role:null,mic:true,camOn:false,ring:null};
+const callRef=cid=>FB.db.collection('calls').doc(cid);
+function callWatch(){if(CL.inUnsub||!FB||!FB.uid)return;CL.inUnsub=FB.db.collection('calls').where('to','==',FB.uid).onSnapshot(q=>{q.docs.forEach(d=>{const c=d.data();if(c.st==='ring'&&Date.now()-c.ts<45000&&!CL.pc&&CL.declined!==c.sid)callRinging(d.id,c)});if(CL.ring&&!q.docs.some(d=>d.id===CL.ring.cid&&d.data().st==='ring'&&d.data().sid===CL.ring.sid))callRingStop()},()=>{})}
+function callRinging(cid,c){if(CL.ring&&CL.ring.sid===c.sid)return;CL.ring={cid,...c};const p=chPeer(c.from)||{name:c.fname||'เพื่อน',av:c.fav};let d=$('#callring');if(d)d.remove();d=document.createElement('div');d.id='callring';d.className='callring';
+ d.innerHTML=`${avHTML(p,64)}<div><b>${esc(p.name||c.fname||'เพื่อน')}</b><div class="lbl">${c.kind==='video'?'🎥 วิดีโอคอล':'📞 โทรเสียง'} เข้ามา…</div></div><button class="btn callno" data-cdecline>✕</button><button class="btn callyes" data-caccept>รับสาย</button>`;document.body.appendChild(d);try{sfx('open');CL.ringT=setInterval(()=>sfx('flip'),1500)}catch(_){}}
+function callRingStop(){clearInterval(CL.ringT);const d=$('#callring');if(d)d.remove();CL.ring=null}
+async function getMedia(video){try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:video?{facingMode:'user',width:{ideal:640},height:{ideal:480}}:false})}catch(e){toast('เปิดไมค์/กล้องไม่ได้: '+(e.message||e.name));throw e}}
+function newPC(cid,sid,side){const pc=new RTCPeerConnection(ICE);CL.pc=pc;const remote=new MediaStream();CL.remote=remote;
+ pc.ontrack=ev=>{ev.streams[0]?ev.streams[0].getTracks().forEach(t=>{if(!remote.getTracks().includes(t))remote.addTrack(t)}):remote.addTrack(ev.track);callUI()};
+ pc.onicecandidate=ev=>{if(ev.candidate)callRef(cid).collection('c').add({sid,side,c:ev.candidate.toJSON(),ts:Date.now()}).catch(()=>{})};
+ pc.onconnectionstatechange=()=>{callUI();if(['failed'].includes(pc.connectionState)){toast('เชื่อมต่อสายไม่สำเร็จ (เครือข่ายอาจบล็อก)');callEnd(true)}};
+ CL.unsubs.push(callRef(cid).collection('c').where('sid','==',sid).onSnapshot(q=>q.docChanges().forEach(ch=>{const x=ch.doc.data();if(ch.type==='added'&&x.side!==side)pc.addIceCandidate(new RTCIceCandidate(x.c)).catch(()=>{})}),()=>{}));
+ return pc}
+async function attachLocal(pc,video,callee){const st=await getMedia(video);CL.local=st;const a=st.getAudioTracks()[0];CL.cam=st.getVideoTracks()[0]||null;CL.camOn=!!CL.cam;
+ if(callee){const T=pc.getTransceivers();const ta=T.find(t=>t.receiver.track&&t.receiver.track.kind==='audio'),tv=T.find(t=>t.receiver.track&&t.receiver.track.kind==='video');
+  if(ta){ta.direction='sendrecv';await ta.sender.replaceTrack(a);ta.sender.setStreams&&ta.sender.setStreams(st);CL.aS=ta.sender}else CL.aS=pc.addTrack(a,st);
+  if(tv){tv.direction='sendrecv';if(CL.cam)await tv.sender.replaceTrack(CL.cam);tv.sender.setStreams&&tv.sender.setStreams(st);CL.vS=tv.sender}else CL.vS=pc.addTransceiver(CL.cam||'video',{direction:'sendrecv',streams:[st]}).sender;return st}
+ CL.aS=pc.addTransceiver(a,{direction:'sendrecv',streams:[st]}).sender;CL.vS=pc.addTransceiver(CL.cam||'video',{direction:'sendrecv',streams:[st]}).sender;return st}
+async function callStart(uid,kind){if(CL.pc){toast('กำลังอยู่ในสาย');return}if(!navigator.mediaDevices||!window.RTCPeerConnection){toast('อุปกรณ์นี้โทรไม่ได้');return}const me=FB.uid,cid=cidOf(me,uid),sid='s'+Date.now().toString(36);
+ CL.cid=cid;CL.sid=sid;CL.peer=uid;CL.role='caller';CL.kind=kind;callUI('กำลังโทร…');
+ try{const pc=newPC(cid,sid,'o');await attachLocal(pc,kind==='video');const off=await pc.createOffer();await pc.setLocalDescription(off);
+  await callRef(cid).set({from:me,to:uid,fname:oName(),fav:myProf().av,kind,sid,st:'ring',offer:{type:off.type,sdp:off.sdp},answer:null,ts:Date.now()});
+  chSend(kind==='video'?'วิดีโอคอล':'โทรเสียง',true);
+  CL.unsubs.push(callRef(cid).onSnapshot(async d=>{const c=d.data();if(!c||c.sid!==sid)return;if(c.answer&&!pc.currentRemoteDescription){await pc.setRemoteDescription(c.answer).catch(()=>{});callUI()}if(c.st==='end'||c.st==='declined'){toast(c.st==='declined'?'เพื่อนไม่รับสาย':'วางสายแล้ว');callEnd(false)}}));
+  CL.noAns=setTimeout(()=>{if(CL.pc&&!CL.pc.currentRemoteDescription){toast('ไม่มีคนรับสาย');callEnd(true)}},45000)}catch(e){callEnd(true)}}
+async function callAccept(){const r=CL.ring;if(!r)return;callRingStop();CL.cid=r.cid;CL.sid=r.sid;CL.peer=r.from;CL.role='callee';CL.kind=r.kind;callUI('กำลังเชื่อมต่อ…');
+ try{const pc=newPC(r.cid,r.sid,'a');await pc.setRemoteDescription(r.offer);await attachLocal(pc,r.kind==='video',true);const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
+  await callRef(r.cid).update({answer:{type:ans.type,sdp:ans.sdp},st:'live'});
+  CL.unsubs.push(callRef(r.cid).onSnapshot(d=>{const c=d.data();if(!c||c.sid!==CL.sid)return;if(c.st==='end'){toast('วางสายแล้ว');callEnd(false)}}))}catch(e){callEnd(true)}}
+async function callDecline(){const r=CL.ring;if(!r)return;CL.declined=r.sid;callRingStop();try{await callRef(r.cid).update({st:'declined'})}catch(_){}}
+async function callEnd(notify){clearTimeout(CL.noAns);const{cid,sid}=CL;CL.unsubs.forEach(u=>{try{u()}catch(_){}});CL.unsubs=[];
+ [CL.local,CL.screen].forEach(s=>s&&s.getTracks().forEach(t=>t.stop()));if(CL.pc)try{CL.pc.close()}catch(_){}
+ Object.assign(CL,{pc:null,local:null,cam:null,screen:null,remote:null,camOn:false,mic:true});const d=$('#callov');if(d)d.remove();
+ if(notify&&cid&&FB)try{await callRef(cid).update({st:'end'})}catch(_){}}
+async function camToggle(){if(!CL.pc)return;if(CL.screen){toast('หยุดแชร์จอก่อน');return}if(CL.camOn){if(CL.cam)CL.cam.enabled=false;CL.camOn=false;await CL.vS.replaceTrack(null);}else{if(!CL.cam||CL.cam.readyState==='ended'){try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});CL.cam=s.getVideoTracks()[0];CL.local.addTrack(CL.cam)}catch(e){toast('เปิดกล้องไม่ได้');return}}CL.cam.enabled=true;await CL.vS.replaceTrack(CL.cam);CL.camOn=true}callUI()}
+function micToggle(){CL.mic=!CL.mic;(CL.local?CL.local.getAudioTracks():[]).forEach(t=>t.enabled=CL.mic);callUI()}
+async function screenToggle(){if(!CL.pc)return;if(CL.screen){CL.screen.getTracks().forEach(t=>t.stop());CL.screen=null;await CL.vS.replaceTrack(CL.camOn?CL.cam:null);callUI();return}
+ if(!navigator.mediaDevices.getDisplayMedia){toast('อุปกรณ์นี้แชร์หน้าจอไม่ได้ (iPad/มือถือไม่รองรับ) · ใช้คอมพิวเตอร์');return}
+ try{const s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});CL.screen=s;const tr=s.getVideoTracks()[0];tr.onended=()=>{if(CL.screen===s)screenToggle()};await CL.vS.replaceTrack(tr);callUI()}catch(e){}}
+function callUI(status){let d=$('#callov');const p=chPeer(CL.peer)||{name:'เพื่อน'};if(!CL.pc&&!status){if(d)d.remove();return}
+ if(!d){d=document.createElement('div');d.id='callov';d.className='callov';d.innerHTML=`<video id="cvr" autoplay playsinline></video><div class="cvavatar" id="cvav"></div><video id="cvl" autoplay playsinline muted></video><div class="cvtop"><b id="cvname"></b><span id="cvst"></span><button class="btn" id="cvmin" title="ย่อ">▁</button></div><div class="cvbar"><button class="cvb" data-cv="mic"></button><button class="cvb" data-cv="cam"></button><button class="cvb" data-cv="scr"></button><button class="cvb end" data-cv="end">📞</button></div>`;document.body.appendChild(d)}
+ const r=$('#cvr'),l=$('#cvl');if(CL.remote&&r.srcObject!==CL.remote){r.srcObject=CL.remote;r.play().catch(()=>{})}if(CL.local&&l.srcObject!==CL.local){l.srcObject=CL.local}
+ const hasRV=CL.remote&&CL.remote.getVideoTracks().some(t=>t.readyState==='live'&&!t.muted);d.classList.toggle('novid',!hasRV);l.hidden=!(CL.camOn||CL.screen);$('#cvav').innerHTML=avHTML(p,120);$('#cvname').textContent=p.name||'เพื่อน';
+ const cs=CL.pc?CL.pc.connectionState:'';$('#cvst').textContent=status||({new:'กำลังเชื่อมต่อ…',connecting:'กำลังเชื่อมต่อ…',connected:'🟢 เชื่อมต่อแล้ว',disconnected:'สัญญาณหลุด…',failed:'เชื่อมต่อไม่ได้'}[cs]||(CL.role==='caller'?'กำลังโทร…':''));
+ d.querySelector('[data-cv=mic]').innerHTML=CL.mic?'🎤':'🔇';d.querySelector('[data-cv=mic]').classList.toggle('off',!CL.mic);d.querySelector('[data-cv=cam]').innerHTML=CL.camOn?'📷':'🚫📷';d.querySelector('[data-cv=cam]').classList.toggle('off',!CL.camOn);
+ const sb=d.querySelector('[data-cv=scr]');sb.innerHTML=CL.screen?'⏹ หยุดแชร์':'🖥';sb.hidden=!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);if(CL.remote)CL.remote.getVideoTracks().forEach(t=>{t.onunmute=t.onmute=()=>callUI()})}
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-caccept]')){callAccept();return}if(t.closest('[data-cdecline]')){callDecline();return}
+ const b=t.closest('[data-cv]');if(b){const k=b.dataset.cv;if(k==='mic')micToggle();else if(k==='cam')camToggle();else if(k==='scr')screenToggle();else callEnd(true);return}if(t.id==='cvmin'){$('#callov').classList.toggle('mini');return}});
+setTimeout(()=>{if(!IN_CLAUDE&&S.online)fbInit().then(()=>{chWatch();callWatch();stWatch()}).catch(()=>{})},4500);
+window.__soc={chatOpen,cmOpen,stClose,cmClose,CL:()=>CL};
 
 /* ---- race track animation ---- */
 const CARS=['🏎️','🚗','🚙','🚕','🛻','🚓','🏍️','🚌','🚑','🚒'];

@@ -1,0 +1,4 @@
+comp.json (character decompositions/radicals) is derived from Make Me a Hanzi
+(https://github.com/skishore/makemeahanzi) dictionary.txt.
+Make Me a Hanzi data is distributed under the GNU Lesser General Public License (LGPL)
+and the Arphic Public License; see the project repository for full license text.

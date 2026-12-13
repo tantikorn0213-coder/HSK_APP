@@ -201,6 +201,18 @@ mark{background:none;color:var(--red);text-decoration:underline}
 </style>
 <style>
 /* write */
+.arena .artabs{grid-template-columns:repeat(5,1fr)}
+.pav{display:inline-grid;place-items:center;border-radius:50%;background:var(--tealbg);object-fit:cover;flex:none;border:2px solid var(--card)}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}.pban{height:110px}.pbody{padding:0 18px 18px;margin-top:-50px}
+.pavw{position:relative;display:inline-block}.pavw .pav{border:4px solid var(--card);box-shadow:0 6px 18px rgba(0,0,0,.15)}.pdot{position:absolute;right:6px;bottom:8px;width:16px;height:16px;border:3px solid var(--card)}
+.pname{margin:6px 0 2px}.pbio{margin:10px 0 0;white-space:pre-wrap}.pfav{margin:6px 0 0;color:var(--mute)}.pfav .hz{font-size:22px;color:var(--ink);margin-left:6px}
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.pstats div{background:var(--bg);border-radius:12px;padding:10px;text-align:center;display:flex;flex-direction:column}.pstats b{font-size:20px}.pstats span{font-size:12px;color:var(--mute)}
+.plangs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}.plang{background:var(--bg);border-radius:12px;padding:10px;display:flex;flex-direction:column}.plang b{font-size:22px}.plang small{color:var(--mute)}
+.pedit{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.avgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:8px 0 12px}.avb{font-size:24px;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer}.avb[aria-pressed=true]{outline:3px solid var(--red)}
+.bngrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:8px 0 12px}.bnb{aspect-ratio:1.6;border-radius:10px;border:0;cursor:pointer}.bnb[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.frm .pav{border-width:1px}.frtop .pav{border-width:1px}
+@media(max-width:860px){.pedit{grid-template-columns:1fr}.arena .artabs{grid-template-columns:repeat(3,1fr)}.pstats{grid-template-columns:repeat(2,1fr)}}
 .arena{color:var(--ink)}
 .arenaov{position:fixed;inset:0;z-index:95;background:var(--bg);overflow:auto;padding:16px 0 120px;animation:lpIn .3s ease}html.arena-open,html.arena-open body{overflow:hidden}
 .arhero{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,var(--red),color-mix(in srgb,var(--red) 55%,#f9a825));color:#fff}.artitle{font-size:28px;font-weight:800}.arsub{opacity:.9;font-size:14px}.arhero .lbl{color:rgba(255,255,255,.9)}.arhero .btn{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.35)}
@@ -498,7 +510,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-33';
+const APP_VER='2026.12.13-34';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -2983,22 +2995,22 @@ function online(){const V=arenaHost();
  const nm=oName();
  V.innerHTML=`<div class="arena"><div class="arhero"><div><div class="artitle">🎮 ศูนย์เกม</div><div class="arsub">ใช้ได้ทุกภาษา · แข่งศัพท์กับเพื่อน · ตอบเร็ว รถวิ่งเร็ว</div></div><div class="row" style="gap:8px;align-items:center"><span class="lbl" id="onst">กำลังเชื่อมต่อ…</span><button class="btn" id="arclose">✕ ปิด</button></div></div>
  <div class="card" style="margin-bottom:12px"><label class="lbl">ชื่อที่เพื่อนเห็น</label><div class="row" style="flex-wrap:nowrap;gap:6px;margin-top:4px"><input type="text" id="onname" maxlength="20" value="${esc(nm)}" placeholder="เช่น ต้น" style="flex:1"><button class="btn pri" id="onsave">${S.online?'บันทึก':'เข้าร่วม'}</button></div>${S.online?'':'<p class="lbl" style="margin:6px 0 0">กดเข้าร่วมแล้ว คะแนน XP สัปดาห์นี้ คำที่จำได้ และวันต่อเนื่องจะขึ้นกระดานให้เพื่อนเห็น</p>'}</div>
- <div class="artabs">${[['party','🎮','ควิซปาร์ตี้','หลายคน · เลขห้อง'],['duel','⚔️','ดวล 1v1','ตัวต่อตัว'],['lb','🏆','อันดับ','รายสัปดาห์'],['friends','👥','เพื่อน','ใครออนไลน์']].map(([k,i,n,d])=>`<button class="artab" data-ot="${k}" aria-pressed="${ON.tab===k}"><span>${i}</span><b>${n}</b><small>${d}</small>${k==='friends'?'<i class="nbadge" data-badge hidden></i>':''}</button>`).join('')}</div>
+ <div class="artabs">${[['party','🎮','ควิซปาร์ตี้','หลายคน · เลขห้อง'],['duel','⚔️','ดวล 1v1','ตัวต่อตัว'],['lb','🏆','อันดับ','รายสัปดาห์'],['friends','👥','เพื่อน','ใครออนไลน์'],['profile','🪪','โปรไฟล์','แต่งของฉัน']].map(([k,i,n,d])=>`<button class="artab" data-ot="${k}" aria-pressed="${ON.tab===k}"><span>${i}</span><b>${n}</b><small>${d}</small>${k==='friends'?'<i class="nbadge" data-badge hidden></i>':''}</button>`).join('')}</div>
  <div id="racewrap" hidden></div><div id="onbody"></div></div>`;
  V.onclick=onClick;
  fbInit().then(()=>{const s=$('#onst');if(s)s.textContent='🟢 ออนไลน์';if(S.online){lbPush(true);presence(true);notiWatch()}onRender()}).catch(e=>{const s=$('#onst');if(s)s.textContent='🔴 เชื่อมต่อไม่ได้';const b=$('#onbody');if(b)b.innerHTML=`<div class="card"><p>เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจว่าต่อเน็ตอยู่ แล้วลองใหม่</p><p class="lbl">${esc(String(e&&e.message||e))}</p><button class="btn" id="onretry">ลองใหม่</button></div>`})}
-function onRender(){const b=$('#onbody');if(!b)return;raceSet(null);if(ON.lbUnsub&&ON.tab!=='lb'){ON.lbUnsub();ON.lbUnsub=null}if(ON.tab==='party'){ptDraw();return}if(ON.tab==='friends'){if(!FR.unsubs.length&&frList().length)frWatch();frDraw();return}
+function onRender(){const b=$('#onbody');if(!b)return;raceSet(null);if(ON.lbUnsub&&ON.tab!=='lb'){ON.lbUnsub();ON.lbUnsub=null}if(ON.tab==='party'){ptDraw();return}if(ON.tab==='profile'){profEdit();return}if(ON.tab==='pview'){profView(ON.pv);return}if(ON.tab==='friends'){if(!FR.unsubs.length&&frList().length)frWatch();frDraw();return}
  if(ON.tab==='lb'){b.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><b>สัปดาห์เริ่ม ${monKey()}</b><span class="lbl">รีเซ็ตทุกวันจันทร์</span></div><div id="lblist" style="margin-top:8px"><p class="lbl">กำลังโหลด…</p></div></div>`;
   if(!ON.lbUnsub)ON.lbUnsub=FB.db.collection('lb').doc(monKey()).collection('u').orderBy('xp','desc').limit(50).onSnapshot(q=>{const L=$('#lblist');if(!L)return;const rows=q.docs.map(d=>({id:d.id,...d.data()}));
-   L.innerHTML=rows.length?rows.map((r,i)=>`<div class="lbrow ${r.id===FB.uid?'me':''}"><span class="lbn">${['🥇','🥈','🥉'][i]||i+1}</span><span class="lbname">${esc(r.name||'?')}${r.id===FB.uid?' (คุณ)':''}</span><span class="lbx"><b>${(r.xp|0).toLocaleString()}</b> XP</span><span class="lbl">จำได้ ${r.m|0} · 🔥${r.st|0}</span></div>`).join(''):'<p class="lbl">ยังไม่มีใครขึ้นกระดานสัปดาห์นี้ · เรียนแล้วชวนเพื่อนเข้าร่วมเลย</p>'},e=>{const L=$('#lblist');if(L)L.innerHTML=`<p class="lbl">โหลดไม่ได้: ${esc(e.message)}</p>`});return}
+   L.innerHTML=rows.length?rows.map((r,i)=>`<div class="lbrow ${r.id===FB.uid?'me':''}" data-pv="${r.id}" style="cursor:pointer"><span class="lbn">${['🥇','🥈','🥉'][i]||i+1}</span><span class="lbname">${esc(r.name||'?')}${r.id===FB.uid?' (คุณ)':''}</span><span class="lbx"><b>${(r.xp|0).toLocaleString()}</b> XP</span><span class="lbl">จำได้ ${r.m|0} · 🔥${r.st|0}</span></div>`).join(''):'<p class="lbl">ยังไม่มีใครขึ้นกระดานสัปดาห์นี้ · เรียนแล้วชวนเพื่อนเข้าร่วมเลย</p>'},e=>{const L=$('#lblist');if(L)L.innerHTML=`<p class="lbl">โหลดไม่ได้: ${esc(e.message)}</p>`});return}
  if(ON.game){drawGame();return}
  if(ON.room){drawRoom();return}
  b.innerHTML=`<div class="card"><h3 style="margin-top:0">สร้างห้องดวล</h3><p class="lbl">10 ข้อ · ตอบถูกและเร็วได้คะแนนมากกว่า</p>${ptLangLv()}
   <button class="btn pri" id="oncreate">⚔️ สร้างห้อง</button></div>
   <div class="card" style="margin-top:12px"><h3 style="margin-top:0">เข้าห้องเพื่อน</h3><div class="row" style="flex-wrap:nowrap;gap:6px"><input type="text" id="oncode" maxlength="5" placeholder="รหัสห้อง" style="flex:1;text-transform:uppercase;font-size:20px;letter-spacing:4px"><button class="btn pri" id="onjoin">เข้าร่วม</button></div>${ON.err?`<p class="fb no" style="margin-top:8px">${esc(ON.err)}</p>`:''}</div>`}
-async function onClick(e){const t=e.target,g=t.closest('[data-go]');if(g){onLeave();location.hash=g.dataset.go;return}
+async function onClick(e){const t=e.target,g=t.closest('[data-go]');if(g){onLeave();location.hash=g.dataset.go;return}if(await profClick(t))return;
  if(t.id==='onretry'){online();return}
- if(t.id==='onsave'){const v=$('#onname').value.trim().slice(0,20);if(!v){toast('ใส่ชื่อก่อน');return}S.oname=v;S.online=1;save();lbPush(true);presence(true);notiWatch();toast('บันทึกแล้ว');online();return}
+ if(t.id==='onsave'){const v=$('#onname').value.trim().slice(0,20);if(!v){toast('ใส่ชื่อก่อน');return}S.oname=v;S.online=1;save();lbPush(true);presence(true);profPush();notiWatch();toast('บันทึกแล้ว');online();return}
  const ot=t.closest('[data-ot]');if(ot){ON.tab=ot.dataset.ot;online();return}
  const lv=t.closest('[data-olv]');if(lv){ON.lv=lv.dataset.olv;onRender();return}
  if(t.id==='oncreate'){if(!oName()){toast('ตั้งชื่อด้านบนก่อน');return}createRoom();return}
@@ -3251,9 +3263,9 @@ async function frAdd(code){FR.err='';code=String(code||'').toUpperCase().replace
  try{const d=await FB.db.collection('codes').doc(code).get();if(!d.exists)throw new Error('ไม่พบรหัสนี้');const uid=d.data().uid;if(uid===FB.uid)throw new Error('นี่คือรหัสของคุณเอง');const l=frList();if(!l.includes(uid)){l.push(uid);frSave(l)}frWatch();await FB.db.collection('inbox').doc(uid).collection('req').doc(FB.uid).set({name:oName(),code:FR.code||null,ts:Date.now()}).catch(()=>{});NOTI.list=NOTI.list.filter(r=>r.id!==uid);badgeSet();toast('เพิ่มเพื่อนแล้ว · เพื่อนจะได้รับการแจ้งเตือน')}catch(e){FR.err=e.message;frDraw()}}
 function frDraw(){const b=$('#onbody');if(!b)return;const l=frList();
  const cards=l.map(uid=>{const p=FR.data[uid];if(p===undefined)return`<div class="frc"><div class="spin" style="width:20px;height:20px"></div></div>`;if(!p)return`<div class="frc"><b>ผู้ใช้ไม่พบ</b><button class="btn" data-frdel="${uid}">ลบ</button></div>`;
-  const on=!p.away&&Date.now()-p.ls<150000;return`<div class="frc"><div class="frtop"><span class="frdot ${on?'on':''}"></span><b>${esc(p.name||'?')}</b><span class="lbl">${on?'ออนไลน์ · '+esc(p.page||''):'ออฟไลน์ · '+ago(p.ls||0)}</span></div>
+  const on=!p.away&&Date.now()-p.ls<150000;return`<div class="frc"><div class="frtop" data-pv="${uid}" style="cursor:pointer">${avHTML(p,40)}<span class="frdot ${on?'on':''}"></span><b>${esc(p.name||'?')}</b><span class="lbl">${on?'ออนไลน์ · '+esc(p.page||''):'ออฟไลน์ · '+ago(p.ls||0)}</span></div>
    <div class="frstats"><span>${esc(p.lang||'')}</span><span>เลเวล <b>${p.lvl|0}</b></span><span>วันนี้ <b>${(p.dxp|0).toLocaleString()}</b> XP</span><span>สัปดาห์นี้ <b>${(p.wxp|0).toLocaleString()}</b> XP</span><span>จำได้ <b>${(p.m|0).toLocaleString()}</b> คำ</span><span>🔥 ${p.st|0} วัน</span></div>
-   <button class="btn frdel" data-frdel="${uid}" aria-label="ลบเพื่อน">ลบ</button></div>`}).join('');
+   <div class="row" style="gap:6px;margin-top:8px"><button class="btn" data-pv="${uid}">🪪 ดูโปรไฟล์</button></div><button class="btn frdel" data-frdel="${uid}" aria-label="ลบเพื่อน">ลบ</button></div>`}).join('');
  const reqs=NOTI.list.filter(r=>!l.includes(r.id));const reqHTML=reqs.length?`<div class="card reqcard"><h3 style="margin-top:0">🔔 คำขอเป็นเพื่อนใหม่ ${reqs.length}</h3>${reqs.map(r=>`<div class="reqrow"><span><b>${esc(r.name||'?')}</b> เพิ่มคุณเป็นเพื่อน · ${ago(r.ts||0)}</span><span class="row" style="gap:6px"><button class="btn pri" data-reqadd="${r.id}">＋ เพิ่มกลับ</button><button class="btn" data-reqx="${r.id}">✕</button></span></div>`).join('')}</div>`:'';
  NOTI.list.filter(r=>l.includes(r.id)).forEach(r=>FB.db.collection('inbox').doc(FB.uid).collection('req').doc(r.id).delete().catch(()=>{}));
  b.innerHTML=reqHTML+`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div><p class="lbl" style="margin:0">รหัสเพื่อนของคุณ</p><div class="oncode" style="font-size:36px;letter-spacing:6px" id="frmy">${esc(FR.code||'……')}</div></div><button class="btn" id="frcopy">📋 คัดลอก</button></div>
@@ -3263,17 +3275,54 @@ function frDraw(){const b=$('#onbody');if(!b)return;const l=frList();
 
 
 function frMiniHTML(){const l=frList();if(IN_CLAUDE)return'<p class="frm-empty">ใช้ได้ในแอปจากลิงก์ GitHub</p>';if(!l.length)return'<p class="frm-empty">ยังไม่มีเพื่อน · แตะ "จัดการ" เพื่อเพิ่มด้วยรหัส</p>';
- return l.map(uid=>{const p=FR.data[uid];if(!p)return'';const on=!p.away&&Date.now()-p.ls<150000;return`<button class="frm" data-lpgo="friends"><span class="frdot ${on?'on':''}"></span><span class="frm-n">${esc(p.name||'?')}</span><span class="frm-s">${on?esc(p.page||'ออนไลน์'):ago(p.ls||0)} · วันนี้ ${(p.dxp|0)} XP</span></button>`}).join('')||'<p class="frm-empty">กำลังโหลด…</p>'}
+ return l.map(uid=>{const p=FR.data[uid];if(!p)return'';const on=!p.away&&Date.now()-p.ls<150000;return`<button class="frm" data-pvo="${uid}">${avHTML(p,26)}<span class="frdot ${on?'on':''}"></span><span class="frm-n">${esc(p.name||'?')}</span><span class="frm-s">${on?esc(p.page||'ออนไลน์'):ago(p.ls||0)} · วันนี้ ${(p.dxp|0)} XP</span></button>`}).join('')||'<p class="frm-empty">กำลังโหลด…</p>'}
 function frMiniUpdate(){document.querySelectorAll('.frmini').forEach(el=>el.innerHTML=frMiniHTML())}
 setInterval(frMiniUpdate,30000);
 setTimeout(()=>{frMiniUpdate();if(!IN_CLAUDE&&frList().length)fbInit().then(()=>{if(!FR.unsubs.length)frWatch()}).catch(()=>{})},2500);
-document.addEventListener('click',e=>{const g=e.target.closest('[data-lpgo]');if(!g)return;e.preventDefault();arenaOpen(g.dataset.lpgo)});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-pvo]');if(o){e.preventDefault();arenaOpen('friends');fbInit().then(()=>profView(o.dataset.pvo)).catch(()=>{});return}const g=e.target.closest('[data-lpgo]');if(!g)return;e.preventDefault();arenaOpen(g.dataset.lpgo)});
 (()=>{const nav=$('nav.tabs');if(!nav)return;const d=document.createElement('div');d.className='sbfr';d.innerHTML='<div class="lp-frh"><b>👥 เพื่อน</b><button class="lp-frall" data-lpgo="friends">›</button></div><div class="frmini"></div>';nav.appendChild(d)})();
 
 
 function arenaOpen(tab){if(tab)ON.tab=tab;let ov=$('#arenaov');if(!ov){ov=document.createElement('div');ov.id='arenaov';ov.className='arenaov';ov.innerHTML='<div id="arenaV" class="wrap"></div>';document.body.appendChild(ov)}document.documentElement.classList.add('arena-open');online();if(FB)presence(true)}
 function arenaClose(){const ov=$('#arenaov');if(ov){raceSet(null);ov.remove()}document.documentElement.classList.remove('arena-open');if(FB)presence(true)}
 document.addEventListener('click',e=>{if(e.target.closest('#arclose')){arenaClose();return}if(e.target.closest('#arTg,[data-arena]')){e.preventDefault();arenaOpen()}});
+/* ================= PROFILE: customise + friends can view ================= */
+const AVS=['🐼','🐯','🦊','🐱','🐶','🐨','🐸','🐧','🦄','🐲','🐙','🦉','🐰','🐻','🦁','🐵','🐳','🦋','🌸','🌙','⭐','🔥','🚄','🎧'];
+const BNS=[['red','linear-gradient(135deg,#c62828,#f9a825)'],['sky','linear-gradient(135deg,#1565c0,#4fc3f7)'],['mint','linear-gradient(135deg,#00897b,#a5d6a7)'],['grape','linear-gradient(135deg,#6a1b9a,#ec407a)'],['night','linear-gradient(135deg,#1a237e,#000)'],['sun','linear-gradient(135deg,#ff6f00,#ffd54f)'],['ink','linear-gradient(135deg,#263238,#607d8b)'],['sakura','linear-gradient(135deg,#f48fb1,#fff1f5)']];
+const bnCss=k=>(BNS.find(b=>b[0]===k)||BNS[0])[1];
+const myProf=()=>Object.assign({av:'🐼',img:'',bn:'red',bio:'',fav:''},S.prof||{});
+function allLangStats(){const out={};for(const [c] of LANGS){try{const o=c==='zh'?JSON.parse(localStorage.getItem(KEY)||'{}'):JSON.parse(localStorage.getItem('hskth.lang.'+c)||'{}');const v=Object.values(o.srs||{});if(!v.length&&!o.xp)continue;out[c]={xp:o.xp|0,m:v.filter(x=>x.i>=21).length,l:v.length}}catch(e){}}return out}
+async function profPush(){if(!FB||!FB.uid)return;const p=myProf();try{await FB.db.collection('pub').doc(FB.uid).set({name:oName(),av:p.av,img:p.img||'',bn:p.bn,bio:p.bio,fav:p.fav,langs:allLangStats(),since:S.since||(S.since=Date.now())},{merge:true});save()}catch(e){toast('บันทึกโปรไฟล์ไม่ได้: '+e.message)}}
+function avHTML(p,size){size=size||48;return p&&p.img?`<img class="pav" src="${esc(p.img)}" alt="" style="width:${size}px;height:${size}px">`:`<span class="pav" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.58)}px">${esc((p&&p.av)||'🙂')}</span>`}
+function profCard(p,uid,me){if(!p)return'<div class="card"><p>ไม่พบโปรไฟล์</p></div>';const on=!p.away&&Date.now()-(p.ls||0)<150000;const L=p.langs||{};
+ return`<div class="pcard"><div class="pban" style="background:${bnCss(p.bn)}"></div><div class="pbody"><div class="pavw">${avHTML(p,92)}<span class="frdot ${on?'on':''} pdot"></span></div>
+  <h2 class="pname">${esc(p.name||'?')}</h2><p class="lbl" style="margin:0">${on?'🟢 ออนไลน์ · '+esc(p.page||''):'ออนไลน์ล่าสุด '+ago(p.ls||0)}${p.code?` · รหัส <b>${esc(p.code)}</b>`:''}</p>
+  ${p.bio?`<p class="pbio">${esc(p.bio)}</p>`:''}${p.fav?`<p class="pfav">คำโปรด <span class="hz">${esc(p.fav)}</span></p>`:''}
+  <div class="pstats"><div><b>${p.lvl|0}</b><span>เลเวล</span></div><div><b>${(p.xp|0).toLocaleString()}</b><span>XP</span></div><div><b>🔥${p.st|0}</b><span>วันต่อเนื่อง</span></div><div><b>${(p.wxp|0).toLocaleString()}</b><span>XP สัปดาห์นี้</span></div></div>
+  ${Object.keys(L).length?`<h4 style="margin:14px 0 6px">ภาษาที่เรียน</h4><div class="plangs">${LANGS.filter(([c])=>L[c]).map(([c,f,n])=>{const x=L[c];return`<div class="plang"><span>${f} ${esc(n)}</span><b>${(x.m|0).toLocaleString()}</b><small>คำที่จำได้ · เรียนแล้ว ${(x.l|0).toLocaleString()}</small></div>`}).join('')}</div>`:''}
+  ${me?'<button class="btn pri" data-ot="profile" style="margin-top:12px">✏️ แต่งโปรไฟล์</button>':`<div class="row" style="gap:8px;margin-top:12px"><button class="btn" data-ot="friends">‹ กลับไปรายชื่อเพื่อน</button></div>`}</div></div>`}
+async function profView(uid){ON.tab='pview';ON.pv=uid;const b=$('#onbody');if(!b)return;raceSet(null);b.innerHTML='<div class="card"><div class="spin"></div></div>';document.querySelectorAll('.artab').forEach(t=>t.setAttribute('aria-pressed','false'));
+ try{const d=await FB.db.collection('pub').doc(uid).get();b.innerHTML=profCard(d.exists?d.data():null,uid,uid===FB.uid)}catch(e){b.innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`}}
+function profEdit(){const b=$('#onbody');if(!b)return;const p=myProf();
+ b.innerHTML=`<div class="pedit"><div class="card"><h3 style="margin-top:0">✏️ แต่งโปรไฟล์</h3>
+  <label class="lbl">รูปโปรไฟล์</label><div class="row" style="gap:10px;align-items:center;margin:6px 0">${avHTML(p,64)}<label class="btn" style="cursor:pointer">📷 ใช้รูปของฉัน<input type="file" id="pimg" accept="image/*" hidden></label>${p.img?'<button class="btn" id="pimgx">ลบรูป</button>':''}</div>
+  <div class="avgrid">${AVS.map(a=>`<button class="avb" data-av="${a}" aria-pressed="${!p.img&&p.av===a}">${a}</button>`).join('')}</div>
+  <label class="lbl">สีปก</label><div class="bngrid">${BNS.map(([k,c])=>`<button class="bnb" data-bn="${k}" aria-pressed="${p.bn===k}" style="background:${c}" aria-label="${k}"></button>`).join('')}</div>
+  <label class="lbl">ชื่อที่แสดง</label><input type="text" id="pname" maxlength="20" value="${esc(oName())}" style="width:100%;margin:4px 0 8px">
+  <label class="lbl">คำแนะนำตัว / สถานะ (ไม่เกิน 120 ตัว)</label><textarea id="pbio" maxlength="120" style="width:100%;min-height:64px;margin:4px 0 8px" placeholder="เช่น เตรียมไปฝึกงานที่จีน 🚄 · เป้าหมาย HSK 6">${esc(p.bio)}</textarea>
+  <label class="lbl">คำศัพท์โปรด</label><input type="text" id="pfav" maxlength="20" value="${esc(p.fav)}" placeholder="เช่น 加油" style="width:100%;margin:4px 0 10px">
+  <button class="btn pri" id="psave">💾 บันทึกโปรไฟล์</button></div>
+  <div><p class="lbl" style="margin:0 0 6px">ตัวอย่างที่เพื่อนเห็น</p><div id="pprev"></div></div></div>`;profPreview()}
+function profPreview(){const el=$('#pprev');if(!el)return;const p=myProf(),C=curSt();el.innerHTML=profCard(Object.assign({},p,{name:($('#pname')||{}).value||oName(),bio:($('#pbio')||{}).value??p.bio,fav:($('#pfav')||{}).value??p.fav,ls:Date.now(),page:'ศูนย์เกม',lvl:lvlOf(C.xp),xp:C.xp,st:stStreak(C.log),wxp:monXP(),code:FR.code,langs:allLangStats()}),FB&&FB.uid,false).replace(/<div class="row" style="gap:8px;margin-top:12px">.*?<\/div><\/div><\/div>$/,'</div></div>')}
+function resizeImg(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),sz=128;c.width=c.height=sz;const g=c.getContext('2d'),m=Math.min(im.width,im.height);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,sz,sz);ok(c.toDataURL('image/jpeg',.78))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(file)})}
+async function profClick(t){const av=t.closest('[data-av]');if(av){S.prof=Object.assign(myProf(),{av:av.dataset.av,img:''});save();profEdit();return true}
+ const bn=t.closest('[data-bn]');if(bn){S.prof=Object.assign(myProf(),{bn:bn.dataset.bn});save();profEdit();return true}
+ if(t.id==='pimgx'){S.prof=Object.assign(myProf(),{img:''});save();profEdit();return true}
+ if(t.id==='psave'){const nm=($('#pname').value||'').trim().slice(0,20);if(!nm){toast('ใส่ชื่อก่อน');return true}S.oname=nm;S.online=1;S.prof=Object.assign(myProf(),{bio:$('#pbio').value.trim().slice(0,120),fav:$('#pfav').value.trim().slice(0,20)});save();await profPush();presence(true);lbPush(true);toast('บันทึกโปรไฟล์แล้ว');profView(FB.uid);return true}
+ const pv=t.closest('[data-pv]');if(pv){profView(pv.dataset.pv);return true}return false}
+document.addEventListener('change',async e=>{if(e.target.id!=='pimg')return;const f=e.target.files[0];if(!f)return;try{const img=await resizeImg(f);S.prof=Object.assign(myProf(),{img});save();profEdit();toast('เปลี่ยนรูปแล้ว · กดบันทึกด้วย')}catch(_){toast('อ่านรูปไม่ได้')}});
+document.addEventListener('input',e=>{if(['pname','pbio','pfav'].includes(e.target.id))profPreview()});
+
 /* ---- race track animation ---- */
 const CARS=['🏎️','🚗','🚙','🚕','🛻','🚓','🏍️','🚌','🚑','🚒'];
 const carOf=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))|0;return CARS[Math.abs(h)%CARS.length]};

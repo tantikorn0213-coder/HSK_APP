@@ -315,6 +315,11 @@ mark{background:none;color:var(--red);text-decoration:underline}
 .grnew{padding:14px;overflow:auto}.grpick{display:flex;flex-direction:column;gap:4px;margin-top:6px;max-height:300px;overflow:auto}.grp{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;border:1px solid var(--line)}
 .grman{position:absolute;inset:60px 10px auto 10px;z-index:5}.chmain{position:relative}.chnm{font-size:11px;color:var(--mute);margin:0 0 2px 6px;display:block}
 .xwhy{margin-top:6px;font-size:14px;line-height:1.55}
+.chnsec{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 4px;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}.chnadd{border:0;background:none;font-size:18px;color:var(--mute);cursor:pointer}
+.chnrow{padding:6px 10px!important}.chnh{width:28px;text-align:center;font-size:20px;color:var(--mute);font-weight:700}.chnlive{font-style:normal;margin-left:auto}
+.vrbox{padding:8px;border-bottom:1px solid var(--line);background:#111;max-height:58%;overflow:auto}.vrgrid{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.vrgrid.n1{grid-template-columns:1fr}
+.vrt{position:relative;aspect-ratio:16/9;background:#1e1f22;border-radius:12px;overflow:hidden;display:grid;place-items:center}.vrt.scr{grid-column:1/-1}.vrt video{width:100%;height:100%;object-fit:contain;background:#000}.vrav{transform:scale(1.2)}
+.vrn{position:absolute;left:8px;bottom:6px;color:#fff;font-size:12px;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:8px}.vrctl{display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 0 2px;color:#ccc;flex-wrap:wrap}.vrctl .cvb{width:46px;height:46px}.vrctl .lbl{color:#aaa}
 #intro{position:fixed;inset:0;z-index:400;background:#000;overflow:hidden;font-family:inherit;color:#fff;cursor:pointer}
 #intro.wait .inshk *,#intro.wait .inflash{animation-play-state:paused!important}#intro.wait .inskip{display:none}
 #intro .intap{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(60% 60% at 50% 50%,#1a1f3a,#000)}
@@ -746,7 +751,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.14-10';
+const APP_VER='2026.12.14-11';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -4004,7 +4009,7 @@ document.addEventListener('input',e=>{if(/^stt[wpt]$/.test(e.target.id)){const v
 /* ================= CHAT (DM) + VOICE / VIDEO / SCREEN (WebRTC) ================= */
 const CH={list:[],unsub:null,open:null,mUnsub:null,msgs:[],read:(()=>{try{return JSON.parse(localStorage.getItem('hskth.chread')||'{}')}catch(e){return{}}})()};
 const cidOf=(a,b)=>[a,b].sort().join('_');
-function chWatch(){try{grWatch()}catch(_){}if(CH.unsub||!FB||!FB.uid)return;CH.unsub=FB.db.collection('chats').where('members','array-contains',FB.uid).onSnapshot(q=>{CH.list=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((b.last||{}).ts||0)-((a.last||{}).ts||0));
+function chWatch(){try{grWatch();chnWatch()}catch(_){}if(CH.unsub||!FB||!FB.uid)return;CH.unsub=FB.db.collection('chats').where('members','array-contains',FB.uid).onSnapshot(q=>{CH.list=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((b.last||{}).ts||0)-((a.last||{}).ts||0));
  const fresh=CH.list.find(c=>c.last&&c.last.from!==FB.uid&&c.last.ts>(CH.read[c.id]||0)&&!c._toasted&&(!CH.open||CH.open!==c.id));if(fresh&&fresh.last.ts>Date.now()-60000){toast(`💬 ${(fresh.names||{})[fresh.last.from]||'เพื่อน'}: ${String(fresh.last.text).slice(0,40)}`);sfx('open')}
  chBadge();if($('#chatov'))chList()},()=>{})}
 const chUnread=()=>CH.list.filter(c=>c.last&&c.last.from!==FB.uid&&c.last.ts>(CH.read[c.id]||0)).length+(typeof GR!=='undefined'?grUnread():0);
@@ -4017,16 +4022,16 @@ function chPeer(uid){return FR.data[uid]||null}
 function chList(){const el=$('#chlist');if(!el)return;const me=FB.uid,ids=new Set(frList());CH.list.forEach(c=>c.members.forEach(m=>m!==me&&ids.add(m)));
  const rows=[...ids].map(uid=>{const c=CH.list.find(x=>x.id===cidOf(me,uid)),p=chPeer(uid)||{name:(c&&c.names&&c.names[uid])||'เพื่อน'},on=p.ls&&!p.away&&Date.now()-p.ls<150000,un=c&&c.last&&c.last.from!==me&&c.last.ts>(CH.read[c.id]||0);
   return{uid,c,html:`<button class="chrow ${CH.open===cidOf(me,uid)?'on':''}" data-chsel="${uid}"><span class="chav">${avHTML(p,42)}<i class="frdot ${on?'on':''}"></i></span><span class="chrt"><b>${esc(p.name||'?')}</b><small>${c&&c.last?esc((c.last.from===me?'คุณ: ':'')+String(c.last.text).slice(0,36)):on?'ออนไลน์':'แตะเพื่อเริ่มคุย'}</small></span>${un?'<i class="nbadge inl">•</i>':''}</button>`,t:(c&&c.last&&c.last.ts)||0}}).sort((a,b)=>b.t-a.t);
- el.innerHTML=`<button class="btn grnewb" data-grnew>👥 ＋ สร้างแชทกลุ่ม</button>`+grRows()+(rows.map(r=>r.html).join('')||'<p class="lbl" style="padding:12px">ยังไม่มีเพื่อน · เพิ่มเพื่อนในศูนย์เกม › เพื่อน</p>')}
-function chSelect(uid){const me=FB.uid,cid=cidOf(me,uid);CH.open=cid;CH.peer=uid;CH.grp=null;CH.msgs=[];if(CH.mUnsub)CH.mUnsub();chMain();chList();$('#chatov').classList.add('inroom');
+ el.innerHTML=chnRows()+`<button class="btn grnewb" data-grnew>👥 ＋ สร้างแชทกลุ่ม</button>`+grRows()+(rows.map(r=>r.html).join('')||'<p class="lbl" style="padding:12px">ยังไม่มีเพื่อน · เพิ่มเพื่อนในศูนย์เกม › เพื่อน</p>')}
+function chSelect(uid){const me=FB.uid,cid=cidOf(me,uid);CH.open=cid;CH.peer=uid;CH.grp=null;CH.chn=null;CH.msgs=[];if(CH.mUnsub)CH.mUnsub();chMain();chList();$('#chatov').classList.add('inroom');
  CH.mUnsub=FB.db.collection('chats').doc(cid).collection('msgs').orderBy('ts','asc').limitToLast?FB.db.collection('chats').doc(cid).collection('msgs').orderBy('ts','asc').limitToLast(150).onSnapshot(chMsgs,()=>{}):FB.db.collection('chats').doc(cid).collection('msgs').orderBy('ts','asc').onSnapshot(chMsgs,()=>{});chMarkRead(cid)}
 function chMsgs(q){CH.msgs=q.docs.map(d=>({id:d.id,...d.data()}));chMsgList();chMarkRead(CH.open)}
 function chMain(){const el=$('#chmain'),p=chPeer(CH.peer)||{name:'เพื่อน'};const scr=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);
  el.innerHTML=`<div class="chhd"><button class="btn chback" data-chback>‹</button><span data-pvo="${CH.peer}" style="cursor:pointer">${avHTML(p,38)}</span><b style="flex:1">${esc(p.name||'?')}</b><button class="btn icb" data-call="audio" title="โทรเสียง">${ic('phone',20)}</button><button class="btn icb" data-call="video" title="วิดีโอคอล">${ic('video',20)}</button><button class="btn" data-chclose title="ปิด">✕</button></div>
   <div class="chmsgs" id="chmsgs"><div class="spin"></div></div><div class="chin"><input id="chtext" maxlength="1000" placeholder="พิมพ์ข้อความถึง ${esc(p.name||'เพื่อน')}…" autocomplete="off"><button class="btn pri" id="chsend">ส่ง</button></div>`}
 function chMsgList(){const el=$('#chmsgs');if(!el)return;const me=FB.uid;let lastDay='';el.innerHTML=CH.msgs.map(m=>{const d=new Date(m.ts),day=d.toLocaleDateString('th-TH');const sep=day!==lastDay?`<div class="chday">${day}</div>`:'';lastDay=day;
-  return sep+`<div class="chm ${m.from===me?'me':''}">${CH.grp&&m.from!==me?`<span class="chnm">${esc(m.name||'สมาชิก')}</span>`:''}<div class="chb">${m.call?`📞 ${esc(m.text)}`:esc(m.text)}</div><small>${d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}</small></div>`}).join('')||'<p class="lbl" style="text-align:center;margin-top:30px">ทักทายกันเลย 👋</p>';el.scrollTop=el.scrollHeight}
-async function chSend(text,call){text=String(text||'').trim();if(!text||!CH.open)return;if(CH.grp&&CH.open==='g:'+CH.grp){grSend(text);return}const me=FB.uid,cid=CH.open,ts=Date.now();const names={[me]:oName()};const pp=chPeer(CH.peer);if(pp&&pp.name)names[CH.peer]=pp.name;
+  return sep+`<div class="chm ${m.from===me?'me':''}">${(CH.grp||CH.chn)&&m.from!==me?`<span class="chnm">${esc(m.name||'สมาชิก')}</span>`:''}<div class="chb">${m.call?`📞 ${esc(m.text)}`:esc(m.text)}</div><small>${d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}</small></div>`}).join('')||'<p class="lbl" style="text-align:center;margin-top:30px">ทักทายกันเลย 👋</p>';el.scrollTop=el.scrollHeight}
+async function chSend(text,call){text=String(text||'').trim();if(!text||!CH.open)return;if(CH.grp&&CH.open==='g:'+CH.grp){grSend(text);return}if(CH.chn&&CH.open==='c:'+CH.chn){chnSend(text);return}const me=FB.uid,cid=CH.open,ts=Date.now();const names={[me]:oName()};const pp=chPeer(CH.peer);if(pp&&pp.name)names[CH.peer]=pp.name;
  try{await FB.db.collection('chats').doc(cid).set({members:cid.split('_'),names,last:{text:text.slice(0,200),from:me,ts}},{merge:true});await FB.db.collection('chats').doc(cid).collection('msgs').add({from:me,text:text.slice(0,1000),ts,...(call?{call:1}:{})});if(!call)pushNotify(CH.peer,'chat',oName(),text)}catch(e){toast(e.code==='permission-denied'?'ส่งไม่ได้: ยังไม่ได้อัปเดตกฎ Firebase ชุดล่าสุด (ส่วน chats)':'ส่งไม่ได้: '+e.message)}}
 document.addEventListener('click',e=>{const t=e.target;const c=t.closest('[data-chat]');if(c){e.preventDefault();stClose();chatOpen(c.dataset.chat);return}if(t.closest('[data-chopen]')){e.preventDefault();chatOpen();return}
  if(!t.closest('#chatov'))return;if(t.closest('[data-chclose]')){chClose();return}if(t.closest('[data-chback]')){$('#chatov').classList.remove('inroom');return}
@@ -4050,7 +4055,7 @@ async function grCreate(){const name=($('#grname').value||'').trim()||'กลุ
  const names={[me]:oName()};mem.forEach(u=>{const p=chPeer(u);if(p&&p.name)names[u]=p.name});
  try{const r={id:'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};await FB.db.collection('groups').doc(r.id).set({name:name.slice(0,40),emoji,owner:me,members:[me,...mem].slice(0,30),names,ts:Date.now(),last:{text:`${oName()} สร้างกลุ่ม`,from:me,ts:Date.now(),name:oName()}});GR.list.push({id:r.id,name:name.slice(0,40),emoji,owner:me,members:[me,...mem],names});grSelect(r.id);toast('สร้างกลุ่มแล้ว')}
  catch(e){toast(e.code==='permission-denied'?'สร้างกลุ่มไม่ได้: ต้องเพิ่มกฎ Firebase ส่วน groups ก่อน':'สร้างไม่ได้: '+e.message)}}
-function grSelect(gid){CH.open='g:'+gid;CH.grp=gid;CH.peer=null;CH.msgs=[];if(CH.mUnsub)CH.mUnsub();const g=GR.list.find(x=>x.id===gid)||{name:'กลุ่ม',members:[]};
+function grSelect(gid){CH.open='g:'+gid;CH.grp=gid;CH.chn=null;CH.peer=null;CH.msgs=[];if(CH.mUnsub)CH.mUnsub();const g=GR.list.find(x=>x.id===gid)||{name:'กลุ่ม',members:[]};
  const el=$('#chmain');$('#chatov').classList.add('inroom');
  el.innerHTML=`<div class="chhd"><button class="btn chback" data-chback>‹</button><span class="grav">${esc(g.emoji||'👥')}</span><b style="flex:1" id="grhn">${esc(g.name||'กลุ่ม')} <small class="lbl">· ${(g.members||[]).length} คน</small></b><button class="btn" data-grman title="สมาชิก">👤＋</button><button class="btn" data-chclose>✕</button></div>
   <div class="chmsgs" id="chmsgs"><div class="spin"></div></div><div class="chin"><input id="chtext" maxlength="1000" placeholder="พิมพ์ข้อความถึงกลุ่ม…" autocomplete="off"><button class="btn pri" id="chsend">ส่ง</button></div>`;
@@ -4068,6 +4073,78 @@ document.addEventListener('click',async e=>{const t=e.target;if(!t.closest('#cha
  if(t.closest('[data-grman]')){grManage();return}if(t.closest('[data-grmanx]')){const b=$('.grman');if(b)b.remove();return}
  if(t.closest('[data-gradd]')){const add=[...document.querySelectorAll('.grman input:checked')].map(i=>i.value);if(!add.length)return;const nm={};add.forEach(u=>{const p=chPeer(u);if(p&&p.name)nm['names.'+u]=p.name});try{await FB.db.collection('groups').doc(CH.grp).update({members:FV.arrayUnion(...add),...nm});toast('เพิ่มสมาชิกแล้ว');$('.grman').remove()}catch(er){toast('เพิ่มไม่ได้: '+er.message)}return}
  if(t.closest('[data-grleave]')){if(!confirm('ออกจากกลุ่มนี้?'))return;try{await FB.db.collection('groups').doc(CH.grp).update({members:FV.arrayRemove(FB.uid)});if(CH.mUnsub)CH.mUnsub();CH.open=null;CH.grp=null;$('#chmain').innerHTML='<div class="chempty">ออกจากกลุ่มแล้ว</div>'}catch(er){toast('ออกไม่ได้: '+er.message)}return}},true);
+/* ===== public channels (Discord-like) + voice/video rooms (mesh WebRTC) ===== */
+const CHN={list:[],unsub:null,seeded:false};window.__chn=()=>({CHN,VR});
+const CHN_DEF=[['general','ทั่วไป','💬'],['hsk','ถาม-ตอบ HSK','📚'],['intern','ฝึกงานจีน','🚄'],['english','ภาษาอังกฤษ','🇬🇧'],['games','ห้องเล่นเกม','🎮'],['study','ห้องติวด้วยกัน','🎧']];
+function chnWatch(){if(CHN.unsub||!FB||!FB.uid)return;CHN.unsub=FB.db.collection('channels').onSnapshot(q=>{CHN.list=q.docs.map(d=>({id:d.id,...d.data()}));
+ if(!CHN.seeded){CHN.seeded=true;CHN_DEF.forEach(([id,name,emoji],i)=>{if(!CHN.list.some(c=>c.id===id))FB.db.collection('channels').doc(id).set({name,emoji,ord:i,owner:'',ts:Date.now()}).catch(()=>{})})}
+ if($('#chatov'))chList()},e=>{CHN.err=e&&e.code})}
+function chnRows(){const L=CHN.list.slice().sort((a,b)=>(a.ord??99)-(b.ord??99)||(a.ts||0)-(b.ts||0));
+ return `<div class="chnsec"><span>ช่องสาธารณะ</span><button class="chnadd" data-chnnew title="สร้างช่อง">＋</button></div>`+L.map(c=>{const un=c.last&&c.last.from!==FB.uid&&c.last.ts>(CH.read['c:'+c.id]||0);
+  return `<button class="chrow chnrow ${CH.open==='c:'+c.id?'on':''}" data-chnsel="${c.id}"><span class="chnh">#</span><span class="chrt"><b>${esc(c.emoji||'')} ${esc(c.name||c.id)}</b>${c.last?`<small>${esc((c.last.name||'')+': '+String(c.last.text).slice(0,30))}</small>`:''}</span>${VR.ch===c.id?'<i class="chnlive">🔊</i>':''}${un?'<i class="nbadge inl">•</i>':''}</button>`}).join('')+`<div class="chnsec"><span>แชทส่วนตัว & กลุ่ม</span></div>`}
+function chnSelect(id){const c=CHN.list.find(x=>x.id===id)||{id,name:id};CH.open='c:'+id;CH.chn=id;CH.grp=null;CH.peer=null;CH.msgs=[];if(CH.mUnsub)CH.mUnsub();
+ const el=$('#chmain');$('#chatov').classList.add('inroom');
+ el.innerHTML=`<div class="chhd"><button class="btn chback" data-chback>‹</button><b style="flex:1"># ${esc(c.emoji||'')} ${esc(c.name||id)}</b><button class="btn ${VR.ch===id?'pri':''}" data-vrjoin="${id}">${VR.ch===id?'🔊 อยู่ในห้องคุย':'🎙️ เข้าห้องคุย'}</button><button class="btn" data-chclose>✕</button></div>
+  <div id="vrbox"></div><div class="chmsgs" id="chmsgs"><div class="spin"></div></div><div class="chin"><input id="chtext" maxlength="1000" placeholder="ส่งข้อความถึง #${esc(c.name||id)}" autocomplete="off"><button class="btn pri" id="chsend">ส่ง</button></div>`;
+ const q=FB.db.collection('channels').doc(id).collection('msgs').orderBy('ts','asc');CH.mUnsub=(q.limitToLast?q.limitToLast(150):q).onSnapshot(chMsgs,e=>{const m=$('#chmsgs');if(m)m.innerHTML='<p class="lbl" style="padding:20px">อ่านช่องนี้ไม่ได้ (ต้องเพิ่มกฎ Firebase ส่วน channels)</p>'});
+ chMarkRead(CH.open);chList();vrDraw()}
+async function chnSend(text){const id=CH.chn,me=FB.uid,ts=Date.now(),p=myProf();
+ try{await FB.db.collection('channels').doc(id).collection('msgs').add({from:me,name:oName(),av:p.av||'',text:text.slice(0,1000),ts});await FB.db.collection('channels').doc(id).update({last:{text:text.slice(0,200),from:me,name:oName(),ts}})}
+ catch(e){toast(e.code==='permission-denied'?'ส่งไม่ได้: ต้องเพิ่มกฎ Firebase ส่วน channels':'ส่งไม่ได้: '+e.message)}}
+async function chnNew(){const name=(prompt('ชื่อช่องใหม่ (เช่น ติวสอบ, ห้องคุยเล่น)')||'').trim().slice(0,30);if(!name)return;const id='c'+Date.now().toString(36);
+ try{await FB.db.collection('channels').doc(id).set({name,emoji:'💬',ord:50,owner:FB.uid,ts:Date.now()});chnSelect(id)}catch(e){toast('สร้างไม่ได้: '+(e.code==='permission-denied'?'ต้องเพิ่มกฎ Firebase ส่วน channels':e.message))}}
+
+/* ---- voice / video room ---- */
+const VR={ch:null,peers:{},local:null,cam:null,scr:null,mic:true,camOn:false,un:[],hb:0,me:null};
+const VR_ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
+function vrRef(ch){return FB.db.collection('vrooms').doc(ch)}
+async function vrJoin(ch){if(VR.ch===ch){vrLeave();return}if(VR.ch)await vrLeave();if(CL&&CL.pc){toast('วางสายที่โทรอยู่ก่อน');return}
+ try{VR.local=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false})}catch(e){toast('เปิดไมค์ไม่ได้: '+e.message);return}
+ Object.assign(VR,{ch,peers:{},mic:true,camOn:false,cam:null,scr:null,me:FB.uid});const me=FB.uid,p=myProf();
+ const upd=()=>vrRef(ch).collection('peers').doc(me).set({name:oName(),av:p.av||'',img:p.img||'',ts:Date.now(),cam:VR.camOn,scr:!!VR.scr,mic:VR.mic}).catch(()=>{});await upd();VR.hb=setInterval(upd,8000);VR.upd=upd;
+ VR.un.push(vrRef(ch).collection('peers').onSnapshot(q=>{const now=Date.now(),live={};q.docs.forEach(d=>{const x=d.data();if(d.id!==me&&now-(x.ts||0)<30000)live[d.id]=x});VR.info=live;
+  for(const uid in live)if(!VR.peers[uid]&&me<uid)vrConnect(uid,true);for(const uid in VR.peers)if(!live[uid])vrDrop(uid);vrDraw();chList()}));
+ VR.un.push(vrRef(ch).collection('sig').where('to','==',me).onSnapshot(q=>q.docChanges().forEach(c=>{if(c.type==='added'){vrSig(c.doc.data()).catch(e=>console.warn(e));try{(c.doc.ref||vrRef(ch).collection('sig').doc(c.doc.id)).delete().catch(()=>{})}catch(_){}}})));
+ addEventListener('pagehide',vrBye);sfx('open');vrDraw();chnSelectSoft()}
+function chnSelectSoft(){const b=document.querySelector('[data-vrjoin]');if(b){b.classList.toggle('pri',!!VR.ch);b.textContent=VR.ch?'🔊 อยู่ในห้องคุย':'🎙️ เข้าห้องคุย'}chList()}
+function vrBye(){if(VR.ch&&VR.me)vrRef(VR.ch).collection('peers').doc(VR.me).delete().catch(()=>{})}
+async function vrLeave(){if(!VR.ch)return;vrBye();clearInterval(VR.hb);VR.un.forEach(u=>{try{u()}catch(_){}});VR.un=[];for(const u in VR.peers)vrDrop(u);
+ [VR.local,VR.cam,VR.scr].forEach(s=>s&&s.getTracks().forEach(t=>t.stop()));Object.assign(VR,{ch:null,peers:{},local:null,cam:null,scr:null,camOn:false});removeEventListener('pagehide',vrBye);vrDraw();chnSelectSoft();sfx('close')}
+function vrSend(to,type,data){return vrRef(VR.ch).collection('sig').add({from:VR.me,to,type,data:JSON.stringify(data),ts:Date.now()}).catch(()=>{})}
+function vrPC(uid){const pc=new RTCPeerConnection(VR_ICE),P=VR.peers[uid]={pc,stream:new MediaStream(),q:[],remote:false};
+ pc.onicecandidate=e=>{if(e.candidate)vrSend(uid,'ice',e.candidate.toJSON())};
+ pc.ontrack=e=>{const s=P.stream;s.getTracks().filter(t=>t.kind===e.track.kind).forEach(t=>s.removeTrack(t));s.addTrack(e.track);e.track.onunmute=()=>vrDraw();vrDraw()};
+ pc.onconnectionstatechange=()=>{if(['failed','closed'].includes(pc.connectionState))vrDrop(uid);vrDraw()};return P}
+function vrVideoTrack(){return VR.scr?VR.scr.getVideoTracks()[0]:VR.camOn&&VR.cam?VR.cam.getVideoTracks()[0]:null}
+async function vrConnect(uid,offer){const P=vrPC(uid),pc=P.pc;const a=VR.local.getAudioTracks()[0];
+ P.aT=pc.addTransceiver('audio',{direction:'sendrecv'});P.vT=pc.addTransceiver('video',{direction:'sendrecv'});await P.aT.sender.replaceTrack(a||null);await P.vT.sender.replaceTrack(vrVideoTrack());vrEnc(P);
+ if(offer){const o=await pc.createOffer();await pc.setLocalDescription(o);vrSend(uid,'offer',{type:o.type,sdp:o.sdp})}}
+async function vrSig(m){if(!VR.ch)return;const uid=m.from,d=JSON.parse(m.data);let P=VR.peers[uid];
+ if(m.type==='offer'){if(!P){P=vrPC(uid)}const pc=P.pc;await pc.setRemoteDescription(d);P.remote=true;const tr=pc.getTransceivers();P.aT=tr.find(t=>t.receiver.track.kind==='audio');P.vT=tr.find(t=>t.receiver.track.kind==='video');
+  if(P.aT){P.aT.direction='sendrecv';await P.aT.sender.replaceTrack(VR.local.getAudioTracks()[0]||null)}if(P.vT){P.vT.direction='sendrecv';await P.vT.sender.replaceTrack(vrVideoTrack())}vrEnc(P);
+  const ans=await pc.createAnswer();await pc.setLocalDescription(ans);vrSend(uid,'answer',{type:ans.type,sdp:ans.sdp});for(const c of P.q.splice(0))pc.addIceCandidate(c).catch(()=>{})}
+ else if(m.type==='answer'&&P){await P.pc.setRemoteDescription(d);P.remote=true;for(const c of P.q.splice(0))P.pc.addIceCandidate(c).catch(()=>{})}
+ else if(m.type==='ice'&&P){if(P.remote)P.pc.addIceCandidate(d).catch(()=>{});else P.q.push(d)}}
+function vrDrop(uid){const P=VR.peers[uid];if(!P)return;try{P.pc.close()}catch(_){}delete VR.peers[uid];vrDraw()}
+async function vrEnc(P){if(!P.vT)return;try{const s=P.vT.sender,p=s.getParameters();if(!p.encodings||!p.encodings.length)p.encodings=[{}];const hi=!!VR.scr;p.encodings[0].maxBitrate=hi?6000000:1200000;p.encodings[0].maxFramerate=hi?60:30;p.degradationPreference=hi?'maintain-framerate':'balanced';await s.setParameters(p)}catch(_){}}
+async function vrSetVideo(){const t=vrVideoTrack();for(const u in VR.peers){const P=VR.peers[u];if(P.vT){await P.vT.sender.replaceTrack(t).catch(()=>{});vrEnc(P)}}VR.upd&&VR.upd();vrDraw()}
+async function vrCam(){if(VR.camOn){VR.camOn=false;VR.cam&&VR.cam.getTracks().forEach(t=>t.stop());VR.cam=null}else{try{VR.cam=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}}});VR.camOn=true}catch(e){toast('เปิดกล้องไม่ได้')}}await vrSetVideo()}
+async function vrScreen(){if(VR.scr){VR.scr.getTracks().forEach(t=>t.stop());VR.scr=null;await vrSetVideo();return}if(!navigator.mediaDevices.getDisplayMedia){toast('อุปกรณ์นี้แชร์หน้าจอไม่ได้ (ใช้ได้บนคอมพิวเตอร์)');return}
+ try{const s=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:60,max:60},width:{ideal:1920},height:{ideal:1080}},audio:false});const t=s.getVideoTracks()[0];try{t.contentHint='motion'}catch(_){}t.onended=()=>{if(VR.scr===s){VR.scr=null;vrSetVideo()}};VR.scr=s;await vrSetVideo()}catch(e){}}
+function vrMic(){VR.mic=!VR.mic;VR.local&&VR.local.getAudioTracks().forEach(t=>t.enabled=VR.mic);VR.upd&&VR.upd();vrDraw()}
+function vrTile(uid,name,stream,info,me){const hasV=stream&&stream.getVideoTracks().some(t=>t.readyState==='live'&&!t.muted)&&(me?!!vrVideoTrack():true);
+ return `<div class="vrt ${info&&info.scr?'scr':''}" data-vruid="${uid}">${hasV?`<video autoplay playsinline ${me?'muted':''}></video>`:`<div class="vrav">${avHTML(info||{},64)}</div>`}<span class="vrn">${info&&info.mic===false?'🔇 ':''}${esc(name)}${me?' (คุณ)':''}${info&&info.scr?' · 🖥️':''}</span></div>`}
+function vrAudio(){let h=document.getElementById('vraudio');if(!h){h=document.createElement('div');h.id='vraudio';h.hidden=true;document.body.appendChild(h)}
+ for(const a of [...h.children])if(!VR.peers[a.dataset.u])a.remove();for(const u in VR.peers){let a=h.querySelector(`[data-u="${u}"]`);if(!a){a=document.createElement('audio');a.autoplay=true;a.dataset.u=u;h.appendChild(a)}if(a.srcObject!==VR.peers[u].stream){a.srcObject=VR.peers[u].stream;a.play().catch(()=>{})}}}
+function vrDraw(){try{vrAudio()}catch(_){}const box=$('#vrbox');if(!box)return;if(!VR.ch||CH.chn!==VR.ch){box.innerHTML='';box.className='';return}box.className='vrbox';
+ const me=FB.uid,p=myProf(),meStream=new MediaStream(vrVideoTrack()?[vrVideoTrack()]:[]);
+ const tiles=[vrTile(me,oName(),meStream,{av:p.av,img:p.img,mic:VR.mic,scr:!!VR.scr},true)].concat(Object.keys(VR.peers).map(u=>vrTile(u,(VR.info&&VR.info[u]&&VR.info[u].name)||'สมาชิก',VR.peers[u].stream,VR.info&&VR.info[u],false)));
+ box.innerHTML=`<div class="vrgrid n${Math.min(6,tiles.length)}">${tiles.join('')}</div><div class="vrctl"><button class="cvb ${VR.mic?'':'off'}" data-vr="mic">${VR.mic?'🎙️':'🔇'}</button><button class="cvb ${VR.camOn?'on':''}" data-vr="cam">📷</button><button class="cvb ${VR.scr?'on':''}" data-vr="scr">🖥️</button><button class="cvb end" data-vr="leave">📞</button><span class="lbl">${Object.keys(VR.peers).length+1} คนในห้อง · สูงสุดแนะนำ 6 คน</span></div>`;
+ box.querySelectorAll('[data-vruid]').forEach(t=>{const u=t.dataset.vruid,v=t.querySelector('video');const st=u===me?meStream:VR.peers[u]&&VR.peers[u].stream;if(v&&st){v.srcObject=st;v.play().catch(()=>{})}})}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#chatov'))return;
+ const s=t.closest('[data-chnsel]');if(s){chnSelect(s.dataset.chnsel);return}if(t.closest('[data-chnnew]')){chnNew();return}
+ const j=t.closest('[data-vrjoin]');if(j){vrJoin(j.dataset.vrjoin);return}
+ const v=t.closest('[data-vr]');if(v){const k=v.dataset.vr;if(k==='mic')vrMic();else if(k==='cam')vrCam();else if(k==='scr')vrScreen();else vrLeave();return}},true);
 /* ---- WebRTC calls (signalling through Firestore) ---- */
 const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
 const CL={pc:null,cid:null,sid:null,peer:null,local:null,cam:null,screen:null,unsubs:[],role:null,mic:true,camOn:false,ring:null};

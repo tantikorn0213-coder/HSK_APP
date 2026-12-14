@@ -738,7 +738,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.13-58';
+const APP_VER='2026.12.14-1';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -2845,8 +2845,7 @@ async function doUpdate(){
 }
 try{const v=sessionStorage.getItem('hskth.updated');if(v!==null){sessionStorage.removeItem('hskth.updated');setTimeout(()=>{const d=document.createElement('div');d.className='updfs updok';d.innerHTML=`<div class="updin"><div class="updseal">✓</div><h2>อัปเดตเรียบร้อย</h2><p class="updver">เวอร์ชัน <b>${esc(APP_VER)}</b></p></div>`;document.body.appendChild(d);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),500)},1400)},50)}}catch(e){}
 document.addEventListener('click',e=>{if(e.target.closest('#updGo')||e.target.closest('#updNow'))doUpdate();else if(e.target.closest('#updX'))showUpdBar(false);else if(e.target.closest('#updChk'))checkUpdate(true)});
-setTimeout(()=>checkUpdate(false),1200);setInterval(()=>checkUpdate(false),10*60*1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
+setTimeout(()=>{if(!window.__updating&&!document.getElementById('intro'))checkUpdate(false)},1200);
 ['selectstart','contextmenu'].forEach(ev=>document.addEventListener(ev,e=>{const el=e.target.nodeType===3?e.target.parentElement:e.target;if(el&&el.closest&&el.closest('.nosel')&&!el.closest('input,textarea'))e.preventDefault()}));
 document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('#wbox'))e.preventDefault()},{passive:false});
 /* ================= MULTI-LANGUAGE ================= */
@@ -3462,8 +3461,8 @@ async function onClick(e){const t=e.target,g=t.closest('[data-go]');if(g){onLeav
  const fd=t.closest('[data-frdel]');if(fd){frSave(frList().filter(x=>x!==fd.dataset.frdel));frWatch();frDraw();return}}
 const RC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 async function createRoom(){const code=Array.from({length:4},()=>RC[Math.floor(Math.random()*RC.length)]).join('');
- try{await FB.db.collection('rooms').doc(code).set({host:FB.uid,hname:oName(),guest:null,gname:'',lang:PT.lang||LANG||'zh',lv:PT.lv||'4',n:10,seed:code+Date.now(),st:'wait',sc:{},ix:{},ts:Date.now()});watchRoom(code)}catch(e){toast('สร้างห้องไม่ได้: '+e.message)}}
-async function joinRoom(code){ON.err='';if(code.length<4){ON.err='รหัสห้องไม่ครบ';onRender();return}const ref=FB.db.collection('rooms').doc(code);
+ try{await FB.db.collection('rooms').doc(code).set({host:FB.uid,hname:oName(),guest:null,gname:'',lang:PT.lang||LANG||'zh',lv:PT.lv||'4',n:10,seed:code+Date.now(),st:'wait',sc:{},ix:{},ts:Date.now(),v:APP_VER});watchRoom(code)}catch(e){toast('สร้างห้องไม่ได้: '+e.message)}}
+async function joinRoom(code){ON.err='';if(code.length<4){ON.err='รหัสห้องไม่ครบ';onRender();return}const ref=FB.db.collection('rooms').doc(code);try{const pre=await ref.get();if(pre.exists&&await verGate(pre.data().v,'d:'+code))return}catch(_){}
  try{await FB.db.runTransaction(async tr=>{const d=await tr.get(ref);if(!d.exists)throw new Error('ไม่พบห้องนี้');const r=d.data();if(r.host===FB.uid||r.guest===FB.uid)return;if(r.guest)throw new Error('ห้องเต็มแล้ว');tr.update(ref,{guest:FB.uid,gname:oName(),st:'go',ts:Date.now()})});watchRoom(code)}
  catch(e){ON.err=e.message||'เข้าห้องไม่ได้';onRender()}}
 function watchRoom(code){if(ON.rUnsub)ON.rUnsub();ON.code=code;ON.rUnsub=FB.db.collection('rooms').doc(code).onSnapshot(d=>{if(!d.exists){toast('ห้องถูกปิดแล้ว');onLeave();onRender();return}const r=d.data();const was=ON.room;ON.room=r;
@@ -3611,23 +3610,32 @@ function partyQs(bank,lv,n,seed,lang){const rng=mkRng(seed),pool=(lv==='mix'?Obj
 const PT={code:null,g:null,players:[],unsubG:null,unsubP:null,qs:null,qsKey:'',seenQi:-1,seenAt:0,my:{},hostTimer:null,lv:null,lang:null,n:10,dur:15,err:'',rewarded:false,revealAt:0};
 function ptLeave(del){if(PT.unsubG)PT.unsubG();if(PT.unsubP)PT.unsubP();clearInterval(PT.hostTimer);PT.unsubG=PT.unsubP=null;PT.hostTimer=null;
  if(del&&PT.g&&PT.g.host===FB.uid&&PT.code)FB.db.collection('games').doc(PT.code).delete().catch(()=>{});PT.code=null;PT.g=null;PT.players=[];PT.qs=null;PT.qsKey='';PT.my={};PT.rewarded=false}
+/* ---- version gate for realtime games: everyone on the same version ---- */
+const verCmp=(a,b)=>{const p=x=>String(x||'').split(/[.\-]/).map(n=>+n||0);const A=p(a),B=p(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)!==(B[i]||0))return (A[i]||0)-(B[i]||0)}return 0};
+async function verGate(roomV,rejoin){if(!roomV||roomV===APP_VER||IN_CLAUDE)return false;
+ if(verCmp(roomV,APP_VER)>0){toast('ห้องนี้ใช้เวอร์ชันใหม่กว่า กำลังอัปเดตให้ตรงกัน แล้วจะพากลับเข้าห้องอัตโนมัติ');try{sessionStorage.setItem('hskth.rejoin',rejoin);sessionStorage.removeItem('hskth.updtry')}catch(_){}
+  let j=null;try{j=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()}catch(_){}UPD.latest=(j&&j.v)||roomV;UPD.notes=(j&&j.notes)||'';setTimeout(()=>doUpdate(),600);return true}
+ toast('⚠️ เจ้าของห้องใช้เวอร์ชันเก่ากว่า ให้เขาปิดแอปแล้วเปิดใหม่เพื่ออัปเดต');return false}
+setTimeout(function rj(){let c='';try{c=sessionStorage.getItem('hskth.rejoin')||''}catch(_){}if(!c)return;if(!(FB&&FB.uid)){if(!rj.n)rj.n=0;if(rj.n++<40){if(rj.n===1&&typeof fbInit==='function')fbInit().catch(()=>{});setTimeout(rj,500)}return}
+ try{sessionStorage.removeItem('hskth.rejoin')}catch(_){}const [k,code]=c.split(':');if(k==='p'){arenaOpen('party');ptJoin(code)}else{arenaOpen('duel');joinRoom(code)}},2500);
 async function ptCreate(){const code=Array.from({length:5},()=>'0123456789'[Math.floor(Math.random()*10)]).join('');const lang=PT.lang||LANG||'zh',lv=PT.lv||PLV[lang][0];
- try{await FB.db.collection('games').doc(code).set({host:FB.uid,hname:oName(),lang,lv,n:PT.n,dur:PT.dur*1000,seed:code+':'+Date.now(),st:'lobby',qi:-1,ts:Date.now()});await ptJoin(code)}catch(e){toast('สร้างห้องไม่ได้: '+e.message)}}
+ try{await FB.db.collection('games').doc(code).set({host:FB.uid,hname:oName(),lang,lv,n:PT.n,dur:PT.dur*1000,seed:code+':'+Date.now(),st:'lobby',qi:-1,ts:Date.now(),v:APP_VER});await ptJoin(code)}catch(e){toast('สร้างห้องไม่ได้: '+e.message)}}
 async function ptJoin(code){PT.err='';code=String(code||'').replace(/\D/g,'');if(code.length!==5){PT.err='รหัสห้องต้องเป็นตัวเลข 5 หลัก';onRender();return}
- try{const d=await FB.db.collection('games').doc(code).get();if(!d.exists)throw new Error('ไม่พบห้องนี้');if(d.data().st==='end')throw new Error('เกมนี้จบไปแล้ว');
-  await FB.db.collection('games').doc(code).collection('p').doc(FB.uid).set({name:oName(),score:0,qi:-1,ok:false,gain:0,streak:0,ts:Date.now()});PT.code=code;ptWatch()}catch(e){PT.err=e.message;onRender()}}
+ try{const d=await FB.db.collection('games').doc(code).get();if(!d.exists)throw new Error('ไม่พบห้องนี้');if(d.data().st==='end')throw new Error('เกมนี้จบไปแล้ว');if(await verGate(d.data().v,'p:'+code))return;
+  await FB.db.collection('games').doc(code).collection('p').doc(FB.uid).set({name:oName(),score:0,qi:-1,ok:false,gain:0,streak:0,ts:Date.now(),v:APP_VER});PT.code=code;ptWatch()}catch(e){PT.err=e.message;onRender()}}
 function ptWatch(){const ref=FB.db.collection('games').doc(PT.code);
  PT.unsubG=ref.onSnapshot(async d=>{if(!d.exists){toast('ห้องถูกปิดแล้ว');ptLeave();onRender();return}PT.g=d.data();const g=PT.g;
   const key=g.seed+'|'+g.lv+'|'+g.lang;if(PT.qsKey!==key){const fresh=!!PT.qsKey;PT.qsKey=key;PT.qs=null;PT.my={};PT.rewarded=false;if(fresh&&g.st==='lobby')ref.collection('p').doc(FB.uid).set({name:oName(),score:0,qi:-1,ok:false,gain:0,streak:0,ts:Date.now()}).catch(()=>{});const bank=await getBank(g.lang);PT.qs=partyQs(bank,g.lv,g.n,g.seed,g.lang)}
-  if(g.qi!==PT.seenQi){PT.seenQi=g.qi;PT.seenAt=Date.now()}if(g.st==='reveal'&&!PT.revealAt)PT.revealAt=Date.now();if(g.st!=='reveal')PT.revealAt=0;
+  const syncT=t=>t&&Math.abs(Date.now()-t)<4000?t:Date.now();if(g.qi!==PT.seenQi){PT.seenQi=g.qi;PT.seenAt=syncT(g.qAt)}if(g.st==='reveal'&&!PT.revealAt)PT.revealAt=syncT(g.rAt);if(g.st!=='reveal')PT.revealAt=0;
+  if(g.v&&g.v!==APP_VER&&g.st==='lobby'&&!PT.vchk){PT.vchk=1;verGate(g.v,'p:'+PT.code)}
   if(g.host===FB.uid&&!PT.hostTimer)PT.hostTimer=setInterval(ptHostTick,400);if(ON.tab==='party')ptDraw()});
  PT.unsubP=ref.collection('p').onSnapshot(q=>{PT.players=q.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>b.score-a.score);if(ON.tab==='party')ptDraw()})}
 async function ptHostTick(){const g=PT.g;if(!g||g.host!==FB.uid)return;const ref=FB.db.collection('games').doc(PT.code),now=Date.now();
- if(g.st==='q'){const el=now-PT.seenAt,all=PT.players.length&&PT.players.every(p=>p.qi===g.qi);if(el>g.dur+600||all){await ref.update({st:'reveal'}).catch(()=>{})}}
- else if(g.st==='reveal'){if(PT.revealAt&&now-PT.revealAt>5000){PT.revealAt=0;if(g.qi+1>=g.n)await ref.update({st:'end'}).catch(()=>{});else await ref.update({st:'q',qi:g.qi+1}).catch(()=>{})}}}
-async function ptStart(){if(!PT.g||PT.g.host!==FB.uid)return;await FB.db.collection('games').doc(PT.code).update({st:'q',qi:0,ts:Date.now()}).catch(e=>toast(e.message))}
-async function ptAgain(){if(!PT.g||PT.g.host!==FB.uid)return;await FB.db.collection('games').doc(PT.code).update({st:'lobby',qi:-1,seed:PT.code+':'+Date.now()}).catch(()=>{})}
-async function ptAnswer(k){const g=PT.g;if(!g||g.st!=='q'||PT.my[g.qi]!=null)return;const q=PT.qs[g.qi];const ms=Date.now()-PT.seenAt;const ok=k===q.ans;
+ if(g.st==='q'){const el=now-PT.seenAt,all=PT.players.length&&PT.players.every(p=>p.qi===g.qi);if(el>g.dur+600||all){await ref.update({st:'reveal',rAt:Date.now()}).catch(()=>{})}}
+ else if(g.st==='reveal'){if(PT.revealAt&&now-PT.revealAt>5000){PT.revealAt=0;if(g.qi+1>=g.n)await ref.update({st:'end'}).catch(()=>{});else await ref.update({st:'q',qi:g.qi+1,qAt:Date.now()+300}).catch(()=>{})}}}
+async function ptStart(){if(!PT.g||PT.g.host!==FB.uid)return;await FB.db.collection('games').doc(PT.code).update({st:'q',qi:0,ts:Date.now(),qAt:Date.now()+300,v:APP_VER}).catch(e=>toast(e.message))}
+async function ptAgain(){if(!PT.g||PT.g.host!==FB.uid)return;await FB.db.collection('games').doc(PT.code).update({st:'lobby',qi:-1,seed:PT.code+':'+Date.now(),v:APP_VER}).catch(()=>{})}
+async function ptAnswer(k){const g=PT.g;if(!g||g.st!=='q'||PT.my[g.qi]!=null)return;const q=PT.qs[g.qi];const ms=Math.max(0,Date.now()-PT.seenAt);const ok=k===q.ans;
  const me=PT.players.find(p=>p.id===FB.uid)||{score:0,streak:0};const streak=ok?(me.streak|0)+1:0;const gain=ok?Math.round(1000*(1-Math.min(ms,g.dur)/g.dur/2))+(streak>=3?100:0):0;
  PT.my[g.qi]={k,ok,gain};sfx(ok?'ok':'bad');ptDraw();
  await FB.db.collection('games').doc(PT.code).collection('p').doc(FB.uid).update({score:(me.score|0)+gain,qi:g.qi,ok,gain,streak,ts:Date.now()}).catch(()=>{})}
@@ -3657,7 +3665,7 @@ function ptDraw(){const b=$('#onbody');if(!b)return;const g=PT.g,me=FB.uid;if(ON
  if(g.st==='reveal'){const meP=PT.players.find(p=>p.id===me)||{};const r=PT.my[g.qi];
   b.innerHTML=`<div class="card"><p class="lbl">ข้อ ${g.qi+1}/${g.n} · เฉลย</p>${ptPrompt(q,g.lang)}<div class="ptopts">${q.opts.map((o,k)=>`<div class="ptopt ${k===q.ans?'ok':'dim'}" style="--c:${PCOL[k]}"><span class="pts">${PSHP[k]}</span>${optTxt(q,o,g.lang)}</div>`).join('')}</div>
    <p style="text-align:center;font-size:20px;margin:12px 0">${r?(r.ok?`✅ ถูก! +${r.gain}`:'❌ ผิด'):'⏰ หมดเวลา'}${meP.streak>=2?` · 🔥 ${meP.streak}`:''}</p><h3>อันดับตอนนี้</h3>${ptRank(5)}</div>`;return}
- const left=Math.max(0,g.dur-(Date.now()-PT.seenAt));
+ const left=Math.min(g.dur,Math.max(0,g.dur-(Date.now()-PT.seenAt)));
  b.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><span class="lbl">ข้อ ${g.qi+1}/${g.n}</span><span class="lbl">ตอบแล้ว ${answered}/${PT.players.length}</span></div><div class="pttime"><div id="pttbar" style="width:${left/g.dur*100}%"></div></div>
   ${ptPrompt(q,g.lang)}<div class="ptopts">${q.opts.map((o,k)=>`<button class="ptopt ${mine?(mine.k===k?'pick':'dim'):''}" data-pa="${k}" style="--c:${PCOL[k]}" ${mine?'disabled':''}><span class="pts">${PSHP[k]}</span>${optTxt(q,o,g.lang)}</button>`).join('')}</div>
   ${mine?'<p style="text-align:center" class="lbl">ส่งคำตอบแล้ว · รอเพื่อน…</p>':''}</div>`;

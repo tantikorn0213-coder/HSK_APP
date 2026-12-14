@@ -746,7 +746,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.14-8';
+const APP_VER='2026.12.14-9';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -2904,7 +2904,7 @@ setTimeout(()=>{if(!window.__updating&&!document.getElementById('intro'))checkUp
 ['selectstart','contextmenu'].forEach(ev=>document.addEventListener(ev,e=>{const el=e.target.nodeType===3?e.target.parentElement:e.target;if(el&&el.closest&&el.closest('.nosel')&&!el.closest('input,textarea'))e.preventDefault()}));
 document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('#wbox'))e.preventDefault()},{passive:false});
 /* ================= MULTI-LANGUAGE ================= */
-const LANGS=[['zh','🇨🇳','ภาษาจีน','中文','HSK 1–6 · 5,400 คำ · เขียนตัวจีน · ไต้หวัน (ครบทุกฟังก์ชัน)'],['en','🇬🇧','ภาษาอังกฤษ','English','1,200+ คำ · A1–B2 + ศัพท์วิศวกรรม · แฟลชการ์ด · แบบทดสอบ · วลี · อ่าน'],['de','🇩🇪','ภาษาเยอรมัน','Deutsch','1,000+ คำ · A1–B1 + ศัพท์เทคนิค · คำนามพร้อม der/die/das · แฟลชการ์ด · อ่าน'],['vi','🇻🇳','เหยงเยาเดอะเบาเหยง','Tiếng Việt (ภาษาเวียดนาม)','1,000+ คำ · ระดับ 1–3 · วรรณยุกต์ 6 เสียง · แฟลชการ์ด · วลี · อ่าน']];
+const LANGS=[['zh','🇨🇳','ภาษาจีน','中文','HSK 1–6 · 5,400 คำ · เขียนตัวจีน · ไต้หวัน (ครบทุกฟังก์ชัน)'],['en','🇬🇧','ภาษาอังกฤษ','English','1,800+ คำ · A1–B2 + ศัพท์วิศวกรรม 300 คำ + ไวยากรณ์แนวข้อสอบ · แฟลชการ์ด · แบบทดสอบ · วลี · อ่าน'],['de','🇩🇪','ภาษาเยอรมัน','Deutsch','1,000+ คำ · A1–B1 + ศัพท์เทคนิค · คำนามพร้อม der/die/das · แฟลชการ์ด · อ่าน'],['vi','🇻🇳','เหยงเยาเดอะเบาเหยง','Tiếng Việt (ภาษาเวียดนาม)','1,000+ คำ · ระดับ 1–3 · วรรณยุกต์ 6 เสียง · แฟลชการ์ด · วลี · อ่าน']];
 const LANG=(()=>{try{return localStorage.getItem('hskth.lang')||''}catch(e){return ''}})();
 function switchLang(c){try{ytSavePos()}catch(e){}try{localStorage.setItem('hskth.lang',c)}catch(e){}const u=new URL(location.href);u.hash='#home';location.replace(u.toString());setTimeout(()=>location.reload(),50)}
 function langStats(c){try{if(c==='zh'){const v=Object.values(S.srs||{});return{m:v.filter(x=>x.i>=21).length,l:v.filter(x=>x.i<21).length,t:5529,xp:S.xp||0}}const o=JSON.parse(localStorage.getItem('hskth.lang.'+c)||'{}');const v=Object.values(o.srs||{});return{m:v.filter(x=>x.i>=21).length,l:v.filter(x=>x.i<21).length,t:{en:1245,de:1049,vi:1033}[c],xp:o.xp||0}}catch(e){return{m:0,l:0,t:0,xp:0}}}
@@ -2916,7 +2916,7 @@ function langPicker(first){
  <div class="lp-wrap">
   <div class="lp-top"><span class="lp-seal">言</span><span class="lp-greet">${greet}${S.name?' '+esc(S.name):''} 👋</span></div>
   <h1 class="lp-title">เลือกเส้นทาง<br><span>ภาษาของคุณ</span></h1>
-  <div class="lp-tools"><div id="lpacc" class="lp-acc"></div>
+  <div class="lp-tools"><div id="lpacc" class="lp-acc"></div><button class="btn" data-forceupd title="ล้างแคชและโหลดเวอร์ชันล่าสุด">🔄 อัปเดตแอป</button>
   <aside class="lp-fr"><div class="lp-frh"><b>👥 เพื่อน <i class="nbadge inl" data-badge hidden></i></b><button class="lp-frall" data-lpgo="friends">จัดการ ›</button></div><div class="frmini"></div></aside>
   <button class="lp-mu" id="lpmu" type="button">🔊 <b>เพลงเปิดอยู่</b> · แตะเพื่อปิด</button></div>
   <h3 class="lp-sec">📚 เลือกภาษาที่จะเรียน</h3>
@@ -4429,6 +4429,10 @@ function city3D(o){/* o:{lat,lng,z,title,metro} */let v=$('#mt3d');if(!v){v=docu
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c3]');if(!b||!C3.m)return;const m=C3.m,k=b.dataset.c3;if(k!=='orbit')C3.orbit=false;
  ({orbit:()=>C3.orbit=!C3.orbit,l:()=>m.easeTo({bearing:m.getBearing()-45}),r:()=>m.easeTo({bearing:m.getBearing()+45}),i:()=>m.easeTo({zoom:m.getZoom()+1}),o:()=>m.easeTo({zoom:m.getZoom()-1}),t:()=>m.easeTo({pitch:m.getPitch()>40?0:65}),
   n:()=>{const v=$('#mt3d');v.classList.toggle('night');try{m.setLight(v.classList.contains('night')?{anchor:'viewport',color:'#9db4ff',intensity:.25}:{anchor:'viewport',color:'#fff',intensity:.45,position:[1.4,200,40]});if(m.getLayer('c3b'))m.setPaintProperty('c3b','fill-extrusion-color',v.classList.contains('night')?['interpolate',['linear'],['coalesce',['get','render_height'],10],0,'#2a2f4a',100,'#3d4a8a',300,'#ffd27a']:['interpolate',['linear'],['coalesce',['get','render_height'],10],0,'#e6e1d6',30,'#c9d3e3',90,'#92a8cf',200,'#5f7fc0',400,'#3a5aa8'])}catch(_){}}})[k]()});
+async function forceUpdate(){if(IN_CLAUDE){location.reload();return}toast('กำลังเช็กเวอร์ชันล่าสุด…');let j=null;try{j=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()}catch(_){}
+ UPD.latest=(j&&j.v)||APP_VER;UPD.notes=(j&&j.notes)||'';try{sessionStorage.removeItem('hskth.updtry');localStorage.removeItem('hskth.updg')}catch(_){}
+ if(j&&j.v===APP_VER)toast('เป็นเวอร์ชันล่าสุดแล้ว ('+APP_VER+') · ล้างแคชและโหลดใหม่ให้');window.__updating=false;setTimeout(()=>doUpdate(),500)}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-forceupd]')){const p=$('#uipanel');if(p)p.remove();forceUpdate()}});
 /* ---- settings panel ---- */
 function openUI(){let d=$('#uipanel');if(d){d.remove();return}d=document.createElement('div');d.id='uipanel';d.className='uip';sfx('open');
  d.innerHTML=`<div class="uip-box" role="dialog" aria-label="ตั้งค่าธีมและเสียง"><div class="row" style="justify-content:space-between"><h3 style="margin:0">⚙️ ตั้งค่า</h3><button class="btn" id="uix">✕</button></div>
@@ -4436,6 +4440,7 @@ function openUI(){let d=$('#uipanel');if(d){d.remove();return}d=document.createE
   <h4>🔔 เสียงเอฟเฟกต์</h4><label class="row uirow"><input type="checkbox" id="uisfx" ${UI.sfx?'checked':''}> <span>เสียงตอนกด ตอบถูก/ผิด ตีบอส (นุ่มๆ ผ่อนคลาย)</span></label>
   <label class="row uirow"><span class="lbl" style="width:70px">ความดัง</span><input type="range" id="uisv" min="0" max="1" step="0.05" value="${UI.sfxVol}" style="flex:1"></label>
   <button class="btn" data-acgo style="width:100%;margin:4px 0 8px">👤 บัญชี · ล็อกอิน / ย้ายข้อมูลจาก Claude</button>
+  <button class="btn pri" data-forceupd style="width:100%;margin:0 0 8px">🔄 อัปเดตแอปเดี๋ยวนี้ <small style="opacity:.8">(เวอร์ชัน ${APP_VER})</small></button>
   <h4>🎵 เพลงบรรเลงพื้นหลัง</h4><label class="row uirow"><input type="checkbox" id="uimus" ${UI.music?'checked':''}> <span>เปิดเพลงผ่อนคลาย (สร้างเสียงสดในเครื่อง เล่นได้ไม่จำกัด)</span></label>
   <div class="chips" style="flex-wrap:wrap;margin:6px 0">${[['yt','▶️ YouTube (ลิงก์ที่บันทึก)'],['songs','🎤 เพลงแต่งใหม่ (คาราโอเกะ)'],['piano','🎹 เปียโนนุ่ม'],['bells','🔔 ระฆังลม'],['rain','🌧️ ฝนพรำ'],['lofi','☕ โลไฟ'],['mine','🎧 เพลงของฉัน']].map(([k,n])=>`<button class="chip" data-mst="${k}" aria-pressed="${UI.style===k}">${n}</button>`).join('')}</div>
   <label class="row uirow"><input type="checkbox" id="uikara" ${UI.kara!==false?'checked':''}> <span>แสดงแถบชื่อเพลง/เนื้อเพลงมุมล่างจอ</span></label>

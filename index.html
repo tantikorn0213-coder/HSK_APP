@@ -739,7 +739,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.14-3';
+const APP_VER='2026.12.14-4';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -1550,8 +1550,12 @@ function rsmp(st,n){n=n||W_N;if(st.length<2)return Array(n).fill(st[0]||[0,0]);c
 const sLen=st=>{let s=0;for(let i=1;i<st.length;i++)s+=Math.hypot(st[i][0]-st[i-1][0],st[i][1]-st[i-1][1]);return s};
 const sCen=st=>{let x=0,y=0;st.forEach(p=>{x+=p[0];y+=p[1]});return[x/st.length,y/st.length]};
 const mDist=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=Math.hypot(a[i][0]-b[i][0],a[i][1]-b[i][1]);return s/a.length};
-function sType(st){const a=st[0],b=st[st.length-1],dx=b[0]-a[0],dy=b[1]-a[1],L=sLen(st),ch=Math.hypot(dx,dy);
- if(L<W_S*.13)return['点','จุด'];if(ch<L*.8)return['折','ขีดหักมุม'];const an=Math.atan2(dy,dx)*180/Math.PI;
+const sLenS=st=>sLen(rsmp(st,8));
+function sCorner(st){const p=rsmp(st,16),a=p[0],b=p[p.length-1],ch=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let best=0,k=0;for(let i=2;i<p.length-2;i++){const d=Math.abs((b[0]-a[0])*(a[1]-p[i][1])-(a[0]-p[i][0])*(b[1]-a[1]))/ch;if(d>best){best=d;k=i}}
+ if(best<ch*.24||best<W_S*.06)return false;const v1=[p[k][0]-a[0],p[k][1]-a[1]],v2=[b[0]-p[k][0],b[1]-p[k][1]],l1=Math.hypot(...v1),l2=Math.hypot(...v2);if(l1<W_S*.06||l2<W_S*.06)return false;
+ const cos=(v1[0]*v2[0]+v1[1]*v2[1])/(l1*l2);return cos<.5}
+function sType(st){const a=st[0],b=st[st.length-1],dx=b[0]-a[0],dy=b[1]-a[1],L=sLenS(st),ch=Math.hypot(dx,dy);
+ if(L<W_S*.13)return['点','จุด'];if(sCorner(st))return['折','ขีดหักมุม'];const an=Math.atan2(dy,dx)*180/Math.PI;
  if(an>-25&&an<25)return['横','ขีดนอน'];if(an>=65&&an<=115)return['竖','ขีดตั้ง'];if(an>115&&an<=180)return['撇','ขีดตวัดซ้าย'];if(an>25&&an<65)return['捺','ขีดตวัดขวา'];if(an<=-25&&an>-90)return['提','ขีดเชิดขึ้น'];return['撇','ขีดตวัดซ้าย']}
 function dirTxt(st){const a=st[0],b=st[st.length-1],dx=b[0]-a[0],dy=b[1]-a[1];const h=Math.abs(dx)>W_S*.08?(dx>0?'ซ้ายไปขวา':'ขวาไปซ้าย'):'',v=Math.abs(dy)>W_S*.08?(dy>0?'บนลงล่าง':'ล่างขึ้นบน'):'';return h&&v?`${v} เฉียง${dx>0?'ไปทางขวา':'ไปทางซ้าย'}`:(h||v||'ตามแนวขีด')}
 function hwGoogle(strokes,w,h){const ink=strokes.map(st=>[st.map(p=>Math.round(p[0])),st.map(p=>Math.round(p[1])),st.map((_,i)=>i*16)]);
@@ -1583,14 +1587,14 @@ async function wAnalyze(ch,pad,opt){opt=opt||{};const m=await hwChunk(ch),d=m[ch
  for(let i=0;i<nU;i++){const j=mu[i];if(j==null)continue;const [zh,th]=sType(ref[j]),tag=`${num(i)} ${th} (${zh})`,us=user[i],rs=ref[j];const tips=[];
   {const ut=sType(us)[0];if(!tCompat(ut,zh)){typeBad++;tips.push(`รูปขีดควรเป็น ${zh} (${th}) แต่เขียนออกมาเป็น ${ut}`);bad.add(i)}}
   if(cost[i][j].rev&&sLen(rs)>W_S*.12){revN++;tips.push(`เขียนกลับทิศ ควรลากจาก${dirTxt(rs)}`);bad.add(i)}
-  const c0=W_S*.12,lr=(sLen(us)+c0)/(sLen(rs)+c0);if(zh!=='点'){if(lr<.62&&sLen(rs)>W_S*.2)tips.push(`สั้นไปประมาณ ${Math.round((1-sLen(us)/sLen(rs))*100)}%`);else if(lr>1.65)tips.push(`ยาวเกินไป (ยาวกว่าต้นแบบราว ${Math.min(3,sLen(us)/Math.max(1,sLen(rs))).toFixed(1)} เท่า)`)}
+  const c0=W_S*.15,lu=sLenS(us),lrr=sLenS(rs),lr=(lu+c0)/(lrr+c0);if(zh!=='点'){if(lr<.6&&lrr>W_S*.2)tips.push(`สั้นไปประมาณ ${Math.round((1-lu/lrr)*100)}%`);else if(lr>1.8)tips.push(`ยาวเกินไป (ยาวกว่าต้นแบบราว ${Math.min(3,lu/Math.max(1,lrr)).toFixed(1)} เท่า)`)}
   const uc=sCen(us),rc=sCen(rs),ddx=uc[0]-rc[0],ddy=uc[1]-rc[1];if(Math.hypot(ddx,ddy)>W_S*.14)tips.push(`ตำแหน่งเยื้อง ควรอยู่${Math.abs(ddy)>Math.abs(ddx)?(ddy>0?'สูงขึ้น':'ต่ำลง'):(ddx>0?'ไปทางซ้าย':'ไปทางขวา')}อีกหน่อย`);
   if(zh!=='折'&&zh!=='点'){const a1=Math.atan2(us[us.length-1][1]-us[0][1],us[us.length-1][0]-us[0][0]),a2=Math.atan2(rs[rs.length-1][1]-rs[0][1],rs[rs.length-1][0]-rs[0][0]);let da=Math.abs(a1-a2)*180/Math.PI;if(cost[i][j].rev)da=Math.abs(180-da);if(da>180)da=360-da;
    if(da>30&&da<150)tips.push(`มุมเอียงต่างจากต้นแบบประมาณ ${Math.round(da)}°${zh==='横'?' ขีดนอนควรเกือบตรง เชิดขึ้นเล็กน้อย':zh==='竖'?' ขีดตั้งควรตั้งตรง':''}`)}
   if(zh==='折'&&sLen(us)>0){const c=sLen(us),chd=Math.hypot(us[us.length-1][0]-us[0][0],us[us.length-1][1]-us[0][1]);if(chd>c*.92)tips.push('ควรมีมุมหัก ลากแล้วหักเปลี่ยนทิศในขีดเดียว ไม่ต้องยกปากกา')}
   if(tips.length)issues.push({sev:tips.some(t=>/รูปขีดควรเป็น/.test(t))?2:tips.some(t=>/กลับทิศ/.test(t))?1:0,t:`${tag}: ${tips.join(' · ')}`,u:i})}
  // shape score (old)
- {const hs=[];for(let i=0;i<nU;i++){const j=mu[i];if(j!=null&&sType(ref[j])[0]==='横')hs.push([i,j,sLen(user[i]),sLen(ref[j])])}
+ {const hs=[];for(let i=0;i<nU;i++){const j=mu[i];if(j!=null&&sType(ref[j])[0]==='横')hs.push([i,j,sLenS(user[i]),sLenS(ref[j])])}
   for(let a=0;a<hs.length;a++)for(let b=a+1;b<hs.length;b++){const [i1,j1,u1,r1]=hs[a],[i2,j2,u2,r2]=hs[b],rr=r1/r2,ur=u1/u2;
    if((rr<.8&&ur>1.08)||(rr>1.25&&ur<.93)){typeBad+=2;bad.add(i1);bad.add(i2);const sh=rr<1?[j1,j2]:[j2,j1];issues.push({sev:2,t:`ขีดนอนที่ ${sh[0]+1} ต้องสั้นกว่าขีดนอนที่ ${sh[1]+1} (ตอนนี้กลับกัน ระวังกลายเป็นตัวหน้าตาคล้าย เช่น 未/末 土/士)`})}}}
  const base=opt.paper?(opt.base|0):(await scoreChar(ch,pad)).s;
@@ -1600,7 +1604,7 @@ async function wAnalyze(ch,pad,opt){opt=opt||{};const m=await hwChunk(ch),d=m[ch
  const s=pass?Math.max(70,sc):Math.min(59,sc);
  if(pass)issues.unshift({sev:0,t:`✅ ขีดครบ ${nR} ขีด และรูปขีดตรงกับต้นแบบ`});
  return{s,base,issues,bad,user,ref,n:nR,u:nU,mu,pass}}
-function tCompat(u,r){if(u===r)return true;const g=[['横','提'],['竖','撇'],['点','捺'],['点','提'],['点','撇'],['撇','提'],['竖','折'],['横','折']];return g.some(([a,b])=>(a===u&&b===r)||(a===r&&b===u))&&!(r==='折'&&u!=='折'&&false)}
+function tCompat(u,r){if(u===r)return true;if(u==='折'&&r!=='点')return true;const g=[['横','提'],['竖','撇'],['点','捺'],['点','提'],['点','撇'],['撇','提'],['撇','捺']];return g.some(([a,b])=>(a===u&&b===r)||(a===r&&b===u))}
 function wDrawCmp(cv,A){const g=cv.getContext('2d'),S=cv.width,k=S/W_S;g.clearRect(0,0,S,S);g.fillStyle='#fffdf8';g.fillRect(0,0,S,S);g.strokeStyle='#f0d4cf';g.setLineDash([4,4]);g.beginPath();g.moveTo(S/2,0);g.lineTo(S/2,S);g.moveTo(0,S/2);g.lineTo(S,S/2);g.stroke();g.setLineDash([]);
  g.lineCap=g.lineJoin='round';g.strokeStyle='rgba(60,90,200,.18)';g.lineWidth=11;A.ref.forEach(st=>{g.beginPath();st.forEach((p,i)=>i?g.lineTo(p[0]*k,p[1]*k):g.moveTo(p[0]*k,p[1]*k));g.stroke()});
  A.user.forEach((st,i)=>{g.strokeStyle=A.bad.has(i)?'#e53935':'#222';g.lineWidth=3.2;g.beginPath();st.forEach((p,q)=>q?g.lineTo(p[0]*k,p[1]*k):g.moveTo(p[0]*k,p[1]*k));g.stroke();

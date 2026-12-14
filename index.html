@@ -739,7 +739,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.14-2';
+const APP_VER='2026.12.14-3';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -1355,7 +1355,7 @@ function pickWrite(){
  const pool=srcWords(ws.src).filter(w=>{const n=sentOf(w).replace(/[^一-鿿]/g,'').length;return n>=3&&n<=12});
  const w=bagPick('sd:'+ws.src,pool,w=>w.id);return {text:sentOf(w),py:w.py,th:w.exth||`ใช้คำ ${w.h} (${w.th})`,id:w.id};
 }
-window.__wr={pickWrite,mineSents,S:()=>S,loadSB};
+window.__wr={pickWrite,mineSents,S:()=>S,loadSB,wAnalyze:(...a)=>wAnalyze(...a),hwChunk:(...a)=>hwChunk(...a)};
 function write(){
  const ws=S.wset;
  V.innerHTML=`<div class="row" style="justify-content:space-between"><h2>ฝึกเขียนตัวจีน</h2><span class="lbl">เขียนด้วยนิ้ว เมาส์ หรือ Apple Pencil</span></div>
@@ -1572,25 +1572,35 @@ async function wAnalyze(ch,pad,opt){opt=opt||{};const m=await hwChunk(ch),d=m[ch
  // stroke matching
  const nU=U.length,nR=R.length,cost=[];for(let i=0;i<nU;i++){cost[i]=[];for(let j=0;j<nR;j++){const f=mDist(U[i],R[j]),b=mDist(U[i],R[j].slice().reverse());cost[i][j]={c:Math.min(f,b*1.15),rev:b*1.15<f*.8&&b<W_S*.2}}}
  const pairs=[];for(let i=0;i<nU;i++)for(let j=0;j<nR;j++)pairs.push([cost[i][j].c,i,j]);pairs.sort((a,b)=>a[0]-b[0]);const mu={},mr={};
- for(const [c,i,j] of pairs){if(mu[i]!=null||mr[j]!=null||c>W_S*.3)continue;mu[i]=j;mr[j]=i}
+ for(const [c,i,j] of pairs){if(mu[i]!=null||mr[j]!=null||c>W_S*.42)continue;mu[i]=j;mr[j]=i}let typeBad=0,revN=0;
  if(nU<nR)issues.push({sev:2,t:`ขีดขาดไป ${nR-nU} ขีด (ต้นแบบมี ${nR} ขีด คุณเขียน ${nU} ขีด)`});else if(nU>nR)issues.push({sev:2,t:`ขีดเกินมา ${nU-nR} ขีด (ต้นแบบมี ${nR} ขีด) อาจเขียนขีดเดียวแยกเป็น 2 ขีด`});
  {const miss=[];for(let j=0;j<nR;j++)if(mr[j]==null)miss.push(j);if(miss.length>3)issues.push({sev:2,t:`ขีดที่ยังไม่ตรง/ยังไม่ได้เขียน: ${miss.map(j=>`#${j+1} ${sType(ref[j])[0]}`).join(' ')} — กด "ดูวิธีเขียนที่ถูก" แล้วเขียนตามทีละขีด`});else miss.forEach(j=>{const [zh,th]=sType(ref[j]);issues.push({sev:2,t:`ไม่พบ ${th} (${zh}) ที่ควรเป็นขีดที่ ${j+1} ของตัวต้นแบบ`,ref:j})})}
  for(let i=0;i<nU;i++)if(mu[i]==null){bad.add(i);issues.push({sev:2,t:`${num(i)} ไม่ตรงกับขีดไหนในตัวต้นแบบ`})}
  // order
  const ord=[];for(let i=0;i<nU;i++)if(mu[i]!=null)ord.push([i,mu[i]]);let wrong=[];for(let k=0;k<ord.length;k++){const exp=ord.map(o=>o[1]).sort((a,b)=>a-b)[k];if(ord[k][1]!==exp)wrong.push(ord[k])}
- if(wrong.length){issues.push({sev:2,t:`ลำดับขีดผิด: ${wrong.slice(0,4).map(([i,j])=>`ขีดที่คุณเขียนเป็นอันดับ ${i+1} (${sType(ref[j])[1]}) ควรเป็นอันดับ ${j+1}`).join(' · ')}`});wrong.forEach(([i])=>bad.add(i))}
+ if(wrong.length){issues.push({sev:1,t:`ลำดับขีดผิด (ไม่หักคะแนนมาก): ${wrong.slice(0,4).map(([i,j])=>`ขีดที่คุณเขียนเป็นอันดับ ${i+1} (${sType(ref[j])[1]}) ควรเป็นอันดับ ${j+1}`).join(' · ')}`});wrong.forEach(([i])=>bad.add(i))}
  // per stroke
  for(let i=0;i<nU;i++){const j=mu[i];if(j==null)continue;const [zh,th]=sType(ref[j]),tag=`${num(i)} ${th} (${zh})`,us=user[i],rs=ref[j];const tips=[];
-  if(cost[i][j].rev&&sLen(rs)>W_S*.12){tips.push(`เขียนกลับทิศ ควรลากจาก${dirTxt(rs)}`);bad.add(i)}
+  {const ut=sType(us)[0];if(!tCompat(ut,zh)){typeBad++;tips.push(`รูปขีดควรเป็น ${zh} (${th}) แต่เขียนออกมาเป็น ${ut}`);bad.add(i)}}
+  if(cost[i][j].rev&&sLen(rs)>W_S*.12){revN++;tips.push(`เขียนกลับทิศ ควรลากจาก${dirTxt(rs)}`);bad.add(i)}
   const c0=W_S*.12,lr=(sLen(us)+c0)/(sLen(rs)+c0);if(zh!=='点'){if(lr<.62&&sLen(rs)>W_S*.2)tips.push(`สั้นไปประมาณ ${Math.round((1-sLen(us)/sLen(rs))*100)}%`);else if(lr>1.65)tips.push(`ยาวเกินไป (ยาวกว่าต้นแบบราว ${Math.min(3,sLen(us)/Math.max(1,sLen(rs))).toFixed(1)} เท่า)`)}
   const uc=sCen(us),rc=sCen(rs),ddx=uc[0]-rc[0],ddy=uc[1]-rc[1];if(Math.hypot(ddx,ddy)>W_S*.14)tips.push(`ตำแหน่งเยื้อง ควรอยู่${Math.abs(ddy)>Math.abs(ddx)?(ddy>0?'สูงขึ้น':'ต่ำลง'):(ddx>0?'ไปทางซ้าย':'ไปทางขวา')}อีกหน่อย`);
   if(zh!=='折'&&zh!=='点'){const a1=Math.atan2(us[us.length-1][1]-us[0][1],us[us.length-1][0]-us[0][0]),a2=Math.atan2(rs[rs.length-1][1]-rs[0][1],rs[rs.length-1][0]-rs[0][0]);let da=Math.abs(a1-a2)*180/Math.PI;if(cost[i][j].rev)da=Math.abs(180-da);if(da>180)da=360-da;
    if(da>30&&da<150)tips.push(`มุมเอียงต่างจากต้นแบบประมาณ ${Math.round(da)}°${zh==='横'?' ขีดนอนควรเกือบตรง เชิดขึ้นเล็กน้อย':zh==='竖'?' ขีดตั้งควรตั้งตรง':''}`)}
   if(zh==='折'&&sLen(us)>0){const c=sLen(us),chd=Math.hypot(us[us.length-1][0]-us[0][0],us[us.length-1][1]-us[0][1]);if(chd>c*.92)tips.push('ควรมีมุมหัก ลากแล้วหักเปลี่ยนทิศในขีดเดียว ไม่ต้องยกปากกา')}
-  if(tips.length){issues.push({sev:tips.some(t=>/กลับทิศ/.test(t))?2:1,t:`${tag}: ${tips.join(' · ')}`,u:i});if(tips.length>1||/กลับทิศ/.test(tips[0]))bad.add(i)}}
+  if(tips.length)issues.push({sev:tips.some(t=>/รูปขีดควรเป็น/.test(t))?2:tips.some(t=>/กลับทิศ/.test(t))?1:0,t:`${tag}: ${tips.join(' · ')}`,u:i})}
  // shape score (old)
- const base=opt.paper?(opt.base|0):(await scoreChar(ch,pad)).s;const pen=issues.reduce((a,x)=>a+(x.sev===2?7:x.sev===1?3:1),0);const s=Math.max(0,Math.min(100,Math.round(base-pen*.6)));
- return{s,base,issues,bad,user,ref,n:nR,u:nU,mu}}
+ {const hs=[];for(let i=0;i<nU;i++){const j=mu[i];if(j!=null&&sType(ref[j])[0]==='横')hs.push([i,j,sLen(user[i]),sLen(ref[j])])}
+  for(let a=0;a<hs.length;a++)for(let b=a+1;b<hs.length;b++){const [i1,j1,u1,r1]=hs[a],[i2,j2,u2,r2]=hs[b],rr=r1/r2,ur=u1/u2;
+   if((rr<.8&&ur>1.08)||(rr>1.25&&ur<.93)){typeBad+=2;bad.add(i1);bad.add(i2);const sh=rr<1?[j1,j2]:[j2,j1];issues.push({sev:2,t:`ขีดนอนที่ ${sh[0]+1} ต้องสั้นกว่าขีดนอนที่ ${sh[1]+1} (ตอนนี้กลับกัน ระวังกลายเป็นตัวหน้าตาคล้าย เช่น 未/末 土/士)`})}}}
+ const base=opt.paper?(opt.base|0):(await scoreChar(ch,pad)).s;
+ const unU=[...Array(nU).keys()].filter(i=>mu[i]==null).length,unR=[...Array(nR).keys()].filter(j=>mr[j]==null).length,mc=Object.keys(mu).map(i=>cost[i][mu[i]].c);const avgC=mc.length?mc.reduce((a,b)=>a+b,0)/mc.length/W_S:1;
+ const pass=nU===nR&&unU===0&&unR===0&&typeBad<=Math.max(1,Math.floor(nR*.2));
+ let sc=100-14*Math.abs(nU-nR)-9*(unU+unR)-7*typeBad-2*revN-(wrong.length?3:0)-Math.max(0,Math.round((avgC-.12)*60));sc=Math.round(Math.max(0,Math.min(100,sc*.8+base*.2)));
+ const s=pass?Math.max(70,sc):Math.min(59,sc);
+ if(pass)issues.unshift({sev:0,t:`✅ ขีดครบ ${nR} ขีด และรูปขีดตรงกับต้นแบบ`});
+ return{s,base,issues,bad,user,ref,n:nR,u:nU,mu,pass}}
+function tCompat(u,r){if(u===r)return true;const g=[['横','提'],['竖','撇'],['点','捺'],['点','提'],['点','撇'],['撇','提'],['竖','折'],['横','折']];return g.some(([a,b])=>(a===u&&b===r)||(a===r&&b===u))&&!(r==='折'&&u!=='折'&&false)}
 function wDrawCmp(cv,A){const g=cv.getContext('2d'),S=cv.width,k=S/W_S;g.clearRect(0,0,S,S);g.fillStyle='#fffdf8';g.fillRect(0,0,S,S);g.strokeStyle='#f0d4cf';g.setLineDash([4,4]);g.beginPath();g.moveTo(S/2,0);g.lineTo(S/2,S);g.moveTo(0,S/2);g.lineTo(S,S/2);g.stroke();g.setLineDash([]);
  g.lineCap=g.lineJoin='round';g.strokeStyle='rgba(60,90,200,.18)';g.lineWidth=11;A.ref.forEach(st=>{g.beginPath();st.forEach((p,i)=>i?g.lineTo(p[0]*k,p[1]*k):g.moveTo(p[0]*k,p[1]*k));g.stroke()});
  A.user.forEach((st,i)=>{g.strokeStyle=A.bad.has(i)?'#e53935':'#222';g.lineWidth=3.2;g.beginPath();st.forEach((p,q)=>q?g.lineTo(p[0]*k,p[1]*k):g.moveTo(p[0]*k,p[1]*k));g.stroke();
@@ -1599,7 +1609,7 @@ function wApplyG(rs,gs,chars){
  rs.forEach((A,i)=>{const g=gs[i],ch=(chars||WD.chars)[i];A.g=g;if(!g)return;const k=g.indexOf(ch);
   if(k===0){A.s=Math.max(72,Math.min(100,A.s+8));A.issues=A.issues.filter(x=>x.sev<2||/ลำดับ|กลับทิศ|ขาด|เกิน/.test(x.t));A.gread=`✅ AI อ่านลายมือออกเป็น <span class="hz">${esc(ch)}</span> ถูกต้อง`}
   else if(k>0){A.s=Math.max(0,A.s-5);A.gread=`⚠️ AI อ่านเป็น <span class="hz">${esc(g[0])}</span> ก่อน แล้วจึงเดาว่าเป็น <span class="hz">${esc(ch)}</span> แปลว่ายังคล้าย ${g.slice(0,k).map(x=>`<span class="hz">${esc(x)}</span>`).join(' ')} อยู่`;A.issues.unshift({sev:1,t:`ลายมือยังคล้ายตัว ${g.slice(0,k).join(' ')} ลองดูจุดที่ต่างกันให้ชัดขึ้น`})}
-  else if(A.base>=68){A.gread=`🤔 AI อ่านเป็น <span class="hz">${esc(g[0]||'?')}</span> แต่รูปทรงใกล้ต้นแบบมาก (${A.base}) อาจเป็นที่ AI อ่านพลาด ถ้าคิดว่าถูกกด ✅ ได้เลย`}
+  else if(A.pass||A.base>=68){A.gread=`🤔 AI อ่านเป็น <span class="hz">${esc(g[0]||'?')}</span> แต่รูปทรงใกล้ต้นแบบมาก (${A.base}) อาจเป็นที่ AI อ่านพลาด ถ้าคิดว่าถูกกด ✅ ได้เลย`}
   else{A.gwrong=1;A.s=Math.max(0,Math.min(A.s,55));A.gread=`❌ AI อ่านลายมือนี้เป็น <span class="hz">${esc(g[0]||'?')}</span> ไม่ใช่ <span class="hz">${esc(ch)}</span>`;A.issues.unshift({sev:2,t:`คนอ่านอาจเข้าใจผิดเป็นตัว ${g.slice(0,3).join(' / ')}`})}});
 }
 function wRepHTML(rs,chars){chars=chars||WD.chars;return `<div class="wrep">${rs.map((A,i)=>`<div class="wrc"><div class="wrh"><span class="hz" style="font-size:26px">${esc(chars[i])}</span><b class="wrs ${A.s>=80?'ok':A.s>=60?'in':'no'}">${A.s}</b><span class="lbl">ขีด ${A.u}/${A.n}</span></div>
@@ -1912,7 +1922,7 @@ function buildDaily(force){
  // 4) 10 new HSK1-5 words (weighted: wrong in quizzes, starred, higher level)
  newHSK.forEach(t=>add(t,'คำใหม่ HSK 1–5'));
  // 5) strengthen: written words closest to their due date
- Object.entries(S.wsrs).filter(([t])=>!seen.has(t)).sort((a,b)=>(a[1].d-b[1].d)||(a[1].n-b[1].n)).forEach(([t])=>add(t,'ทวนล่วงหน้า'));
+ Object.entries(S.wsrs).filter(([t,r])=>!seen.has(t)&&!((r.l||0)>=tn-1)).sort((a,b)=>(a[1].d-b[1].d)||(a[1].n-b[1].n)).forEach(([t])=>add(t,'ทวนล่วงหน้า'));
  fresh.forEach(t=>add(t,'คำในคลังของฉัน'));
  if(words.length<N)pickNewHSK(N-words.length,seen).forEach(t=>add(t,'คำใหม่ HSK 1–5'));
  // sentences
@@ -1922,6 +1932,7 @@ function buildDaily(force){
  shuf(words.slice(0,40)).forEach(t=>{if(sents.length<NS)addS(sentFor(t))});
  if(SB){S.sdone=S.sdone||{};const L=shuf(SB.filter(x=>!S.sdone[x.text]));for(const x of L){if(sents.length>=NS)break;addS(Object.assign({},x))}}
  let g=0;while(sents.length<NS&&g++<200){const w=rnd(W.filter(w=>w.l<=5));const n=sentOf(w).replace(/[^一-鿿]/g,'').length;if(n>=3&&n<=12)addS({text:sentOf(w),py:w.py,th:w.exth||`ใช้คำ ${w.h} (${w.th})`,kind:'sent',id:w.id})}
+ {const head=words.slice(0,Math.min(words.length,15)),tail=shuf(words.slice(15));const mix=shuf(head.concat(tail.splice(0,Math.max(0,30-head.length))));words.length=0;words.push(...mix,...tail)}
  const b=bossOf(tn);
  S.wday={v:2,d:td,w:words,why:WHY,s:sents,wi:0,si:0,wok:0,sok:0,hp:Math.min(100,words.length),max:Math.min(100,words.length),boss:b.n,retry:{},combo:0,best:0,won:false,extra:0};save();
 }

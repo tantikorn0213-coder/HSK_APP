@@ -739,7 +739,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.14-5';
+const APP_VER='2026.12.14-6';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -1644,6 +1644,7 @@ document.addEventListener('click',e=>{if(e.target.id==='wanim')showAnim();if(e.t
 function wOvBar(ok){return `<div class="wovr"><span>${ok?'ระบบตรวจว่า <b>ถูก</b>':'ระบบตรวจว่า <b>ผิด</b> · เก็บไว้ทวนพรุ่งนี้'}</span>${ok?'<button class="btn" data-wov="0">❌ จริงๆ ผิด เก็บไว้ทวน</button>':'<button class="btn pri" data-wov="1">✅ ฉันเขียนถูก (ระบบตรวจพลาด)</button>'}</div>`}
 function wOverride(ok,src){const n=WD.snap;if(!n||n.t!==(WD.cur&&WD.cur.text))return;const t=n.t;
  if(n.ww)S.wwrong[t]=JSON.parse(n.ww);else delete S.wwrong[t];if(S.wsrs){if(n.sr)S.wsrs[t]=JSON.parse(n.sr);else delete S.wsrs[t]}
+ if(ok&&WD.dm==='w'&&S.wday&&S.wday.retry&&S.wday.retry[t]){const D=S.wday,k=D.w.indexOf(t,D.wi+1);if(k>0){D.w.splice(k,1);D.retry[t]=0;if(D.max>1){D.max--;D.hp=Math.max(0,D.hp-1)}}}
  WD.recorded=false;const pk=WD.peek;WD.peek=false;recordResult(ok);WD.peek=pk;save();try{renderWPanels()}catch(e){}
  const b=document.querySelector('.wovr');if(b)b.outerHTML=wOvBar(ok);const f=$('#wfb .fb');if(f){f.classList.remove('ok','in','no');f.classList.add(ok?'ok':'no');const h=[...f.querySelectorAll(':scope > b')][0];if(h&&!WD.ovH)WD.ovH=h.innerHTML;if(h)h.innerHTML=src==='ai'?(ok?'✅ AI ตรวจว่าเขียนถูก':'❌ AI ตรวจว่ายังเขียนผิด'):ok?'✅ นับว่าเขียนถูก (ยืนยันเอง)':(WD.ovH||h.innerHTML);f.querySelectorAll('.pcell').forEach(c=>{c.classList.toggle('ok',ok);c.classList.toggle('no',!ok)})}const fx=$('#fixstart');if(fx)fx.style.display=ok?'none':'';toast(ok?'นับว่าเขียนถูกแล้ว ✓':'เก็บไว้ในรายการทวนแล้ว')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wov]');if(b)wOverride(b.dataset.wov==='1')});
@@ -1974,7 +1975,7 @@ function recordResult(ok,skipped){
  const D=S.wday;
  if(WD.dm&&D){
   if(ok){D.combo++;D.best=Math.max(D.best,D.combo)}else D.combo=0;
-  if(WD.dm==='w'){if(ok){D.wok++;bossHit(D.combo>=10?2:1)}else{const k=D.retry[t]||0;if(k<2){D.retry[t]=k+1;const at=Math.min(D.w.length,D.wi+8);D.w.splice(at,0,t);if(D.max<100){D.max++;D.hp++}else D.hp=Math.min(D.max,D.hp+1)}}}
+  if(WD.dm==='w'){if(ok){D.wok++;bossHit(D.combo>=10?2:1)}else{const k=D.retry[t]||0;if(k<1&&!D.w.slice(D.wi+1).includes(t)){D.retry[t]=k+1;const at=Math.min(D.w.length,D.wi+30);D.w.splice(at,0,t);if(D.max<100){D.max++;D.hp++}else D.hp=Math.min(D.max,D.hp+1)}}}
   if(WD.dm==='s'&&ok){D.sok++;bossHit(2)}
   if(WD.dm==='x'&&ok)D.extra++;
  }
@@ -1989,7 +1990,7 @@ function renderWPanels(){
  <div class="row" style="flex-wrap:nowrap;gap:14px"><div class="bossbox">${bossSVG(b,D.won||pct<30)}</div>
  <div style="flex:1"><div class="row" style="justify-content:space-between"><b class="hz" style="font-size:24px">${esc(b.n)}</b><span class="lbl">บอสประจำวัน ${esc(D.d)}</span></div><div class="lbl">${esc(b.th)}</div>
  <div class="hpbar"><i style="width:${pct}%;background:${pct>50?'var(--red)':pct>20?'var(--gold)':'var(--ok)'}"></i><span>${D.won?'ชนะแล้ว!':`HP ${D.hp}/${D.max}`}</span></div>
- <div class="lbl">เขียนถูก = โจมตี 1 · คอมโบ 10 ขึ้นไป = 2 · ประโยคถูก = 2 · เขียนผิด = คำนั้นกลับมาให้เขียนใหม่ (บอสฟื้นเลือด 1) · ชนะได้ 50 XP</div></div></div>
+ <div class="lbl">เขียนถูก = โจมตี 1 · คอมโบ 10 ขึ้นไป = 2 · ประโยคถูก = 2 · เขียนผิด = คำนั้นกลับมาให้แก้ตัวอีก 1 ครั้งในอีกราว 30 คำ (บอสฟื้นเลือด 1) · ชนะได้ 50 XP</div></div></div>
  <div class="two" style="margin-top:12px">
   <div><div class="row" style="justify-content:space-between"><b>คำ ${D.wi}/${D.w.length}</b><span class="lbl">ถูก ${D.wok} · คอมโบสูงสุด ${D.best}</span></div><div class="bar" style="margin:6px 0 10px"><i style="width:${D.w.length?D.wi/D.w.length*100:0}%"></i></div>
    ${D.wi>=D.w.length?`<button class="btn pri" data-dstart="x" style="width:100%">ครบเป้าแล้ว · สุ่มคำเขียนเล่นต่อ${D.extra?` (${D.extra})`:''}</button>`:`<button class="btn pri" data-dstart="w" style="width:100%">${D.wi?'สู้ต่อ (เขียนคำ)':'เริ่มตีบอส'}</button>`}</div>

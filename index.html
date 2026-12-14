@@ -746,7 +746,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.14-9';
+const APP_VER='2026.12.14-10';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -3568,7 +3568,7 @@ function answer(k){const G=ON.game;if(!G||G.locked||G.cd>0)return;const q=G.qs[G
 async function rematch(){const r=ON.room;if(!r||r.host!==FB.uid)return;try{await FB.db.collection('rooms').doc(ON.code).update({seed:ON.code+Date.now(),sc:{},ix:{},st:'go',ts:Date.now()})}catch(e){toast(e.message)}}
 
 /* ================= ACCOUNT: email/Google login + cloud save + move data from Claude ================= */
-const CS_SKIP=/^hskth\.(gal|entered|csync|prof)$/;
+const CS_SKIP=/^hskth\.(gal|entered|csync|prof|dev|updg|rl|updtry|lastuser)$/;
 function bundleKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('hskth.')&&!CS_SKIP.test(k))ks.push(k)}}catch(e){}return ks.sort()}
 function bundle(){const o={};for(const k of bundleKeys()){try{o[k]=localStorage.getItem(k)}catch(e){}}return o}
 function abToB64(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
@@ -3589,14 +3589,16 @@ const kvCol=uid=>FB.db.collection('users').doc(uid).collection('kv');
 const kvId=k=>k.replace(/[\/]/g,'_');
 async function cloudPush(force){const u=firebase.auth().currentUser;if(!isReal(u))return;const d=bundle(),b=FB.db.batch();let n=0,skipped=[];
  for(const k in d){const v=d[k]||'';if(!force&&ACC.sent[k]===v)continue;if(v.length>900000){skipped.push(k);continue}b.set(kvCol(u.uid).doc(kvId(k)),{k,v});ACC.sent[k]=v;n++}
- const ts=Date.now();b.set(kvCol(u.uid).doc('_meta'),{k:'_meta',ts,email:u.email||'',keys:Object.keys(d)});await b.commit();ACC.last=ts;try{localStorage.setItem('hskth.csync',String(ts))}catch(e){}
+ if(!n&&!force)return 0;const ts=Date.now();try{localStorage.setItem('hskth.csync',String(ts))}catch(e){}b.set(kvCol(u.uid).doc('_meta'),{k:'_meta',ts,email:u.email||'',keys:Object.keys(d),dev:devId()});await b.commit();ACC.last=ts;
  if(skipped.length)console.warn('skipped large',skipped);return n}
+function devId(){let d='';try{d=localStorage.getItem('hskth.dev')||'';if(!d){d='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);localStorage.setItem('hskth.dev',d)}}catch(e){}return d}
 async function cloudMeta(uid){const m=await kvCol(uid).doc('_meta').get();return m.exists?m.data():null}
 async function cloudPull(uid){const q=await kvCol(uid).get();const d={};let ts=0;q.docs.forEach(x=>{const o=x.data();if(x.id==='_meta')ts=o.ts||0;else if(o.k)d[o.k]=o.v});return{d,ts}}
 function reloadGuard(){try{const n=JSON.parse(sessionStorage.getItem('hskth.rl')||'[]').filter(t=>Date.now()-t<60000);if(n.length>=2)return false;n.push(Date.now());sessionStorage.setItem('hskth.rl',JSON.stringify(n))}catch(e){}return true}
 async function cloudApplyAndReload(uid){const{d,ts}=await cloudPull(uid);window.__freeze=false;try{localStorage.setItem('hskth.csync',String(ts))}catch(e){}applyBundle(d);ACC.sent=d;if(reloadGuard())location.reload();else toast('โหลดข้อมูลจากบัญชีแล้ว')}
 async function cloudBoot(){if(IN_CLAUDE)return;try{await accReady();const u=ACC.user;if(!isReal(u))return;const m=await cloudMeta(u.uid);const mine=+(localStorage.getItem('hskth.csync')||0);
-  if(m&&m.ts>mine){if(window.__updating||$('#updforce')||!reloadGuard()){try{localStorage.setItem('hskth.csync',String(m.ts))}catch(e){}return}toast('กำลังดึงข้อมูลจากบัญชี…');try{sessionStorage.setItem('hskth.rl',JSON.stringify(JSON.parse(sessionStorage.getItem('hskth.rl')||'[]').slice(0,-1)))}catch(e){}await cloudApplyAndReload(u.uid);return}ACC.sent={};await cloudPush(false)}catch(e){console.warn('cloudBoot',e)}}
+  if(m&&m.ts>mine&&m.dev&&m.dev===devId()){try{localStorage.setItem('hskth.csync',String(m.ts))}catch(e){}ACC.sent={};await cloudPush(false);return}
+  if(m&&m.ts>mine){if(window.__updating||$('#updforce')||!reloadGuard()){try{localStorage.setItem('hskth.csync',String(m.ts))}catch(e){}return}toast('📲 มีข้อมูลใหม่จากอีกเครื่อง กำลังซิงก์…');try{sessionStorage.setItem('hskth.rl',JSON.stringify(JSON.parse(sessionStorage.getItem('hskth.rl')||'[]').slice(0,-1)))}catch(e){}await cloudApplyAndReload(u.uid);return}ACC.sent={};await cloudPush(false)}catch(e){console.warn('cloudBoot',e)}}
 setTimeout(cloudBoot,3500);
 setInterval(()=>{if(FB&&isReal(firebase.auth().currentUser))cloudPush(false).catch(()=>{})},30000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&FB&&isReal(firebase.auth().currentUser)){try{save()}catch(e){}cloudPush(false).catch(()=>{})}});

@@ -308,6 +308,7 @@ mark{background:none;color:var(--red);text-decoration:underline}
 .h5det{grid-column:1/-1}
 @media(max-width:640px){.h5row{grid-template-columns:1fr}.h5w{flex-direction:row;flex-wrap:wrap;gap:8px;align-items:baseline}}
 .waiL{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#7b4dff 10%,var(--card));font-size:14px}.spin.sm{display:inline-block;width:14px;height:14px;vertical-align:middle}
+.xo.xok{background:#e3f6e8!important;border-color:#2e9a52!important;color:#155d2d!important}.xo.xno{background:#fde4e1!important;border-color:#c62828!important;color:#8e1c1c!important}.xfb{margin-top:10px;padding:10px 12px;border-radius:12px}.xfb.ok{background:#e3f6e8;color:#155d2d}.xfb.no{background:#fde4e1;color:#8e1c1c}.xd.xdok{background:#2e9a52!important;color:#fff!important}.xd.xdno{background:#c62828!important;color:#fff!important}
 #intro{position:fixed;inset:0;z-index:400;background:#000;overflow:hidden;font-family:inherit;color:#fff;cursor:pointer}
 #intro.wait .inshk *,#intro.wait .inflash{animation-play-state:paused!important}#intro.wait .inskip{display:none}
 #intro .intap{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(60% 60% at 50% 50%,#1a1f3a,#000)}
@@ -739,7 +740,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.14-6';
+const APP_VER='2026.12.14-7';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -3083,20 +3084,23 @@ function zhExam(L,k){
  return qs;
 }
 /* ---- other languages ---- */
-function lgExam(Lv,k){
- const r=mkRng(`${LANG}${Lv}-${k}`),pool=LBY[Lv]||[];const T=slicePool(LANG+Lv,pool,k,25);let ti=0;const nx=()=>T[(ti++)%T.length];const qs=[];
- for(let i=0;i<7;i++){const w=nx();qs.push({sec:'คำศัพท์',kind:'คำนี้แปลว่าอะไร',q:w.w,big:1,opts:distract(r,pool,w.th,x=>x.th),ans:w.th,exp:w.w})}
- for(let i=0;i<7;i++){const w=nx();qs.push({sec:'คำศัพท์',kind:'ข้อใดแปลว่า…',q:w.th,opts:distract(r,pool,w.w,x=>x.w),ans:w.w,exp:w.w})}
- for(let i=0;i<6;i++){const w=nx();qs.push({sec:'ฟัง',kind:'ฟังแล้วเลือกความหมาย',audio:sayW(w.w),opts:distract(r,pool,w.th,x=>x.th),ans:w.th,exp:w.w})}
- const fill=LW.filter(w=>w.ex&&w.ex.toLowerCase().includes(sayW(w.w).replace(/^(der|die|das|to) /i,'').toLowerCase()));
- for(let i=0;i<2&&fill.length;i++){const w=fill[Math.floor(r()*fill.length)];const key=sayW(w.w).replace(/^(der|die|das|to) /i,'');const re=new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
-  qs.push({sec:'เติมคำ',kind:'เลือกคำเติมช่องว่าง',q:w.ex.replace(re,'_____'),opts:distract(r,LW.filter(x=>x.l===w.l),key,x=>sayW(x.w).replace(/^(der|die|das|to) /i,'')),ans:key,exp:w.ex+' — '+w.exth})}
- while(qs.length<25){const w=nx();const base=sayW(w.w);qs.push({sec:'สะกด',type:'spell',kind:'พิมพ์คำที่แปลว่า…',q:w.th,ans:base,accept:[base.toLowerCase(),base.replace(/^(der|die|das|to|a|an) /i,'').toLowerCase()],exp:w.w})}
- return qs;
+function lgExam(Lv,k,N){N=N||(Lv==='ENG'?50:40);
+ const r=mkRng(`${LANG}${Lv}-${k}-${N}`),pool=LBY[Lv]||[];const T=slicePool(LANG+Lv+'n'+N,pool,k,Math.min(pool.length,Math.round(N*.8)));let ti=0;const nx=()=>T[(ti++)%T.length];const qs=[];
+ const nA=Math.round(N*.3),nB=Math.round(N*.25),nC=Math.round(N*.15),nF=Math.round(N*.15);
+ for(let i=0;i<nA;i++){const w=nx();qs.push({sec:'คำศัพท์',kind:'คำนี้แปลว่าอะไร',q:w.w,big:1,opts:distract(r,pool,w.th,x=>x.th),ans:w.th,exp:w.w+' — '+(w.ex||'')})}
+ for(let i=0;i<nB;i++){const w=nx();qs.push({sec:'คำศัพท์',kind:'ข้อใดแปลว่า…',q:w.th,opts:distract(r,pool,w.w,x=>x.w),ans:w.w,exp:w.w+' — '+(w.ex||'')})}
+ for(let i=0;i<nC;i++){const w=nx();qs.push({sec:'ฟัง',kind:'ฟังแล้วเลือกความหมาย',audio:sayW(w.w),opts:distract(r,pool,w.th,x=>x.th),ans:w.th,exp:w.w})}
+ const strip=x=>sayW(x.w).replace(/^(der|die|das|to) /i,''),src=(Lv==='ENG'?pool:LW).filter(w=>w.ex&&w.ex.toLowerCase().includes(strip(w).toLowerCase()));
+ const fpool=shufR(r,src.filter(w=>T.includes(w)).concat(src.filter(w=>!T.includes(w))));
+ for(let i=0;i<nF&&i<fpool.length;i++){const w=fpool[i];const key=strip(w);const re=new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+  qs.push({sec:'เติมคำ',kind:'เลือกคำเติมช่องว่าง',q:w.ex.replace(re,'_____'),sub:w.exth||'',opts:distract(r,(Lv==='ENG'?pool:LW.filter(x=>x.l===w.l)),key,strip),ans:key,exp:w.ex+' — '+w.exth})}
+ while(qs.length<N){const w=nx();const base=sayW(w.w);qs.push({sec:'สะกด',type:'spell',kind:'พิมพ์คำที่แปลว่า…',q:w.th,ans:base,accept:[base.toLowerCase(),base.replace(/^(der|die|das|to|a|an) /i,'').toLowerCase()],exp:w.w})}
+ return shufR(r,qs.slice(0,nA+nB)).concat(qs.slice(nA+nB));
 }
+function shufR(r,a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 /* ---- runner ---- */
 let XR=null;
-function runExam(cfg){XR={...cfg,i:0,a:cfg.qs.map(()=>null),t0:Date.now(),done:false};clearInterval(runExam.tm);runExam.tm=setInterval(()=>{const el=$('#xtime');if(!el||!XR||XR.done){clearInterval(runExam.tm);return}const left=XR.mins*60-Math.floor((Date.now()-XR.t0)/1000);if(left<=0){finishExam();return}el.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`},1000);drawExam()}
+function runExam(cfg){XR={...cfg,i:0,a:cfg.qs.map(()=>null),t0:Date.now(),done:false,chk:[],reN:[]};clearInterval(runExam.tm);runExam.tm=setInterval(()=>{const el=$('#xtime');if(!el||!XR||XR.done){clearInterval(runExam.tm);return}const left=XR.mins*60-Math.floor((Date.now()-XR.t0)/1000);if(left<=0){finishExam();return}el.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`},1000);drawExam()}
 function drawExam(){const X=XR,q=X.qs[X.i],a=X.a[X.i];const fz=q.hz?'hz':'';
  V.innerHTML=`<div class="xhead"><button class="btn" id="xquit">✕ ออก</button><b>${esc(X.title)}</b><span class="xtime" id="xtime">--:--</span></div>
  <div class="bar" style="margin:8px 0 4px"><i style="width:${(X.a.filter(x=>x!==null).length)/X.qs.length*100}%"></i></div>
@@ -3107,33 +3111,38 @@ function drawExam(){const X=XR,q=X.qs[X.i],a=X.a[X.i];const fz=q.hz?'hz':'';
   ${q.sub?`<div style="color:var(--teal)">${esc(q.sub)}</div>`:''}
   ${q.type==='order'?`<div class="xslot hz" id="xslot">${(a||[]).map((t,j)=>`<button class="chip" data-xun="${j}">${esc(t)}</button>`).join('')||'<span class="lbl">แตะคำด้านล่างตามลำดับ</span>'}</div><div class="chips" style="flex-wrap:wrap;margin-top:10px">${q.toks.map((t,j)=>{const used=(a||[]).length&&countUsed(a,q.toks,j);return `<button class="chip hz" data-xtk="${j}" ${used?'disabled':''} style="font-size:20px">${esc(t)}</button>`}).join('')}</div>`
   :q.type==='spell'?`<input type="text" id="xsp" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(a||'')}" placeholder="พิมพ์คำตอบ" style="margin-top:10px">${LD&&LD.keys?`<div class="chips" style="margin-top:8px;flex-wrap:wrap">${LD.keys.map(k=>`<button class="chip" data-xkey="${k}">${k}</button>`).join('')}</div>`:''}`
-  :`<div class="grid xopts">${q.opts.map((o,j)=>`<button class="btn xo ${fz}" data-xo="${j}" aria-pressed="${a===o}">${'ABCD'[j]}. ${esc(o)}</button>`).join('')}</div>`}
+  :`<div class="grid xopts">${q.opts.map((o,j)=>{const fb=X.practice&&X.chk&&X.chk[X.i];const cls=fb?(o===q.ans?'xok':a===o?'xno':''):'';return `<button class="btn xo ${fz} ${cls}" data-xo="${j}" aria-pressed="${a===o}" ${fb?'disabled':''}>${'ABCD'[j]}. ${esc(o)}</button>`}).join('')}</div>`}
+  ${X.practice&&X.chk&&X.chk[X.i]?`<div class="xfb ${isRight(q,a)?'ok':'no'}"><b>${isRight(q,a)?'✓ ถูกต้อง':'✗ ยังไม่ถูก · คำตอบคือ '+esc(q.ans)}</b>${q.exp?`<div class="lbl">${esc(q.exp)}</div>`:''}${!isRight(q,a)&&X.reN&&X.reN[X.i]?`<div class="lbl">🔁 ข้อนี้จะกลับมาให้ทำอีกครั้งในอีก ${X.reN[X.i]} ข้อ</div>`:''}</div>`:''}
+  ${q.re?'<span class="lbl">🔁 ข้อทบทวน (ไม่นับคะแนน)</span>':''}
  </div>
  <div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn" id="xprev" ${X.i?'':'disabled'}>‹ ก่อนหน้า</button>${X.i<X.qs.length-1?`<button class="btn pri" id="xnext">ถัดไป ›</button>`:`<button class="btn pri" id="xsubmit">ส่งข้อสอบ</button>`}</div>
- <div class="xdots">${X.qs.map((_,j)=>`<button class="xd ${X.a[j]!==null?'f':''} ${j===X.i?'c':''}" data-xj="${j}">${j+1}</button>`).join('')}</div>`;
+ <div class="xdots">${X.qs.map((qq,j)=>`<button class="xd ${X.a[j]!==null?'f':''} ${j===X.i?'c':''} ${X.practice&&X.chk&&X.chk[j]?(isRight(qq,X.a[j])?'xdok':'xdno'):''}" data-xj="${j}">${j+1}</button>`).join('')}</div>`;
  if(q.audio&&!q.played){q.played=1;setTimeout(()=>X.speak(q.audio),250)}
  const sp=$('#xsp');if(sp){sp.oninput=()=>{X.a[X.i]=sp.value};sp.onkeydown=e=>{if(e.key==='Enter')($('#xnext')||$('#xsubmit')).click()}}
  V.onclick=e=>{const t=e.target;
   if(t.closest('#xplay')){X.speak(q.audio);return}
-  const o=t.closest('[data-xo]');if(o){X.a[X.i]=q.opts[+o.dataset.xo];drawExam();return}
+  const o=t.closest('[data-xo]');if(o){if(X.practice&&X.chk&&X.chk[X.i])return;X.a[X.i]=q.opts[+o.dataset.xo];if(X.practice){xPrac(X);return}drawExam();return}
   const tk=t.closest('[data-xtk]');if(tk){X.a[X.i]=[...(X.a[X.i]||[]),q.toks[+tk.dataset.xtk]];drawExam();return}
   const un=t.closest('[data-xun]');if(un){const arr=[...X.a[X.i]];arr.splice(+un.dataset.xun,1);X.a[X.i]=arr.length?arr:null;drawExam();return}
   const ky=t.closest('[data-xkey]');if(ky){const i=$('#xsp');i.value+=ky.dataset.xkey;X.a[X.i]=i.value;i.focus();return}
   const d=t.closest('[data-xj]');if(d){X.i=+d.dataset.xj;drawExam();return}
-  if(t.id==='xprev'){X.i--;drawExam();return}if(t.id==='xnext'){X.i++;drawExam();return}
+  if(t.id==='xprev'){X.i--;drawExam();return}if(t.id==='xnext'){if(X.practice&&q.type==='spell'&&!(X.chk&&X.chk[X.i])&&X.a[X.i]){xPrac(X);return}X.i++;drawExam();return}
   if(t.id==='xsubmit'){const left=X.a.filter(x=>x===null||x==='').length;if(left&&!X.warned){X.warned=1;toast(`ยังไม่ได้ตอบ ${left} ข้อ กดส่งอีกครั้งเพื่อยืนยัน`);return}finishExam();return}
   if(t.id==='xquit'){if(!X.qw){X.qw=1;toast('กดอีกครั้งเพื่อออก (ไม่บันทึกผล)');return}XR=null;clearInterval(runExam.tm);X.back();return}};
 }
+function xPrac(X){X.chk=X.chk||[];X.reN=X.reN||[];const q=X.qs[X.i],ok=isRight(q,X.a[X.i]);X.chk[X.i]=1;sfx(ok?'ok':'bad');
+ if(!ok&&(q.re||0)<2){const gap=5+Math.floor(Math.random()*6),at=Math.min(X.qs.length,X.i+1+gap);const c={...q,re:(q.re||0)+1,played:0};if(c.opts)c.opts=shuf(c.opts.slice());X.qs.splice(at,0,c);X.a.splice(at,0,null);X.chk.splice(at,0,0);X.reN.splice(at,0,0);X.reN[X.i]=at-X.i}
+ drawExam();if(ok&&q.type!=='spell')setTimeout(()=>{if(XR===X&&X.chk[X.i]&&X.i<X.qs.length-1){X.i++;drawExam()}},900)}
 function countUsed(a,toks,j){const t=toks[j];const usedN=a.filter(x=>x===t).length;const before=toks.slice(0,j).filter(x=>x===t).length;return before<usedN}
 function isRight(q,a){if(a===null||a===undefined)return false;if(q.type==='order')return Array.isArray(a)&&a.join('')===q.ans;if(q.type==='spell')return q.accept.includes(String(a).trim().toLowerCase().replace(/\s+/g,' '));return a===q.ans}
 function finishExam(){const X=XR;if(!X||X.done)return;X.done=true;clearInterval(runExam.tm);
- const res=X.qs.map((q,j)=>isRight(q,X.a[j]));const ok=res.filter(Boolean).length,score=Math.round(ok/X.qs.length*100),secs={};X.qs.forEach((q,j)=>{const s=secs[q.sec]=secs[q.sec]||[0,0];s[1]++;if(res[j])s[0]++});
+ const res=X.qs.map((q,j)=>isRight(q,X.a[j]));const idx=X.qs.map((q,j)=>j).filter(j=>!X.qs[j].re);const ok=idx.filter(j=>res[j]).length,score=Math.round(ok/Math.max(1,idx.length)*100),secs={};idx.forEach(j=>{const q=X.qs[j];const s=secs[q.sec]=secs[q.sec]||[0,0];s[1]++;if(res[j])s[0]++});const nRe=X.qs.length-idx.length;
  const mins=Math.round((Date.now()-X.t0)/60000);X.save(score);sfx(score>=60?'win':'bad');
- V.innerHTML=`<div class="card xres"><div class="xscore ${score>=80?'g':score>=60?'m':'b'}">${score}</div><h2 style="margin:6px 0">${score>=80?'ยอดเยี่ยม!':score>=60?'ผ่าน':'ยังไม่ผ่าน ลองอีกครั้ง'}</h2><p class="muted">${esc(X.title)} · ถูก ${ok}/${X.qs.length} ข้อ · ใช้เวลา ${mins} นาที</p>
+ V.innerHTML=`<div class="card xres"><div class="xscore ${score>=80?'g':score>=60?'m':'b'}">${score}</div><h2 style="margin:6px 0">${score>=80?'ยอดเยี่ยม!':score>=60?'ผ่าน':'ยังไม่ผ่าน ลองอีกครั้ง'}</h2><p class="muted">${esc(X.title)} · ถูก ${ok}/${idx.length} ข้อ${nRe?` · ทบทวนซ้ำ ${nRe} ข้อ`:''} · ใช้เวลา ${mins} นาที</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px">${Object.entries(secs).map(([s,[a,b]])=>`<div class="card" style="padding:10px"><span class="lbl">${esc(s)}</span><b style="display:block;font-size:22px">${a}/${b}</b></div>`).join('')}</div>
   <div class="row" style="margin-top:14px;justify-content:center"><button class="btn pri" id="xagain">ทำชุดนี้อีกครั้ง</button><button class="btn" id="xback">กลับหน้าศูนย์สอบ</button></div></div>
-  <h3>เฉลยข้อที่ผิด</h3>${X.qs.map((q,j)=>res[j]?'':`<div class="card" style="margin-bottom:8px"><span class="lbl">ข้อ ${j+1} · ${esc(q.sec)} · ${esc(q.kind)}</span>${q.q?`<div class="${q.hzq?'hz':''}" style="font-size:18px">${esc(q.q)}</div>`:''}<div style="color:var(--red)">คุณตอบ: ${esc(Array.isArray(X.a[j])?X.a[j].join(''):X.a[j]||'—')}</div><div style="color:var(--ok)">คำตอบ: ${esc(q.ans)}</div>${q.exp?`<div class="lbl ${q.hz||q.hzq?'hz':''}">${esc(q.exp)}</div>`:''}</div>`).join('')||'<p class="muted">ไม่มีข้อผิด 🎉</p>'}`;
- V.onclick=e=>{if(e.target.id==='xagain'){X.qs.forEach(q=>q.played=0);runExam({...X,qs:X.qs})}else if(e.target.id==='xback')X.back()};window.scrollTo(0,0);
+  <h3>เฉลยข้อที่ผิด</h3>${X.qs.map((q,j)=>res[j]||q.re?'':`<div class="card" style="margin-bottom:8px"><span class="lbl">ข้อ ${j+1} · ${esc(q.sec)} · ${esc(q.kind)}</span>${q.q?`<div class="${q.hzq?'hz':''}" style="font-size:18px">${esc(q.q)}</div>`:''}<div style="color:var(--red)">คุณตอบ: ${esc(Array.isArray(X.a[j])?X.a[j].join(''):X.a[j]||'—')}</div><div style="color:var(--ok)">คำตอบ: ${esc(q.ans)}</div>${q.exp?`<div class="lbl ${q.hz||q.hzq?'hz':''}">${esc(q.exp)}</div>`:''}</div>`).join('')||'<p class="muted">ไม่มีข้อผิด 🎉</p>'}`;
+ V.onclick=e=>{if(e.target.id==='xagain'){const qs=X.qs.filter(q=>!q.re);qs.forEach(q=>q.played=0);runExam({...X,qs,chk:null,reN:null})}else if(e.target.id==='xback')X.back()};window.scrollTo(0,0);
 }
 /* ---- exam centers ---- */
 const EXC={lv:'1'};
@@ -3150,11 +3159,13 @@ async function exam(){
 const LXC={lv:null};
 function lexam(){
  LG.exams=LG.exams||{};const lv=LXC.lv||LD.levels[0][0];
- V.innerHTML=`<h2>ศูนย์สอบ</h2><p class="muted">ข้อสอบจำลองระดับละ 10 ชุด ชุดละ 25 ข้อ: คำศัพท์ · ฟัง · เติมคำ · สะกด สร้างจากคลังคำของแต่ละระดับ ระบบเก็บคะแนนดีที่สุด</p>
+ LXC.mode=LXC.mode||'prac';
+ V.innerHTML=`<h2>ศูนย์สอบ</h2><p class="muted">ข้อสอบระดับละ 10 ชุด ชุดละ ${lv==='ENG'?50:40} ข้อ: คำศัพท์ · ฟัง · เติมคำ · สะกด${lv==='ENG'?' · ศัพท์วิศวกรรม '+(LBY.ENG||[]).length+' คำ':''} ระบบเก็บคะแนนดีที่สุด</p>
+ <div class="chips" style="margin:6px 0"><button class="chip" data-xmode="prac" aria-pressed="${LXC.mode==='prac'}">📝 โหมดฝึก: เฉลยทันที · ข้อผิดวนกลับมาใน 5–10 ข้อ</button><button class="chip" data-xmode="real" aria-pressed="${LXC.mode==='real'}">⏱️ สอบจริง: จับเวลา เฉลยตอนจบ</button></div>
  <div class="chips" style="margin:10px 0;flex-wrap:wrap">${LD.levels.map(([k,n])=>`<button class="chip" data-xl="${k}" aria-pressed="${lv===k}">${esc(n)}</button>`).join('')}</div>
  <div class="xsets">${Array.from({length:10},(_,i)=>{const k=i+1,r=LG.exams[`${lv}-${k}`];return `<button class="xset" data-xs="${k}"><span class="lbl">${esc(lvName(lv))}</span><b>ชุดที่ ${k}</b><span class="lbl">${r?`ดีที่สุด ${r.best} · ทำ ${r.n} ครั้ง`:'ยังไม่ได้ทำ'}</span>${r?`<i class="xbadge ${r.best>=80?'g':r.best>=60?'m':'b'}">${r.best}</i>`:''}</button>`}).join('')}</div>`;
- V.onclick=e=>{const l=e.target.closest('[data-xl]');if(l){LXC.lv=l.dataset.xl;lexam();return}
-  const s=e.target.closest('[data-xs]');if(s){const k=+s.dataset.xs;runExam({title:`${lvName(lv)} · ชุดที่ ${k}`,qs:lgExam(lv,k),mins:25,speak:t=>lspeak(t),back:()=>lexam(),save:sc=>{const key=`${lv}-${k}`;const o=LG.exams[key]||{best:0,n:0};o.best=Math.max(o.best,sc);o.n++;o.last=sc;LG.exams[key]=o;lxp(Math.round(sc/5));lsave()}})}};
+ V.onclick=e=>{const l=e.target.closest('[data-xl]');if(l){LXC.lv=l.dataset.xl;lexam();return}const md=e.target.closest('[data-xmode]');if(md){LXC.mode=md.dataset.xmode;lexam();return}
+  const s=e.target.closest('[data-xs]');if(s){const k=+s.dataset.xs;const pr=LXC.mode==='prac';runExam({title:`${lvName(lv)} · ชุดที่ ${k}${pr?' · ฝึก':''}`,qs:lgExam(lv,k),practice:pr,mins:pr?120:(lv==='ENG'?50:40),speak:t=>lspeak(t),back:()=>lexam(),save:sc=>{const key=`${lv}-${k}`;const o=LG.exams[key]||{best:0,n:0};o.best=Math.max(o.best,sc);o.n++;o.last=sc;LG.exams[key]=o;lxp(Math.round(sc/5));lsave()}})}};
 }
 
 /* ================= UI SETTINGS: THEME · SFX · AMBIENT MUSIC ================= */

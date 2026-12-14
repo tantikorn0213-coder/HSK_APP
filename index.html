@@ -739,7 +739,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.14-4';
+const APP_VER='2026.12.14-5';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -1575,8 +1575,9 @@ async function wAnalyze(ch,pad,opt){opt=opt||{};const m=await hwChunk(ch),d=m[ch
  const ar=(bw/Math.max(.01,bh))/(rw/Math.max(1,rh));if(ar<.75)issues.push({sev:1,t:'ตัวผอมสูงเกินไป ตัวต้นแบบกว้างกว่านี้ ลองขยายขีดนอนให้ยาวขึ้น'});else if(ar>1.33)issues.push({sev:1,t:'ตัวแบนกว้างเกินไป ลองเขียนให้สูงขึ้น ขีดตั้งยาวขึ้น'});
  // stroke matching
  const nU=U.length,nR=R.length,cost=[];for(let i=0;i<nU;i++){cost[i]=[];for(let j=0;j<nR;j++){const f=mDist(U[i],R[j]),b=mDist(U[i],R[j].slice().reverse());cost[i][j]={c:Math.min(f,b*1.15),rev:b*1.15<f*.8&&b<W_S*.2}}}
- const pairs=[];for(let i=0;i<nU;i++)for(let j=0;j<nR;j++)pairs.push([cost[i][j].c,i,j]);pairs.sort((a,b)=>a[0]-b[0]);const mu={},mr={};
- for(const [c,i,j] of pairs){if(mu[i]!=null||mr[j]!=null||c>W_S*.42)continue;mu[i]=j;mr[j]=i}let typeBad=0,revN=0;
+ const uT=user.map(st=>sType(st)[0]),rT=ref.map(st=>sType(st)[0]);const mu={},mr={};
+ {const n=Math.max(nU,nR),BIG=1e6,C=[];for(let i=0;i<n;i++){C[i]=[];for(let j=0;j<n;j++)C[i][j]=(i<nU&&j<nR)?cost[i][j].c+(tCompat(uT[i],rT[j])?0:W_S*.12)+Math.abs(i-j)*W_S*.004:BIG}
+  const asg=hungarian(C);for(let i=0;i<nU;i++){const j=asg[i];if(j<nR&&cost[i][j].c<=W_S*.45){mu[i]=j;mr[j]=i}}}let typeBad=0,revN=0;
  if(nU<nR)issues.push({sev:2,t:`ขีดขาดไป ${nR-nU} ขีด (ต้นแบบมี ${nR} ขีด คุณเขียน ${nU} ขีด)`});else if(nU>nR)issues.push({sev:2,t:`ขีดเกินมา ${nU-nR} ขีด (ต้นแบบมี ${nR} ขีด) อาจเขียนขีดเดียวแยกเป็น 2 ขีด`});
  {const miss=[];for(let j=0;j<nR;j++)if(mr[j]==null)miss.push(j);if(miss.length>3)issues.push({sev:2,t:`ขีดที่ยังไม่ตรง/ยังไม่ได้เขียน: ${miss.map(j=>`#${j+1} ${sType(ref[j])[0]}`).join(' ')} — กด "ดูวิธีเขียนที่ถูก" แล้วเขียนตามทีละขีด`});else miss.forEach(j=>{const [zh,th]=sType(ref[j]);issues.push({sev:2,t:`ไม่พบ ${th} (${zh}) ที่ควรเป็นขีดที่ ${j+1} ของตัวต้นแบบ`,ref:j})})}
  for(let i=0;i<nU;i++)if(mu[i]==null){bad.add(i);issues.push({sev:2,t:`${num(i)} ไม่ตรงกับขีดไหนในตัวต้นแบบ`})}
@@ -1585,7 +1586,7 @@ async function wAnalyze(ch,pad,opt){opt=opt||{};const m=await hwChunk(ch),d=m[ch
  if(wrong.length){issues.push({sev:1,t:`ลำดับขีดผิด (ไม่หักคะแนนมาก): ${wrong.slice(0,4).map(([i,j])=>`ขีดที่คุณเขียนเป็นอันดับ ${i+1} (${sType(ref[j])[1]}) ควรเป็นอันดับ ${j+1}`).join(' · ')}`});wrong.forEach(([i])=>bad.add(i))}
  // per stroke
  for(let i=0;i<nU;i++){const j=mu[i];if(j==null)continue;const [zh,th]=sType(ref[j]),tag=`${num(i)} ${th} (${zh})`,us=user[i],rs=ref[j];const tips=[];
-  {const ut=sType(us)[0];if(!tCompat(ut,zh)){typeBad++;tips.push(`รูปขีดควรเป็น ${zh} (${th}) แต่เขียนออกมาเป็น ${ut}`);bad.add(i)}}
+  {const ut=uT[i];if(!tCompat(ut,zh)){if(zh==='折'||ut==='折')tips.push(`ขีดนี้ควรเป็น ${zh} (${th}) ลองดูมุมหัก/ความโค้งอีกนิด`);else{typeBad++;tips.push(`รูปขีดควรเป็น ${zh} (${th}) แต่เขียนออกมาเป็น ${ut}`);bad.add(i)}}}
   if(cost[i][j].rev&&sLen(rs)>W_S*.12){revN++;tips.push(`เขียนกลับทิศ ควรลากจาก${dirTxt(rs)}`);bad.add(i)}
   const c0=W_S*.15,lu=sLenS(us),lrr=sLenS(rs),lr=(lu+c0)/(lrr+c0);if(zh!=='点'){if(lr<.6&&lrr>W_S*.2)tips.push(`สั้นไปประมาณ ${Math.round((1-lu/lrr)*100)}%`);else if(lr>1.8)tips.push(`ยาวเกินไป (ยาวกว่าต้นแบบราว ${Math.min(3,lu/Math.max(1,lrr)).toFixed(1)} เท่า)`)}
   const uc=sCen(us),rc=sCen(rs),ddx=uc[0]-rc[0],ddy=uc[1]-rc[1];if(Math.hypot(ddx,ddy)>W_S*.14)tips.push(`ตำแหน่งเยื้อง ควรอยู่${Math.abs(ddy)>Math.abs(ddx)?(ddy>0?'สูงขึ้น':'ต่ำลง'):(ddx>0?'ไปทางซ้าย':'ไปทางขวา')}อีกหน่อย`);
@@ -1599,11 +1600,17 @@ async function wAnalyze(ch,pad,opt){opt=opt||{};const m=await hwChunk(ch),d=m[ch
    if((rr<.8&&ur>1.08)||(rr>1.25&&ur<.93)){typeBad+=2;bad.add(i1);bad.add(i2);const sh=rr<1?[j1,j2]:[j2,j1];issues.push({sev:2,t:`ขีดนอนที่ ${sh[0]+1} ต้องสั้นกว่าขีดนอนที่ ${sh[1]+1} (ตอนนี้กลับกัน ระวังกลายเป็นตัวหน้าตาคล้าย เช่น 未/末 土/士)`})}}}
  const base=opt.paper?(opt.base|0):(await scoreChar(ch,pad)).s;
  const unU=[...Array(nU).keys()].filter(i=>mu[i]==null).length,unR=[...Array(nR).keys()].filter(j=>mr[j]==null).length,mc=Object.keys(mu).map(i=>cost[i][mu[i]].c);const avgC=mc.length?mc.reduce((a,b)=>a+b,0)/mc.length/W_S:1;
- const pass=nU===nR&&unU===0&&unR===0&&typeBad<=Math.max(1,Math.floor(nR*.2));
+ const pass=nU===nR&&unU===0&&unR===0&&typeBad<=Math.max(1,Math.floor(nR*.25));
  let sc=100-14*Math.abs(nU-nR)-9*(unU+unR)-7*typeBad-2*revN-(wrong.length?3:0)-Math.max(0,Math.round((avgC-.12)*60));sc=Math.round(Math.max(0,Math.min(100,sc*.8+base*.2)));
  const s=pass?Math.max(70,sc):Math.min(59,sc);
  if(pass)issues.unshift({sev:0,t:`✅ ขีดครบ ${nR} ขีด และรูปขีดตรงกับต้นแบบ`});
  return{s,base,issues,bad,user,ref,n:nR,u:nU,mu,pass}}
+function hungarian(a){const n=a.length,u=new Array(n+1).fill(0),v=new Array(n+1).fill(0),p=new Array(n+1).fill(0),way=new Array(n+1).fill(0);
+ for(let i=1;i<=n;i++){p[0]=i;let j0=0;const minv=new Array(n+1).fill(Infinity),used=new Array(n+1).fill(false);
+  do{used[j0]=true;const i0=p[j0];let d=Infinity,j1=0;for(let j=1;j<=n;j++)if(!used[j]){const cur=a[i0-1][j-1]-u[i0]-v[j];if(cur<minv[j]){minv[j]=cur;way[j]=j0}if(minv[j]<d){d=minv[j];j1=j}}
+   for(let j=0;j<=n;j++){if(used[j]){u[p[j]]+=d;v[j]-=d}else minv[j]-=d}j0=j1}while(p[j0]!==0);
+  do{const j1=way[j0];p[j0]=p[j1];j0=j1}while(j0)}
+ const ans=new Array(n);for(let j=1;j<=n;j++)if(p[j])ans[p[j]-1]=j-1;return ans}
 function tCompat(u,r){if(u===r)return true;if(u==='折'&&r!=='点')return true;const g=[['横','提'],['竖','撇'],['点','捺'],['点','提'],['点','撇'],['撇','提'],['撇','捺']];return g.some(([a,b])=>(a===u&&b===r)||(a===r&&b===u))}
 function wDrawCmp(cv,A){const g=cv.getContext('2d'),S=cv.width,k=S/W_S;g.clearRect(0,0,S,S);g.fillStyle='#fffdf8';g.fillRect(0,0,S,S);g.strokeStyle='#f0d4cf';g.setLineDash([4,4]);g.beginPath();g.moveTo(S/2,0);g.lineTo(S/2,S);g.moveTo(0,S/2);g.lineTo(S,S/2);g.stroke();g.setLineDash([]);
  g.lineCap=g.lineJoin='round';g.strokeStyle='rgba(60,90,200,.18)';g.lineWidth=11;A.ref.forEach(st=>{g.beginPath();st.forEach((p,i)=>i?g.lineTo(p[0]*k,p[1]*k):g.moveTo(p[0]*k,p[1]*k));g.stroke()});

@@ -307,6 +307,7 @@ mark{background:none;color:var(--red);text-decoration:underline}
 .h5cv{height:150px;border:1px solid var(--line);border-radius:12px;background-color:#fff;background-image:linear-gradient(90deg,transparent calc(150px - 1px),#e7c9c4 calc(150px - 1px)),linear-gradient(transparent 74px,#f1dcd8 74px,#f1dcd8 75px,transparent 75px);background-size:150px 150px,100% 150px;overflow:hidden}
 .h5det{grid-column:1/-1}
 @media(max-width:640px){.h5row{grid-template-columns:1fr}.h5w{flex-direction:row;flex-wrap:wrap;gap:8px;align-items:baseline}}
+.waiL{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#7b4dff 10%,var(--card));font-size:14px}.spin.sm{display:inline-block;width:14px;height:14px;vertical-align:middle}
 #intro{position:fixed;inset:0;z-index:400;background:#000;overflow:hidden;font-family:inherit;color:#fff;cursor:pointer}
 #intro.wait .inshk *,#intro.wait .inflash{animation-play-state:paused!important}#intro.wait .inskip{display:none}
 #intro .intap{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(60% 60% at 50% 50%,#1a1f3a,#000)}
@@ -738,7 +739,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.14-1';
+const APP_VER='2026.12.14-2';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -1614,16 +1615,16 @@ async function checkFree(){WD.ovH=null;
  const avg=Math.round(rs.reduce((a,b)=>a+b.s,0)/rs.length);logWrite(avg,'free');recordResult(avg>=60);const gOK=gs.some(Boolean);
  const praise=avg>=90?'เยี่ยมมาก！写得很漂亮！':avg>=75?'ดีแล้ว เก็บรายละเอียดอีกนิด':avg>=60?'พอใช้ ดูคำแนะนำด้านล่างแล้วลองใหม่':'ยังต่างจากต้นแบบมาก ลองดูวิธีเขียนทีละขีดก่อน';
  $('#wfb').innerHTML=`<div class="fb ${avg>=80?'ok':avg>=60?'in':'no'}">${wOvBar(avg>=60&&!WD.peek)}<b style="font-size:20px">คะแนนลายมือ ${avg}/100</b> <span>${praise}</span>
-  ${wRepHTML(rs)}
+  <div id="wanal">${wRepHTML(rs)}</div>
   <div class="lbl" style="margin-top:8px">ภาพ: สีฟ้าจาง = ตัวต้นแบบ · เส้นดำ = ที่คุณเขียน · <b style="color:#e53935">สีแดง</b> = ขีดที่มีปัญหา · ตัวเลข = ลำดับที่คุณเขียน${gOK?' · ตรวจการอ่านด้วย Google Handwriting':' · (ตอนนี้ใช้ Google อ่านลายมือไม่ได้ ตรวจแบบในเครื่องอย่างเดียว)'}</div>
   <div class="row" style="margin-top:8px;gap:6px"><button class="btn" id="wanim">▶️ ดูวิธีเขียนที่ถูก</button>${sampleFn?'<button class="btn" id="wai2">🤖 ให้ AI วิจารณ์เพิ่ม</button>':''}</div></div>`;
- wRepDraw(rs)}
+ wRepDraw(rs);aiPost(WD.chars,WD.pads.map(p=>p.strokes),rs)}
 document.addEventListener('click',e=>{if(e.target.id==='wanim')showAnim();if(e.target.id==='wai2')aiCheck()});
 function wOvBar(ok){return `<div class="wovr"><span>${ok?'ระบบตรวจว่า <b>ถูก</b>':'ระบบตรวจว่า <b>ผิด</b> · เก็บไว้ทวนพรุ่งนี้'}</span>${ok?'<button class="btn" data-wov="0">❌ จริงๆ ผิด เก็บไว้ทวน</button>':'<button class="btn pri" data-wov="1">✅ ฉันเขียนถูก (ระบบตรวจพลาด)</button>'}</div>`}
-function wOverride(ok){const n=WD.snap;if(!n||n.t!==(WD.cur&&WD.cur.text))return;const t=n.t;
+function wOverride(ok,src){const n=WD.snap;if(!n||n.t!==(WD.cur&&WD.cur.text))return;const t=n.t;
  if(n.ww)S.wwrong[t]=JSON.parse(n.ww);else delete S.wwrong[t];if(S.wsrs){if(n.sr)S.wsrs[t]=JSON.parse(n.sr);else delete S.wsrs[t]}
  WD.recorded=false;const pk=WD.peek;WD.peek=false;recordResult(ok);WD.peek=pk;save();try{renderWPanels()}catch(e){}
- const b=document.querySelector('.wovr');if(b)b.outerHTML=wOvBar(ok);const f=$('#wfb .fb');if(f){f.classList.remove('ok','in','no');f.classList.add(ok?'ok':'no');const h=[...f.querySelectorAll(':scope > b')][0];if(h&&!WD.ovH)WD.ovH=h.innerHTML;if(h)h.innerHTML=ok?'✅ นับว่าเขียนถูก (ยืนยันเอง)':(WD.ovH||h.innerHTML);f.querySelectorAll('.pcell').forEach(c=>{c.classList.toggle('ok',ok);c.classList.toggle('no',!ok)})}const fx=$('#fixstart');if(fx)fx.style.display=ok?'none':'';toast(ok?'นับว่าเขียนถูกแล้ว ✓':'เก็บไว้ในรายการทวนแล้ว')}
+ const b=document.querySelector('.wovr');if(b)b.outerHTML=wOvBar(ok);const f=$('#wfb .fb');if(f){f.classList.remove('ok','in','no');f.classList.add(ok?'ok':'no');const h=[...f.querySelectorAll(':scope > b')][0];if(h&&!WD.ovH)WD.ovH=h.innerHTML;if(h)h.innerHTML=src==='ai'?(ok?'✅ AI ตรวจว่าเขียนถูก':'❌ AI ตรวจว่ายังเขียนผิด'):ok?'✅ นับว่าเขียนถูก (ยืนยันเอง)':(WD.ovH||h.innerHTML);f.querySelectorAll('.pcell').forEach(c=>{c.classList.toggle('ok',ok);c.classList.toggle('no',!ok)})}const fx=$('#fixstart');if(fx)fx.style.display=ok?'none':'';toast(ok?'นับว่าเขียนถูกแล้ว ✓':'เก็บไว้ในรายการทวนแล้ว')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wov]');if(b)wOverride(b.dataset.wov==='1')});
 document.addEventListener('keydown',e=>{if(!$('#wbox')||/INPUT|TEXTAREA/.test((e.target.tagName||'')))return;const c=id=>{const b=$('#'+id);if(b&&!b.disabled){e.preventDefault();b.click();return true}};
  if(e.key==='Enter'){c('pcheck')||c('wcheck')}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey){if(WD.paper&&WD.paper.redo)WD.paper.redo()}else c('wundo')}else if(/^[ebh]$/.test(e.key)&&!e.metaKey&&!e.ctrlKey){const b=document.querySelector(`[data-gnt="${({e:'er',b:'pen',h:'hl'})[e.key]}"]`);if(b)b.click()}else if(e.key==='ArrowRight')c('wnext');else if(e.key==='Escape')c('wclr')});
@@ -1659,7 +1660,7 @@ async function h5Check(row){const n=+row.dataset.h5n,P=H5P[n],[hz]=h5L()[n-1],re
  res.textContent='กำลังตรวจ…';const chars=[...hz],groups=segmentPaper(P.strokes,chars.length);
  const loc=await Promise.all(chars.map((c,i)=>groups[i]&&groups[i].length?scoreStrokes(c,groups[i]):{s:0}));
  const [dets,gp]=await Promise.all([Promise.all(chars.map((c,i)=>groups[i]&&groups[i].length?wAnalyze(c,{strokes:groups[i]},{paper:true,base:loc[i].s}):Promise.resolve({s:0,issues:[{sev:2,t:'ไม่พบลายมือ'}],n:0,u:0}))),Promise.all(chars.map((c,i)=>groups[i]&&groups[i].length?hwGoogle(groups[i],P.W,P.H):null))]);
- wApplyG(dets,gp,chars);const ok=dets.every(x=>x.s>=60&&!x.gwrong),avg=Math.round(dets.reduce((a,x)=>a+x.s,0)/dets.length);
+ wApplyG(dets,gp,chars);res.textContent='🤖 AI กำลังตรวจ…';const ai=await aiGH(chars,groups);if(ai&&!ai.error)aiApply(dets,ai,chars);const ok=dets.every(x=>x.s>=60&&!x.gwrong),avg=Math.round(dets.reduce((a,x)=>a+x.s,0)/dets.length);
  const test=row.classList.contains('test');
  res.innerHTML=`<b style="color:${ok?'var(--ok)':'var(--red)'}">${ok?'✓ ถูก':'✗ ยังไม่ผ่าน'} ${avg}</b> <button class="btn sm" data-h5d>ดูรายละเอียด</button>${!ok?' <button class="btn sm" data-h5ov>ฉันเขียนถูก</button>':''}`;
  row._dets=dets;row._chars=chars;
@@ -1677,6 +1678,30 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest
  if(t.closest('[data-h5d]')&&row._dets){const b=document.createElement('div');b.className='h5det';b.innerHTML=wRepHTML(row._dets,row._chars);const old=row.querySelector('.h5det');if(old){old.remove();return}row.appendChild(b);wRepDraw(row._dets);return}
 },true);
 document.addEventListener('change',e=>{if(e.target.id!=='h5start')return;const v=Math.max(1,Math.min(2500,+e.target.value|0));const h=h5S();h.start=v;h.done={};h5Day(true);save();h5Render()});
+/* ===== AI handwriting check on GitHub version (Gemini via Cloudflare Worker) ===== */
+function wImgB64(groups){const S0=200,n=groups.length,c=document.createElement('canvas');c.width=S0*n;c.height=S0;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+ g.strokeStyle='#ddd';g.lineWidth=2;for(let i=1;i<n;i++){g.beginPath();g.moveTo(i*S0,0);g.lineTo(i*S0,S0);g.stroke()}
+ g.strokeStyle='#111';g.lineCap=g.lineJoin='round';g.lineWidth=8;
+ groups.forEach((st,i)=>{if(!st||!st.length)return;const b=bboxOf(st),sz=Math.max(b[2]-b[0],b[3]-b[1],1),k=150/sz,ox=i*S0+(S0-(b[2]-b[0])*k)/2,oy=(S0-(b[3]-b[1])*k)/2;
+  st.forEach(s=>{g.beginPath();s.forEach((p,j)=>{const x=ox+(p[0]-b[0])*k,y=oy+(p[1]-b[1])*k;j?g.lineTo(x,y):g.moveTo(x,y)});if(s.length===1)g.lineTo(ox+(s[0][0]-b[0])*k+.5,oy+(s[0][1]-b[1])*k);g.stroke()})});
+ return c.toDataURL('image/png').split(',')[1]}
+const AIGH={off:false,warned:false};
+async function aiGH(chars,groups){if(IN_CLAUDE||!PUSH.url||AIGH.off||!FB||!window.firebase)return null;const u=firebase.auth().currentUser;if(!u)return null;
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+ try{const r=await fetch(PUSH.url,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json'},body:JSON.stringify({kind:'aicheck',idToken:await u.getIdToken(),chars:chars.join(''),img:wImgB64(groups)})});
+  const j=await r.json().catch(()=>({error:'bad'}));if(j.error==='nokey'||r.status===400&&j.error==='bad request'){AIGH.off=true;return {error:'nokey'}}return j}catch(e){return {error:'net'}}finally{clearTimeout(tm)}}
+function aiApply(dets,r,chars){if(!r||!Array.isArray(r.chars))return false;r.chars.slice(0,dets.length).forEach((c,i)=>{const A=dets[i];if(!A||!c)return;const tips=(c.issues||[]).slice(0,3).map(t=>({sev:c.ok?0:2,t:'🤖 '+t}));
+  if(c.ok){A.s=Math.max(A.s,Math.min(100,c.score||80),72);A.gwrong=0;A.issues=tips.concat(A.issues.filter(x=>x.sev<2||/ลำดับ|กลับทิศ/.test(x.t)))}
+  else{A.s=Math.min(A.s,Math.max(10,c.score||45),55);A.gwrong=1;A.issues=tips.concat(A.issues)}
+  A.gread=`🤖 AI อ่านลายมือเป็น <span class="hz">${esc(c.read||'?')}</span> ${c.ok?'✅ ถูกต้อง':`❌ ไม่ใช่ <span class="hz">${esc(chars[i]||'')}</span>`}`});return true}
+async function aiPost(chars,groups,dets){const f=$('#wfb .fb');if(!f)return;const r0=aiGH(chars,groups);if(!r0)return;
+ let line=f.querySelector('.waiL');if(!line){line=document.createElement('div');line.className='waiL';const ov=f.querySelector('.wovr');ov?ov.after(line):f.prepend(line)}line.innerHTML='🤖 AI กำลังตรวจซ้ำ… <span class="spin sm"></span>';
+ const r=await r0;if(!r){line.remove();return}
+ if(r.error){line.innerHTML=r.error==='nokey'?'🤖 ยังไม่ได้ตั้งค่า AI ตรวจลายมือ (ใส่ GEMINI_KEY ใน Cloudflare Worker) · ใช้ผลตรวจในเครื่อง':'🤖 AI ไม่ว่างตอนนี้ ใช้ผลตรวจในเครื่องแทน';return}
+ if(!aiApply(dets,r,chars)){line.textContent='🤖 AI ตอบกลับไม่ครบ ใช้ผลตรวจในเครื่อง';return}
+ const an=$('#wanal');if(an){an.innerHTML=wRepHTML(dets,chars);wRepDraw(dets)}
+ const allOk=dets.every(x=>x.s>=60&&!x.gwrong);line.innerHTML=`🤖 <b>AI ตรวจแล้ว: ${allOk?'✅ ถูก':'❌ ยังมีจุดผิด'}</b> · ${esc(r.overall||'')}`;
+ if(WD.snap&&WD.cur&&WD.snap.t===WD.cur.text&&!WD.peek&&!!WD.snap.ok!==allOk&&!WD.snap.skipped)wOverride(allOk,'ai')}
 /* ---- blank paper mode ---- */
 function palmBlock(e){const m=S.wset.palm||'auto';
  if(e.pointerType==='pen'){if(!S.wset.penSeen){S.wset.penSeen=true;save();toast('ตรวจพบปากกา: ต่อจากนี้จะไม่รับการแตะด้วยมือ/นิ้วบนกระดาษ')}return false}
@@ -1816,7 +1841,7 @@ async function checkPaper(useAI){WD.ovH=null;
  }
  logWrite(res.score,'paper');recordResult(res.items.every(i=>i.ok));
  recordChars(WD.chars,res.items.map(i=>i.ok),loc.map(l=>l.u<l.n?'miss':l.u>l.n?'extra':'shape'));try{galSave(WD.cur.text,pad,res.score)}catch(e){}renderWPanels();
- revealPaper(res);try{const f=$('#wfb .fb');if(f&&WD.pdets){f.insertAdjacentHTML('afterbegin',wOvBar(res.items.every(i=>i.ok)&&!WD.peek));f.insertAdjacentHTML('beforeend',`<h4 style="margin:12px 0 0">🔎 วิเคราะห์ทีละขีด</h4>${wRepHTML(WD.pdets)}<div class="lbl" style="margin-top:6px">สีฟ้าจาง = ตัวต้นแบบ · <b style="color:#e53935">สีแดง</b> = ขีดที่มีปัญหา · ตัวเลข = ลำดับที่คุณเขียน</div>`);wRepDraw(WD.pdets)}}catch(e){}afterReveal(res.items.filter(i=>!i.ok).map(i=>i.ch));
+ revealPaper(res);try{const f=$('#wfb .fb');if(f&&WD.pdets){f.insertAdjacentHTML('afterbegin',wOvBar(res.items.every(i=>i.ok)&&!WD.peek));f.insertAdjacentHTML('beforeend',`<h4 style="margin:12px 0 0">🔎 วิเคราะห์ทีละขีด</h4><div id="wanal">${wRepHTML(WD.pdets)}</div><div class="lbl" style="margin-top:6px">สีฟ้าจาง = ตัวต้นแบบ · <b style="color:#e53935">สีแดง</b> = ขีดที่มีปัญหา · ตัวเลข = ลำดับที่คุณเขียน</div>`);wRepDraw(WD.pdets);aiPost(WD.chars,groups,WD.pdets)}}catch(e){}afterReveal(res.items.filter(i=>!i.ok).map(i=>i.ch));
 }
 
 /* ---- my words, wrong list, daily mission ---- */

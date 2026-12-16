@@ -764,7 +764,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.16-1';
+const APP_VER='2026.12.16-2';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -4175,7 +4175,7 @@ function krRender(){const d=$('#krov');if(!d||d.hidden)return;const cur=krCur(),
  <div class="krbody"><div class="krstage"><div class="krvid"><div id="krplayer"></div>${cur?'':'<div class="krempty">🎶 เพิ่มลิงก์ YouTube ด้านขวาเพื่อเริ่มร้อง</div>'}</div>
   <div class="krnow">${cur?`<div><small>กำลังเล่น</small><b>${esc(cur.title||'เพลง YouTube')}</b><small>ขอโดย ${esc(cur.byName||'?')}</small></div>`:''}
    <div class="row" style="gap:6px;flex-wrap:wrap">${cur&&krHost()?'<button class="btn" data-krnext>⏭️ เพลงถัดไป</button>':''}<button class="btn ${KR.sing?'pri':''}" data-krsing>${KR.sing?'⏹️ หยุดร้อง & ดูคะแนน':'🎤 เริ่มร้อง (เปิดไมค์ให้คะแนน)'}</button></div></div>
-  <div class="krmeter" id="krmeter" ${KR.sing?'':'hidden'}><canvas id="krcv" width="600" height="90"></canvas><div class="krlive"><span id="krnote">—</span><span id="krsc">0</span></div></div>
+  ${KR_IOS?'<p class="lbl" style="margin:0">🎧 iPad/iPhone: ใส่หูฟัง (AirPods/หูฟังสาย) เสียงเพลงจะไม่ถูกลด และคะแนนแม่นขึ้น</p>':''}<div class="krmeter" id="krmeter" ${KR.sing?'':'hidden'}><canvas id="krcv" width="600" height="90"></canvas><div class="krlive"><span id="krnote">—</span><span id="krsc">0</span></div></div>
   <div class="krscores" id="krscores">${krScoresHTML()}</div></div>
  <aside class="krside"><div class="kradd"><input id="krurl" placeholder="วางลิงก์ YouTube (เพลงคาราโอเกะ)" autocomplete="off"><button class="btn pri" data-kradd>＋ เพิ่มเข้าคิว</button></div>
   <p class="lbl" style="margin:4px 0 8px">ค้นใน YouTube ด้วยคำว่า "ชื่อเพลง karaoke" แล้วคัดลอกลิงก์มาวาง</p>
@@ -4208,7 +4208,10 @@ function krPitch(buf,sr){let n=buf.length,rms=0;for(let i=0;i<n;i++)rms+=buf[i]*
  let best=-1,bc=0;const minL=Math.floor(sr/1000),maxL=Math.floor(sr/75);for(let l=minL;l<=maxL;l++){let c=0;for(let i=0;i<n-l;i+=2)c+=buf[i]*buf[i+l];if(c>bc){bc=c;best=l}}
  let e=0;for(let i=0;i<n;i+=2)e+=buf[i]*buf[i];return{rms,f:best>0&&bc/e>.3?sr/best:0}}
 const NOTE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-async function krStartSing(){try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}});const a=ac()||new AudioContext();await a.resume();
+const KR_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function krAudioSess(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(_){}}
+function krVolUp(){try{if(KR.player){KR.player.unMute();KR.player.setVolume(100)}}catch(_){}}
+async function krStartSing(){try{krAudioSess('play-and-record');const s=await navigator.mediaDevices.getUserMedia({audio:KR_IOS?{echoCancellation:false,noiseSuppression:false,autoGainControl:false}:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}});[300,1000,2500].forEach(t=>setTimeout(krVolUp,t));const a=ac()||new AudioContext();await a.resume();
  const src=a.createMediaStreamSource(s),an=a.createAnalyser();an.fftSize=2048;src.connect(an);const buf=new Float32Array(an.fftSize);
  KR.sing={s,an,buf,sr:a.sampleRate,tot:0,voiced:0,midi:[],hist:[],t0:Date.now(),title:(krCur()||{}).title||'',iv:0};krRender();
  KR.sing.iv=setInterval(()=>{const S=KR.sing;if(!S)return;let playing=true;try{playing=!KR.player||KR.player.getPlayerState()===1}catch(_){}if(!playing)return;
@@ -4221,7 +4224,7 @@ function krScore(S){const cov=S.tot?S.voiced/S.tot:0;let sm=0,pairs=0;const M=S.
 function krDrawMeter(S,rms){const c=$('#krcv');if(!c)return;const g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,.06)';for(let i=0;i<5;i++)g.fillRect(0,i*H/5,W,1);
  g.strokeStyle='#ff4fa0';g.lineWidth=4;g.lineCap='round';g.beginPath();let pen=false;S.hist.forEach((m,i)=>{const x=i/120*W;if(m==null){pen=false;return}const y=H-((m-45)/40)*H;pen?g.lineTo(x,y):g.moveTo(x,y);pen=true});g.stroke();
  g.fillStyle='#4fd1ff';g.fillRect(W-10,H-Math.min(H,rms*600),8,Math.min(H,rms*600))}
-async function krStopSing(auto){const S=KR.sing;if(!S)return;clearInterval(S.iv);S.s.getTracks().forEach(t=>t.stop());KR.sing=null;
+async function krStopSing(auto){const S=KR.sing;if(!S)return;clearInterval(S.iv);S.s.getTracks().forEach(t=>t.stop());KR.sing=null;krAudioSess('auto');setTimeout(krVolUp,400);
  if(S.tot<50){if(!auto)toast('ร้องสั้นเกินไป ยังไม่ให้คะแนน');krRender();return}const r=krScore(S),rec={uid:FB&&FB.uid||'me',name:oName()||'ฉัน',title:S.title||(krCur()||{}).title||'',ts:Date.now(),...r};
  if(KR.code){try{await krRef(KR.code).collection('sc').add(rec)}catch(_){KR.scores.push(rec)}}else KR.scores.push(rec);
  sfx(r.score>=80?'win':'ok');toast(`🎤 ได้ ${r.score} คะแนน!`);addXP(Math.round(r.score/10));krRender()}

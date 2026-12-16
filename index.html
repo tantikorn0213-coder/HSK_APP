@@ -97,6 +97,7 @@ main.wrap{padding-top:22px;padding-bottom:48px}
    <a href="#online" class="soc" data-arena><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15 11h.01M18 13.5h.01"/></svg>ศูนย์เกม</a>
    <a href="#messages" class="soc" data-chopen style="position:relative"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H8l-5 4z"/><path d="M7 9h10M7 13h6"/></svg>ข้อความ<i class="nbadge inl" data-chbadge hidden></i></a>
    <a href="#community" class="soc" data-comm><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg>ชุมชน</a>
+   <a href="#karaoke" class="soc" data-kropen><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3zM18 11a6 6 0 0 1-12 0M12 17v4M8 21h8"/></svg>คาราโอเกะ</a>
    <a href="#map" class="soc" data-mapopen><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>แผนที่จีน</a>
   </nav>
  </div>
@@ -320,6 +321,18 @@ mark{background:none;color:var(--red);text-decoration:underline}
 .vrbox{padding:8px;border-bottom:1px solid var(--line);background:#111;max-height:58%;overflow:auto}.vrgrid{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.vrgrid.n1{grid-template-columns:1fr}
 .vrt{position:relative;aspect-ratio:16/9;background:#1e1f22;border-radius:12px;overflow:hidden;display:grid;place-items:center}.vrt.scr{grid-column:1/-1}.vrt video{width:100%;height:100%;object-fit:contain;background:#000}.vrav{transform:scale(1.2)}
 .vrn{position:absolute;left:8px;bottom:6px;color:#fff;font-size:12px;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:8px}.vrctl{display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 0 2px;color:#ccc;flex-wrap:wrap}.vrctl .cvb{width:46px;height:46px}.vrctl .lbl{color:#aaa}
+.lp-quiz.q7{background:linear-gradient(135deg,#7b2ff7,#f107a3)}
+.krov{position:fixed;inset:0;z-index:310;background:#0d0b1a;color:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}.krov[hidden]{display:none!important}
+.krhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid #2a2540;background:linear-gradient(90deg,#2a0f4a,#4a0f3a)}.krhd>b{font-size:18px}.krroom{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:auto}.krroom .lbl,.krov .lbl{color:#bbb}.krcode b{font-size:18px;letter-spacing:2px;color:#ffd54f}
+.krov .btn{background:#2a2540;color:#fff;border-color:#3a3458}.krov .btn.pri{background:#f107a3;border-color:#f107a3}.krov input{background:#1a1630;color:#fff;border:1px solid #3a3458;border-radius:10px;padding:8px 10px}
+.krbody{flex:1;display:grid;grid-template-columns:1fr 340px;min-height:0}.krstage{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.krvid{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 0 40px rgba(241,7,163,.25)}.krvid iframe,#krplayer{position:absolute;inset:0;width:100%;height:100%}.krempty{position:absolute;inset:0;display:grid;place-items:center;color:#aaa;font-size:18px}
+.krnow{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.krnow small{display:block;color:#aaa;font-size:12px}.krnow b{font-size:18px}
+.krmeter{background:#1a1630;border-radius:12px;padding:8px;display:flex;gap:10px;align-items:center}.krmeter[hidden]{display:none}.krmeter canvas{flex:1;width:100%;height:90px}.krlive{display:flex;flex-direction:column;align-items:center;min-width:80px}#krnote{font-size:22px;color:#ff4fa0;font-weight:800}#krsc{font-size:34px;font-weight:900;color:#ffd54f}
+.krside{border-left:1px solid #2a2540;padding:12px;overflow:auto;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.kradd{display:flex;gap:6px}.kradd input{flex:1;min-width:0}
+.krq{display:flex;flex-direction:column;gap:6px;margin-top:6px}.krqi{display:flex;gap:8px;align-items:center;background:#1a1630;border-radius:10px;padding:6px}.krqi img{width:64px;height:48px;object-fit:cover;border-radius:6px}.krqi div{flex:1;min-width:0}.krqi b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.krqi small{color:#aaa;font-size:11px}.krqn{width:20px;text-align:center;color:#888}
+.krsl{display:flex;flex-direction:column;gap:6px;margin-top:6px}.krsr{display:flex;gap:10px;align-items:center;background:#1a1630;border-radius:10px;padding:8px}.krsr small{display:block;font-size:11px;color:#aaa}.krsb{min-width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:22px;font-weight:900}.krsb.g{background:#1b7a3a}.krsb.y{background:#a06d00}.krsb.r{background:#8e1c1c}
+@media(max-width:820px){.krbody{grid-template-columns:1fr;grid-template-rows:auto auto}.krside{border-left:0;border-top:1px solid #2a2540}}
 #intro{position:fixed;inset:0;z-index:400;background:#000;overflow:hidden;font-family:inherit;color:#fff;cursor:pointer}
 #intro.wait .inshk *,#intro.wait .inflash{animation-play-state:paused!important}#intro.wait .inskip{display:none}
 #intro .intap{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(60% 60% at 50% 50%,#1a1f3a,#000)}
@@ -751,7 +764,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- state ---------- */
-const APP_VER='2026.12.14-11';
+const APP_VER='2026.12.16-1';
 const PROF=(()=>{try{return localStorage.getItem('hskth.prof')||''}catch(e){return ''}})();
 const KEY=PROF?'hskth.v1@'+PROF:'hskth.v1';
 const profList=()=>{try{return JSON.parse(localStorage.getItem('hskth.profs')||'[]')}catch(e){return []}};
@@ -2933,7 +2946,7 @@ function langPicker(first){
     <span class="lp-ring" style="--p:${pct}"><b>${pct}%</b></span>
     <span class="lp-meta">แม่น ${st.m.toLocaleString()} · กำลังเรียน ${st.l.toLocaleString()} · ${st.xp.toLocaleString()} XP</span></button>`}).join('')}</div>
   <h3 class="lp-sec">🌐 เล่นกับเพื่อน & ชุมชน</h3>
-  <div class="lp-play"><button class="lp-quiz" data-lpgo="party" style="position:relative"><i class="nbadge" data-badge hidden></i><span class="lqi">${ic('game',26)}</span><b>ควิซปาร์ตี้</b><small>แข่งตอบเร็วกับเพื่อน · ใส่เลขห้อง</small></button><button class="lp-quiz q2" data-lpgo="duel"><span class="lqi">${ic('sword',26)}</span><b>ดวล 1v1</b><small>ส่งรหัสให้เพื่อน</small></button><button class="lp-quiz q3" data-lpgo="lb"><span class="lqi">${ic('trophy',26)}</span><b>อันดับสัปดาห์</b><small>ใครเรียนเยอะสุด</small></button><button class="lp-quiz q4" data-comm><span class="lqi">${ic('comm',26)}</span><b>ชุมชน</b><small>สตอรี่ · ถามตอบ · รูปติดคำ</small></button><button class="lp-quiz q5" data-chopen style="position:relative"><i class="nbadge" data-chbadge hidden></i><span class="lqi">${ic('msg',26)}</span><b>ข้อความ</b><small>แชท · โทร · วิดีโอ</small></button><button class="lp-quiz q6" data-mapopen><span class="lqi" style="font-size:24px">🗺️</span><b>แผนที่จีน</b><small>ค้นหา · นำทาง · ถามทาง</small></button></div>
+  <div class="lp-play"><button class="lp-quiz" data-lpgo="party" style="position:relative"><i class="nbadge" data-badge hidden></i><span class="lqi">${ic('game',26)}</span><b>ควิซปาร์ตี้</b><small>แข่งตอบเร็วกับเพื่อน · ใส่เลขห้อง</small></button><button class="lp-quiz q2" data-lpgo="duel"><span class="lqi">${ic('sword',26)}</span><b>ดวล 1v1</b><small>ส่งรหัสให้เพื่อน</small></button><button class="lp-quiz q3" data-lpgo="lb"><span class="lqi">${ic('trophy',26)}</span><b>อันดับสัปดาห์</b><small>ใครเรียนเยอะสุด</small></button><button class="lp-quiz q4" data-comm><span class="lqi">${ic('comm',26)}</span><b>ชุมชน</b><small>สตอรี่ · ถามตอบ · รูปติดคำ</small></button><button class="lp-quiz q5" data-chopen style="position:relative"><i class="nbadge" data-chbadge hidden></i><span class="lqi">${ic('msg',26)}</span><b>ข้อความ</b><small>แชท · โทร · วิดีโอ</small></button><button class="lp-quiz q7" data-kropen><span class="lqi" style="font-size:24px">🎤</span><b>คาราโอเกะ</b><small>ร้องกับเพื่อน · ให้คะแนน</small></button><button class="lp-quiz q6" data-mapopen><span class="lqi" style="font-size:24px">🗺️</span><b>แผนที่จีน</b><small>ค้นหา · นำทาง · ถามทาง</small></button></div>
   <div class="lp-credit"><img src="creator.jpg" alt="ภาพผู้สร้างแอป" loading="lazy"><div class="lp-cr-txt"><span>สร้างโดย · Created by</span><b>TANTIKORN TANTIPIMONPHAN</b><small>Electrical-Mechanical-Manufacturing Engineering · Kasetsart University</small></div></div>
   ${first?'':'<button class="lp-close" id="langx">ปิด ✕</button>'}
  </div>`;
@@ -4145,6 +4158,79 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest
  const s=t.closest('[data-chnsel]');if(s){chnSelect(s.dataset.chnsel);return}if(t.closest('[data-chnnew]')){chnNew();return}
  const j=t.closest('[data-vrjoin]');if(j){vrJoin(j.dataset.vrjoin);return}
  const v=t.closest('[data-vr]');if(v){const k=v.dataset.vr;if(k==='mic')vrMic();else if(k==='cam')vrCam();else if(k==='scr')vrScreen();else vrLeave();return}},true);
+/* ===== Karaoke with friends: YouTube queue + synced playback + singing score ===== */
+const KR={code:null,room:null,unsub:null,scUn:null,player:null,curVid:null,solo:{queue:[],cur:null},sing:null,scores:[]};
+const krRef=c=>FB.db.collection('karaoke').doc(c);
+function krOpen(){let d=$('#krov');if(!d){d=document.createElement('div');d.id='krov';d.className='krov';document.body.appendChild(d)}d.hidden=false;try{history.pushState({kr:1},'')}catch(_){}
+ try{if(YTP&&YTP.pauseVideo)YTP.pauseVideo()}catch(_){}krRender()}
+function krClose(){const d=$('#krov');if(!d||d.hidden)return;krStopSing(false);try{KR.player&&KR.player.pauseVideo()}catch(_){}d.hidden=true;try{if(YTP&&YTP.playVideo&&UI.mu!==false)YTP.playVideo()}catch(_){}if(history.state&&history.state.kr)history.back()}
+addEventListener('popstate',()=>{const d=$('#krov');if(d&&!d.hidden){krStopSing(false);try{KR.player&&KR.player.pauseVideo()}catch(_){}d.hidden=true}});
+function krQ(){return KR.code?(KR.room&&KR.room.queue)||[]:KR.solo.queue}
+function krCur(){return KR.code?(KR.room&&KR.room.cur)||null:KR.solo.cur}
+const krHost=()=>!KR.code||(KR.room&&KR.room.host===FB.uid);
+function krRender(){const d=$('#krov');if(!d||d.hidden)return;const cur=krCur(),q=krQ(),online=FB&&FB.uid&&!IN_CLAUDE;
+ d.innerHTML=`<div class="krhd"><button class="btn" data-krx>‹ กลับ</button><b>🎤 คาราโอเกะกับเพื่อน</b>
+  <div class="krroom">${KR.code?`<span class="krcode">ห้อง <b>${KR.code}</b></span><button class="btn sm" data-krcopy>คัดลอกรหัส</button><button class="btn sm" data-krleave>ออกจากห้อง</button><span class="lbl">${Object.keys((KR.room&&KR.room.who)||{}).length} คนในห้อง${krHost()?' · คุณเป็นเจ้าของห้อง':''}</span>`
+   :online?`<button class="btn pri sm" data-krnew>＋ สร้างห้อง</button><input id="krjoin" maxlength="6" placeholder="รหัสห้อง" inputmode="numeric" style="width:110px"><button class="btn sm" data-krjoinb>เข้าห้อง</button><span class="lbl">หรือร้องคนเดียวได้เลย</span>`:'<span class="lbl">โหมดร้องคนเดียว (เปิดระบบออนไลน์เพื่อร้องกับเพื่อน)</span>'}</div></div>
+ <div class="krbody"><div class="krstage"><div class="krvid"><div id="krplayer"></div>${cur?'':'<div class="krempty">🎶 เพิ่มลิงก์ YouTube ด้านขวาเพื่อเริ่มร้อง</div>'}</div>
+  <div class="krnow">${cur?`<div><small>กำลังเล่น</small><b>${esc(cur.title||'เพลง YouTube')}</b><small>ขอโดย ${esc(cur.byName||'?')}</small></div>`:''}
+   <div class="row" style="gap:6px;flex-wrap:wrap">${cur&&krHost()?'<button class="btn" data-krnext>⏭️ เพลงถัดไป</button>':''}<button class="btn ${KR.sing?'pri':''}" data-krsing>${KR.sing?'⏹️ หยุดร้อง & ดูคะแนน':'🎤 เริ่มร้อง (เปิดไมค์ให้คะแนน)'}</button></div></div>
+  <div class="krmeter" id="krmeter" ${KR.sing?'':'hidden'}><canvas id="krcv" width="600" height="90"></canvas><div class="krlive"><span id="krnote">—</span><span id="krsc">0</span></div></div>
+  <div class="krscores" id="krscores">${krScoresHTML()}</div></div>
+ <aside class="krside"><div class="kradd"><input id="krurl" placeholder="วางลิงก์ YouTube (เพลงคาราโอเกะ)" autocomplete="off"><button class="btn pri" data-kradd>＋ เพิ่มเข้าคิว</button></div>
+  <p class="lbl" style="margin:4px 0 8px">ค้นใน YouTube ด้วยคำว่า "ชื่อเพลง karaoke" แล้วคัดลอกลิงก์มาวาง</p>
+  <b>📜 คิวเพลง (${q.length})</b><div class="krq">${q.map((x,i)=>`<div class="krqi"><span class="krqn">${i+1}</span><img src="https://i.ytimg.com/vi/${esc(x.vid)}/default.jpg" alt=""><div><b>${esc(x.title||'เพลง YouTube')}</b><small>ขอโดย ${esc(x.byName||'?')}</small></div>${krHost()||x.by===(FB&&FB.uid)?`<button class="btn sm" data-krdel="${i}">✕</button>`:''}</div>`).join('')||'<p class="lbl">ยังไม่มีเพลงในคิว</p>'}</div></aside></div>`;
+ krPlayer()}
+function krScoresHTML(){const L=KR.code?KR.scores:KR.scores;if(!L.length)return '<p class="lbl" style="margin:6px 0">🏆 คะแนนจะขึ้นที่นี่หลังร้องจบ</p>';
+ return `<b>🏆 คะแนนการร้อง</b><div class="krsl">${L.slice().sort((a,b)=>b.ts-a.ts).slice(0,12).map(s=>`<div class="krsr"><span class="krsb ${s.score>=85?'g':s.score>=65?'y':'r'}">${s.score}</span><div><b>${esc(s.name)}</b><small>${esc(s.title||'')}</small><small class="lbl">ความต่อเนื่อง ${s.cov}% · ความนิ่ง ${s.stab}% · โทนเสียง ${s.expr}%</small></div></div>`).join('')}</div>`}
+function krPlayer(){const cur=krCur();if(!cur){try{KR.player&&KR.player.stopVideo()}catch(_){}KR.curVid=null;return}
+ const startAt=cur.startAt||Date.now(),off=Math.max(0,(Date.now()-startAt)/1000);
+ ytApi(()=>{const el=$('#krplayer');if(!el)return;if(KR.player&&KR.player.getIframe&&document.body.contains(KR.player.getIframe())){if(KR.curVid!==cur.vid+':'+startAt){KR.curVid=cur.vid+':'+startAt;KR.player.loadVideoById({videoId:cur.vid,startSeconds:off})}return}
+  KR.curVid=cur.vid+':'+startAt;KR.player=new YT.Player('krplayer',{width:'100%',height:'100%',videoId:cur.vid,playerVars:{autoplay:1,playsinline:1,rel:0,start:Math.floor(off)},
+   events:{onReady:e=>{try{e.target.playVideo();const t=e.target.getVideoData().title;krTitle(t)}catch(_){}},onStateChange:e=>{if(e.data===1){try{krTitle(KR.player.getVideoData().title)}catch(_){}}if(e.data===0)krEnded()}}})})}
+function krTitle(t){const cur=krCur();if(!t||!cur||cur.title)return;cur.title=t;if(KR.code&&krHost())krRef(KR.code).update({'cur.title':t}).catch(()=>{});const b=document.querySelector('.krnow b');if(b)b.textContent=t}
+function krEnded(){if(KR.sing)krStopSing(true);if(krHost())krNext()}
+async function krAdd(){const u=$('#krurl').value,p=ytParse(u);if(!p||!p.id){toast('ลิงก์ YouTube ไม่ถูกต้อง');return}$('#krurl').value='';
+ const item={vid:p.id,title:'',by:FB&&FB.uid||'me',byName:oName()||'ฉัน',ts:Date.now()};
+ if(!KR.code){if(!KR.solo.cur)KR.solo.cur={...item,startAt:Date.now()};else KR.solo.queue.push(item);krRender();return}
+ const ref=krRef(KR.code);try{await FB.db.runTransaction(async tx=>{const d=(await tx.get(ref)).data()||{};if(!d.cur)tx.update(ref,{cur:{...item,startAt:Date.now()+1500}});else tx.update(ref,{queue:(d.queue||[]).concat([item]).slice(0,50)})});toast('เพิ่มเข้าคิวแล้ว')}catch(e){toast(e.code==='permission-denied'?'เพิ่มไม่ได้: ต้องเพิ่มกฎ Firebase ส่วน karaoke':'เพิ่มไม่ได้: '+e.message)}}
+async function krNext(){if(!KR.code){const n=KR.solo.queue.shift();KR.solo.cur=n?{...n,startAt:Date.now()}:null;krRender();return}
+ const ref=krRef(KR.code);try{await FB.db.runTransaction(async tx=>{const d=(await tx.get(ref)).data()||{},q=d.queue||[];const n=q[0];tx.update(ref,{cur:n?{...n,startAt:Date.now()+1500}:null,queue:q.slice(1)})})}catch(_){}}
+async function krDel(i){if(!KR.code){KR.solo.queue.splice(i,1);krRender();return}const ref=krRef(KR.code);try{await FB.db.runTransaction(async tx=>{const d=(await tx.get(ref)).data()||{},q=(d.queue||[]).slice();q.splice(i,1);tx.update(ref,{queue:q})})}catch(_){}}
+async function krCreate(){const code=String(Math.floor(100000+Math.random()*900000));try{await krRef(code).set({host:FB.uid,ts:Date.now(),cur:null,queue:[],who:{[FB.uid]:oName()}});krJoin(code)}catch(e){toast(e.code==='permission-denied'?'สร้างห้องไม่ได้: ต้องเพิ่มกฎ Firebase ส่วน karaoke':'สร้างไม่ได้: '+e.message)}}
+async function krJoin(code){code=String(code||'').trim();if(code.length<4){toast('ใส่รหัสห้อง');return}const ref=krRef(code);
+ try{const d=await ref.get();if(!d.exists){toast('ไม่พบห้องนี้');return}await ref.update({['who.'+FB.uid]:oName()}).catch(()=>{});krLeave(true);KR.code=code;
+  KR.unsub=ref.onSnapshot(s=>{KR.room=s.data()||null;if(!KR.room){toast('ห้องถูกปิดแล้ว');krLeave();return}krRender()});
+  KR.scUn=ref.collection('sc').orderBy('ts','desc').limit(30).onSnapshot(q=>{KR.scores=q.docs.map(x=>x.data());const b=$('#krscores');if(b)b.innerHTML=krScoresHTML()},()=>{});krRender()}catch(e){toast('เข้าห้องไม่ได้: '+e.message)}}
+function krLeave(silent){if(KR.unsub)KR.unsub();if(KR.scUn)KR.scUn();KR.unsub=KR.scUn=null;if(KR.code&&FB&&FB.uid){const FV=firebase.firestore.FieldValue;krRef(KR.code).update({['who.'+FB.uid]:FV.delete()}).catch(()=>{})}KR.code=null;KR.room=null;KR.scores=[];if(!silent)krRender()}
+/* ---- singing score: mic pitch tracking (autocorrelation) ---- */
+function krPitch(buf,sr){let n=buf.length,rms=0;for(let i=0;i<n;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/n);if(rms<.012)return{rms,f:0};
+ let best=-1,bc=0;const minL=Math.floor(sr/1000),maxL=Math.floor(sr/75);for(let l=minL;l<=maxL;l++){let c=0;for(let i=0;i<n-l;i+=2)c+=buf[i]*buf[i+l];if(c>bc){bc=c;best=l}}
+ let e=0;for(let i=0;i<n;i+=2)e+=buf[i]*buf[i];return{rms,f:best>0&&bc/e>.3?sr/best:0}}
+const NOTE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+async function krStartSing(){try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}});const a=ac()||new AudioContext();await a.resume();
+ const src=a.createMediaStreamSource(s),an=a.createAnalyser();an.fftSize=2048;src.connect(an);const buf=new Float32Array(an.fftSize);
+ KR.sing={s,an,buf,sr:a.sampleRate,tot:0,voiced:0,midi:[],hist:[],t0:Date.now(),title:(krCur()||{}).title||'',iv:0};krRender();
+ KR.sing.iv=setInterval(()=>{const S=KR.sing;if(!S)return;let playing=true;try{playing=!KR.player||KR.player.getPlayerState()===1}catch(_){}if(!playing)return;
+  S.an.getFloatTimeDomainData(S.buf);const {rms,f}=krPitch(S.buf,S.sr);S.tot++;let m=null;if(f>70&&f<1100){m=69+12*Math.log2(f/440);S.voiced++;S.midi.push(m)}else S.midi.push(null);
+  S.hist.push(m);if(S.hist.length>120)S.hist.shift();const sc=krScore(S);const nt=$('#krnote'),ss=$('#krsc');if(nt)nt.textContent=m?NOTE[Math.round(m)%12]+(Math.floor(Math.round(m)/12)-1):'—';if(ss)ss.textContent=sc.score;krDrawMeter(S,rms)},60)}
+ catch(e){toast('เปิดไมค์ไม่ได้: '+e.message)}}
+function krScore(S){const cov=S.tot?S.voiced/S.tot:0;let sm=0,pairs=0;const M=S.midi;for(let i=1;i<M.length;i++)if(M[i]!=null&&M[i-1]!=null){pairs++;const d=Math.abs(M[i]-M[i-1]);if(d<.8||(d>1.5&&d<12))sm++}
+ const stab=pairs?sm/pairs:0;const v=M.filter(x=>x!=null);let expr=0;if(v.length>10){const mu=v.reduce((a,b)=>a+b,0)/v.length,sd=Math.sqrt(v.reduce((a,b)=>a+(b-mu)**2,0)/v.length);expr=Math.max(0,Math.min(1,(sd-.8)/3))}
+ const covS=Math.min(1,cov/.5);const score=Math.round(Math.max(0,Math.min(100,20+covS*40+stab*28+expr*12)));return{score,cov:Math.round(cov*100),stab:Math.round(stab*100),expr:Math.round(expr*100)}}
+function krDrawMeter(S,rms){const c=$('#krcv');if(!c)return;const g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,.06)';for(let i=0;i<5;i++)g.fillRect(0,i*H/5,W,1);
+ g.strokeStyle='#ff4fa0';g.lineWidth=4;g.lineCap='round';g.beginPath();let pen=false;S.hist.forEach((m,i)=>{const x=i/120*W;if(m==null){pen=false;return}const y=H-((m-45)/40)*H;pen?g.lineTo(x,y):g.moveTo(x,y);pen=true});g.stroke();
+ g.fillStyle='#4fd1ff';g.fillRect(W-10,H-Math.min(H,rms*600),8,Math.min(H,rms*600))}
+async function krStopSing(auto){const S=KR.sing;if(!S)return;clearInterval(S.iv);S.s.getTracks().forEach(t=>t.stop());KR.sing=null;
+ if(S.tot<50){if(!auto)toast('ร้องสั้นเกินไป ยังไม่ให้คะแนน');krRender();return}const r=krScore(S),rec={uid:FB&&FB.uid||'me',name:oName()||'ฉัน',title:S.title||(krCur()||{}).title||'',ts:Date.now(),...r};
+ if(KR.code){try{await krRef(KR.code).collection('sc').add(rec)}catch(_){KR.scores.push(rec)}}else KR.scores.push(rec);
+ sfx(r.score>=80?'win':'ok');toast(`🎤 ได้ ${r.score} คะแนน!`);addXP(Math.round(r.score/10));krRender()}
+document.addEventListener('click',e=>{const t=e.target;if(t.closest&&t.closest('[data-kropen]')){e.preventDefault();krOpen();return}if(!t.closest||!t.closest('#krov'))return;
+ if(t.closest('[data-krx]'))return krClose();if(t.closest('[data-kradd]'))return krAdd();if(t.closest('[data-krnext]'))return krNext();
+ if(t.closest('[data-krsing]')){KR.sing?krStopSing(false):krStartSing();return}const dl=t.closest('[data-krdel]');if(dl)return krDel(+dl.dataset.krdel);
+ if(t.closest('[data-krnew]'))return krCreate();if(t.closest('[data-krjoinb]'))return krJoin($('#krjoin').value);if(t.closest('[data-krleave]'))return krLeave();
+ if(t.closest('[data-krcopy]')){(navigator.clipboard?navigator.clipboard.writeText(KR.code):Promise.reject()).then(()=>toast('คัดลอกรหัสแล้ว'),()=>toast('รหัสห้อง '+KR.code))}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='krurl')krAdd()});
 /* ---- WebRTC calls (signalling through Firestore) ---- */
 const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
 const CL={pc:null,cid:null,sid:null,peer:null,local:null,cam:null,screen:null,unsubs:[],role:null,mic:true,camOn:false,ring:null};
